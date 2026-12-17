@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nesne Tabanlı Programlama I · Final Ana Notu</title>
+<style>
+@page { size: A4; margin: 14mm 13mm 15mm 13mm;
+  @bottom-center { content: "Nesne Tabanlı Programlama I · Final Ana Notu · " counter(page); font: 8pt "Segoe UI", sans-serif; color: #8a8f98; } }
+:root { --ana:#1f4e8c; --ana-a:#eaf1fb; --sari:#fff5d1; --sari-k:#c99700; --kir:#b3261e; --kir-a:#fdecea; --yes:#1e7a46; --yes-a:#e7f5ec; --mor:#6a3d9a; --mor-a:#f3edf9; --gri:#5f6670; --cizgi:#d5d9e0; }
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: "Segoe UI", Calibri, Arial, sans-serif; font-size: 10.8pt; line-height: 1.5; color: #1d2330; max-width: 186mm; margin: 0 auto; padding: 0 2mm; }
+h1 { font-size: 26pt; color: var(--ana); margin: 0 0 4px; letter-spacing: -0.5px; }
+h2 { font-size: 17pt; color: #fff; background: var(--ana); padding: 7px 12px; border-radius: 6px; margin: 4px 0 10px; }
+h3 { font-size: 13pt; color: var(--ana); border-bottom: 2px solid var(--ana-a); padding-bottom: 2px; margin: 16px 0 6px; break-after: avoid; }
+h4 { font-size: 11pt; margin: 10px 0 3px; color: #2b3445; break-after: avoid; }
+p { margin: 4px 0 6px; }
+ul, ol { margin: 3px 0 7px; padding-left: 20px; }
+li { margin: 1px 0; }
+b, strong { color: #0f2747; }
+.hafta { break-before: page; }
+.hafta-ust { display: flex; justify-content: space-between; align-items: baseline; font-size: 9pt; color: var(--gri); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 2px; }
+.etiket { display: inline-block; font-size: 8pt; font-weight: 700; padding: 1px 7px; border-radius: 10px; margin-left: 4px; vertical-align: middle; letter-spacing: .3px; text-transform: none; }
+.final { background: var(--kir); color: #fff; }
+.vize { background: #dfe4ea; color: #3a4250; }
+.ilk { background: var(--yes); color: #fff; }
+.kutu { border-radius: 6px; padding: 7px 11px 7px 11px; margin: 9px 0; break-inside: avoid; }
+.kutu::before { display: block; font-size: 8.5pt; font-weight: 700; text-transform: uppercase; letter-spacing: .6px; margin-bottom: 2px; }
+.tanim { background: var(--ana-a); border-left: 4px solid var(--ana); }
+.tanim::before { content: "Tanım"; color: var(--ana); }
+.ipucu { background: var(--sari); border-left: 4px solid var(--sari-k); }
+.ipucu::before { content: "★ Kısaca / Sınav İpucu"; color: #8a6700; }
+.dikkat { background: var(--kir-a); border-left: 4px solid var(--kir); }
+.dikkat::before { content: "⚠ Dikkat / Tuzak"; color: var(--kir); }
+.duzelt { background: var(--mor-a); border-left: 4px solid var(--mor); }
+.duzelt::before { content: "✎ Ders notundaki düzeltme"; color: var(--mor); }
+.ornek { background: var(--yes-a); border-left: 4px solid var(--yes); }
+.ornek::before { content: "Örnek"; color: var(--yes); }
+.kutu p:first-of-type { margin-top: 0; }
+.kutu ul, .kutu ol { margin-bottom: 2px; }
+table { border-collapse: collapse; width: 100%; margin: 6px 0 10px; font-size: 9.8pt; break-inside: avoid; }
+th, td { border: 1px solid var(--cizgi); padding: 4px 7px; text-align: left; vertical-align: top; }
+th { background: #eef1f6; color: #24324a; font-weight: 700; }
+td.c, th.c { text-align: center; }
+code { font-family: Consolas, "Cascadia Mono", monospace; font-size: 9.4pt; background: #f1f3f7; padding: 0 3px; border-radius: 3px; }
+pre { font-family: Consolas, "Cascadia Mono", monospace; font-size: 9.2pt; line-height: 1.4; background: #f5f7fa; border: 1px solid #e3e7ee; border-left: 4px solid #9aa7bb; border-radius: 5px; padding: 7px 10px; margin: 6px 0 10px; white-space: pre-wrap; break-inside: avoid; }
+pre .y { color: #7a8494; }
+.iki { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.iki > div { min-width: 0; }
+.akis { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin: 6px 0 10px; font-size: 9.6pt; break-inside: avoid; }
+.akis span { background: var(--ana-a); border: 1px solid #c4d5ee; border-radius: 5px; padding: 3px 8px; font-weight: 600; color: #163a6b; }
+.akis i { font-style: normal; color: var(--gri); }
+.sekil { text-align: center; margin: 6px 0 10px; break-inside: avoid; }
+.sekil img { max-width: 100%; border: 1px solid var(--cizgi); border-radius: 4px; }
+.sekil .alt { font-size: 9pt; color: var(--gri); margin-top: 3px; }
+svg text { font-family: "Segoe UI", sans-serif; }
+svg text[font-family^="Consolas"] { font-family: Consolas, "Cascadia Mono", monospace; }
+.kapak { min-height: 255mm; display: flex; flex-direction: column; }
+.kapak .ust { border-bottom: 3px solid var(--ana); padding-bottom: 10px; margin-bottom: 14px; }
+.kapak .alt-bilgi { color: var(--gri); font-size: 10pt; }
+.lejant { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; }
+.lejant .kutu { margin: 0; font-size: 9.6pt; }
+.harita td:first-child { white-space: nowrap; font-weight: 700; color: var(--ana); }
+.yildiz { color: var(--kir); font-weight: 700; white-space: nowrap; }
+.kontrol li { list-style: none; margin-left: -16px; }
+.kontrol li::before { content: "☐ "; color: var(--ana); font-weight: 700; }
+.kucuk { font-size: 9.2pt; color: var(--gri); }
+a { color: inherit; text-decoration: none; }
+@media screen { body { padding: 10px 14px 40px; } .hafta { border-top: 2px dashed #ccd3de; padding-top: 18px; margin-top: 26px; } }
+
+/* --- web yayını eki (yayinla.py) --- */
+.ust-cubuk { display: none; }
+@media screen {
+  .ust-cubuk { display: flex; gap: 8px; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 5;
+    background: rgba(255,255,255,.95); backdrop-filter: blur(6px); border-bottom: 1px solid #d5d9e0;
+    margin: -10px -14px 16px; padding: 9px 14px; font-size: 10pt; }
+  .ust-cubuk a { font-weight: 600; color: #1f4e8c; }
+  .ust-cubuk a.pdf { background: #1f4e8c; color: #fff; border-radius: 6px; padding: 4px 11px; }
+  .kapak { min-height: 0; }
+  svg { max-width: 100%; height: auto; }
+}
+@media screen and (max-width: 720px) {
+  body { font-size: 15px; padding: 10px 10px 40px; }
+  h1 { font-size: 25px; } h2 { font-size: 19px; }
+  .iki, .lejant { grid-template-columns: 1fr !important; }
+  table { display: block; overflow-x: auto; }
+  .ust-cubuk { margin: -10px -10px 14px; }
+}
+</style>
+</head>
+<body>
+<nav class="ust-cubuk"><a href="../">← Tüm notlar</a><a class="pdf" href="../pdf/NTP-I-Java-Final-Notu.pdf" download>PDF indir</a></nav>
+
+
+<!-- ============================ KAPAK ============================ -->
+<section class="kapak">
+  <div class="ust">
+    <div class="kucuk">ÇOMÜ Çanakkale Teknik Bilimler MYO · Öğr. Gör. Murat Sarı · 2026–2027 Güz</div>
+    <h1>Nesne Tabanlı Programlama I (Java)</h1>
+    <div style="font-size:14pt;color:#3a4250;">Final Ana Notu · 14 hafta tek dosyada</div>
+    <div class="alt-bilgi">Kaynak: hocanın ders kitabı + sunumları (depo/satış uygulaması: Urun, FizikselUrun, DijitalUrun, Sepet, Odeme…), 1–6. hafta ders notları ve Final 1–4 notları · Java 21 · Son güncelleme: 16 Aralık 2026</div>
+  </div>
+
+  <h3 style="margin-top:4px">Kutuların anlamı</h3>
+  <div class="lejant">
+    <div class="kutu tanim">Ezberlenecek resmî tanım (hocanın cümlesine yakın).</div>
+    <div class="kutu ipucu">Bölüm sonu hap bilgi; sınavdan önce yalnız bunları oku.</div>
+    <div class="kutu dikkat">Şaşırtmalı soru, “derlenir mi?” tuzağı.</div>
+    <div class="kutu duzelt">Ders notunda yanlış/eksik olup burada düzeltilen yer.</div>
+  </div>
+  <p class="kucuk" style="margin-top:8px"><span class="etiket final">FİNAL ★</span> = final haftalarında işlenen ya da notta “sınavda kesin / çıkabilir” diye işaretli konu. <span class="etiket vize">VİZE</span> = vize konusu (final genelde bütün dönemi kapsar).</p>
+
+  <h3>Konu haritası ve öncelik</h3>
+  <table class="harita">
+    <tr><th>Hafta</th><th>Konu</th><th>Öncelik</th></tr>
+    <tr><td><a href="#h1">1</a></td><td>Programlamadan Java'ya: işlemci, derleme/yorumlama, JDK–JRE–JVM</td><td class="yildiz">★</td></tr>
+    <tr><td><a href="#h2">2</a></td><td>Paradigmalar, Java'nın 3 kuralı, ilkel türler, Scanner, dönüşüm, printf</td><td class="yildiz">★★</td></tr>
+    <tr><td><a href="#h3">3</a></td><td>Karar, döngü, switch, equals, hata ayıklayıcı</td><td class="yildiz">★★</td></tr>
+    <tr><td><a href="#h4">4</a></td><td>Diziler, paralel diziler, metotlar, bellek modeli (yığın/öbek)</td><td class="yildiz">★★</td></tr>
+    <tr><td><a href="#h5">5</a></td><td>Sınıf ve nesne, referans, nesne dizisi, örnek metodu, static</td><td class="yildiz">★★</td></tr>
+    <tr><td><a href="#h6">6</a></td><td>Kurucu, this, aşırı yükleme, paket, erişim belirleyiciler, kapsülleme</td><td class="yildiz">★★</td></tr>
+    <tr><td><a href="#h7">7</a></td><td>Nesne ilişkileri (bileşim/toplama), UML, record, enum</td><td class="yildiz">★★</td></tr>
+    <tr><td><a href="#h8">8</a></td><td>Kalıtım, extends, <b>super</b>, ezme, Object</td><td class="yildiz">★★★ kesin</td></tr>
+    <tr><td><a href="#h9">9</a></td><td>Çok biçimlilik, statik/çalışma zamanı türü, <b>derlenir mi?</b>, dönüşüm</td><td class="yildiz">★★★</td></tr>
+    <tr><td><a href="#h10">10</a></td><td>Soyut sınıf, <b>arayüz</b>, implements, UML'den kod</td><td class="yildiz">★★★</td></tr>
+    <tr><td><a href="#h11">11</a></td><td>İstisnalar: try/catch, checked–unchecked, throw/throws, null</td><td class="yildiz">★★★</td></tr>
+    <tr><td><a href="#h12">12</a></td><td>Jenerikler ve koleksiyonlar: List, Map, Set</td><td class="yildiz">★★</td></tr>
+    <tr><td><a href="#h13">13</a></td><td>Dosya girdi/çıktı: Path, try-with-resources, UTF-8, CSV</td><td class="yildiz">★★★</td></tr>
+    <tr><td><a href="#h14">14</a></td><td>Kod kalitesi: kod kokusu, DRY, refaktör, SRP, OCP</td><td class="yildiz">★</td></tr>
+    <tr><td><a href="#son">Son</a></td><td>Son tekrar listesi</td><td></td></tr>
+  </table>
+  <div class="kutu ipucu">Dönem boyunca tek program büyür: <b>depo ve satış uygulaması</b>. Her bölümün sorusu: <b>“Bu kavram programımızdaki hangi sorunu çözüyor?”</b> Finalde büyük olasılıkla: <b>super</b>, <b>derlenir mi / hangi metot çalışır</b> çizelgesi, <b>UML diyagramından kod</b>, <b>try/catch</b> ve dosya okuma/yazma.</div>
+</section>
+
+<!-- ============================ HAFTA 1 ============================ -->
+<section class="hafta" id="h1">
+<div class="hafta-ust"><span>Hafta 1 · ders 17.09.2026</span><span><span class="etiket vize">VİZE</span></span></div>
+<h2>Programlamadan Java'ya</h2>
+<h3>1.1 İşlemci ne yapabilir? (5 iş)</h3>
+<ol>
+<li><b>Aritmetik ve mantık:</b> toplama, çıkarma, bit işlemleri</li>
+<li><b>Karşılaştırma:</b> eşit mi, büyük mü?</li>
+<li><b>Bellekten okuma, belleğe yazma</b></li>
+<li><b>Dallanma:</b> sıradaki komutu koşula göre başka yerden almak</li>
+<li><b>Dış dünyayla alışveriş:</b> klavye, ekran, disk, ağ</li>
+</ol>
+<p><b>Algoritma tarif, program çeviridir.</b> İşlemci yalnızca <b>makine kodunu</b> anlar. Türkçe kullanmayız çünkü doğal dil <b>belirsizdir</b>; programlama dili <b>kuralları kesin, her satırının tek anlamı</b> olan yapay dildir.</p>
+<div class="iki">
+<div class="kutu ornek" style="margin:0"><b>Tarif (dilden bağımsız):</b><br>Adet pozitif değilse reddet · adet stoktan büyükse reddet · değilse stoktan düş ve onayla.</div>
+<pre style="margin:0">if (adet &gt; 0 &amp;&amp; adet &lt;= stok) {
+    stok = stok - adet;
+    System.out.println("Onaylandı");
+} else {
+    System.out.println("Reddedildi");
+}</pre>
+</div>
+<h3>1.2 Dilin iki yüzü ve seviyeler</h3>
+<ul>
+<li><b>Sözdizimi (syntax):</b> biçimi belirler (yazılış kuralları) · <b>Anlambilim (semantics):</b> o biçimin ne yapacağını belirler.</li>
+</ul>
+<table>
+<tr><th>Seviye</th><th>Özellik</th><th>Taşınabilirlik</th></tr>
+<tr><td><b>Makine kodu</b></td><td>Sayılarla kodlanmış komutlar; işlemci doğrudan çalıştırır</td><td>İşlemci ailesine bağlı</td></tr>
+<tr><td><b>Assembly</b></td><td>Makine komutlarının kısaltmalı adları</td><td>İşlemci ailesine bağlı</td></tr>
+<tr><td><b>Yüksek seviye</b> (Java, C, Python)</td><td>Donanım ayrıntısından uzak</td><td>Kaynak platformdan bağımsız</td></tr>
+</table>
+<p class="kucuk">Not: yüksek seviye “kolay” demek değil, “donanım ayrıntısından uzak” demektir.</p>
+<h3>1.3 Kaynak koddan çalışan programa</h3>
+<table>
+<tr><th></th><th>Derleme</th><th>Yorumlama</th><th>Karma (Java)</th></tr>
+<tr><td><b>Çeviri ne zaman?</b></td><td>Çalıştırmadan <b>önce bir kez</b></td><td><b>Her çalıştırmada</b>, satır satır</td><td>Önce bayt koda derlenir, JVM çalıştırır</td></tr>
+<tr><td><b>Akış</b></td><td>kaynak.c → derleyici → program → işlemci</td><td>kaynak.py → yorumlayıcı → işlemci</td><td>Baslangic.java → <b>javac</b> → Baslangic.class → <b>JVM</b> → işlemci</td></tr>
+<tr><td><b>Artı</b></td><td>Hızlı çalışır</td><td>Her yerde çalışır</td><td>“Bir kez yaz, her yerde çalıştır”</td></tr>
+<tr><td><b>Eksi</b></td><td>Her hedef için ayrı derleme</td><td>Çeviri her seferinde yeniden</td><td>JVM gerekir</td></tr>
+</table>
+<h3>1.4 “Java kurmak” ne demek? JDK · JRE · JVM</h3>
+<div class="sekil">
+<svg width="440" height="150" viewBox="0 0 440 150">
+<rect x="5" y="5" width="430" height="140" rx="8" fill="#eaf1fb" stroke="#1f4e8c" stroke-width="1.5"/><text x="16" y="24" font-size="12" font-weight="700" fill="#1f4e8c">JDK (geliştirme kiti): javac, java, jar, hata ayıklayıcı…</text>
+<rect x="20" y="36" width="400" height="98" rx="7" fill="#fff5d1" stroke="#c99700" stroke-width="1.5"/><text x="32" y="55" font-size="12" font-weight="700" fill="#8a6700">JRE (çalışma ortamı): standart kütüphane (String, Scanner…)</text>
+<rect x="38" y="66" width="364" height="56" rx="6" fill="#e7f5ec" stroke="#1e7a46" stroke-width="1.5"/><text x="220" y="90" font-size="12.5" font-weight="700" fill="#1e7a46" text-anchor="middle">JVM (Java sanal makinesi)</text><text x="220" y="108" font-size="10.5" fill="#1e7a46" text-anchor="middle">.class bayt kodunu çalıştırır (yorumlar + JIT ile derler)</text>
+</svg>
+</div>
+<div class="kutu duzelt"><ul>
+<li>“Dil önce Assembly koduna çevriliyor, sonra işlemci anlıyor” → İşlemci assembly'i değil, <b>makine kodunu</b> çalıştırır. Assembly, makine komutlarının insanın okuyabildiği adlarıdır; bazı derleyiciler ara adım olarak assembly üretir, sonra <b>assembler</b> onu makine koduna çevirir.</li>
+<li>“Karma yol: Hava” → <b>Java</b>. “Javac derler, java test eder” → <code>java</code> <b>çalıştırır</b> (JVM'i başlatır).</li>
+<li>2. hafta nottaki “katılım (inheritance)” → <b>kalıtım</b>.</li>
+</ul></div>
+<div class="kutu ipucu">Java tek bir şeyin adı değildir: <b>dil + kütüphane + JVM + araçlar</b>. <b>javac derler</b> (.java → .class), <b>java çalıştırır</b> (JVM'i başlatır). Program yazmak için <b>JDK</b> kurulur.</div>
+</section>
+
+<!-- ============================ HAFTA 2 ============================ -->
+<section class="hafta" id="h2">
+<div class="hafta-ust"><span>Hafta 2 · ders notunda 2. ve 3. hafta (24.09 · 01.10)</span><span><span class="etiket vize">VİZE</span></span></div>
+<h2>Girdi, işlem ve çıktı</h2>
+<h3>2.1 Java'nın senden istediği 3 şey</h3>
+<ol>
+<li><b>Her değişkenin türü yazılır</b> (int, double, boolean, String…) → derleyici her atamayı bu türe göre denetler.</li>
+<li><b>Her şey bir sınıfın içindedir</b> → program <code>main</code> metodundan başlar; <code>public class Baslangic</code> <b>Baslangic.java</b> dosyasında olmalıdır.</li>
+<li><b>Yazım kuralları katıdır</b> → her deyim <code>;</code> ile biter, bloklar <code>{ }</code> ile açılıp kapanır, <b>büyük/küçük harfe duyarlıdır</b>.</li>
+</ol>
+<h3>2.2 Paradigmalar (programı düşünme üslubu)</h3>
+<div class="kutu tanim"><b>Paradigma:</b> programı düzenleme ve onun hakkında düşünme üslubudur; <b>dil değildir</b>. Bir dil birden çok paradigmayı destekleyebilir. Soru: “stoğu 5 ve altında olan kaç ürün var?”</div>
+<table>
+<tr><th>Paradigma</th><th>Fikir</th><th>Örnek</th></tr>
+<tr><td><b>Buyurgan</b> (imperative)</td><td>Adım adım <b>nasıl</b></td><td><code>for (int i = 0; i &lt; stoklar.length; i++) if (stoklar[i] &lt;= 5) sayac++;</code></td></tr>
+<tr><td><b>Bildirimsel</b> (declarative)</td><td>Yalnızca <b>ne</b>; adımları sistem seçer</td><td><code>SELECT COUNT(*) FROM urun WHERE stok &lt;= 5;</code></td></tr>
+<tr><td><b>Yordamsal</b> (procedural)</td><td>Veri ayrı, işlem ayrı</td><td><code>if (stoklar[i] &lt;= 5) sayac++;</code></td></tr>
+<tr><td><b>Nesne yönelimli</b> (OO)</td><td><b>Kuralı ürün bilir</b></td><td><code>boolean kritikMi() { return stok &lt;= 5; }</code> → <code>if (u.kritikMi()) sayac++;</code></td></tr>
+<tr><td><b>Fonksiyonel</b></td><td>Sayaç yok, değişken yok</td><td><code>urunler.stream().filter(Urun::kritikMi).count()</code></td></tr>
+</table>
+<h4>Nesne tabanlı mı, nesne yönelimli mi? (Peter Wegner, 1987)</h4>
+<div class="akis"><span>Nesne tabanlı = nesne</span><i>+ sınıf →</i><span>Sınıf tabanlı</span><i>+ kalıtım →</i><span>Nesne yönelimli</span></div>
+<ul>
+<li><b>Nesne tabanlı (object-based):</b> dil nesneleri destekler; nesne kendi durumunu taşır ve durumuna yalnız kendi işlemleriyle dokunulmasına izin verir (iç yapı gizli).</li>
+<li><b>Sınıf tabanlı (class-based):</b> + <b>sınıf</b> = aynı yapıdaki nesneleri üreten kalıp.</li>
+<li><b>Nesne yönelimli (object-oriented):</b> + <b>kalıtım</b> = bir sınıfın başka bir sınıfın özel türü olarak tanımlanması (“bir türüdür”).</li>
+</ul>
+<h3>2.3 Derleme ve çalıştırma, ödev soruları</h3>
+<pre>javac --release 21 -encoding UTF-8 Baslangic.java   <span class="y">→ Baslangic.class</span>
+java Baslangic                                         <span class="y">→ JVM çalıştırır</span></pre>
+<ul>
+<li><b><code>--release 21</code>:</b> kodu Java 21 platformuna göre derler (daha yeni API'ları kullanmanı engeller).</li>
+<li><b><code>-encoding UTF-8</code>:</b> kaynak dosyanın karakter kodlaması; Türkçe harfler bozulmaz.</li>
+<li><b>Ortam değişkeni / PATH:</b> işletim sisteminin programlara verdiği ayarlar. <b>PATH</b>, bir komut yazıldığında çalıştırılabilir dosyanın <b>aranacağı klasörlerin listesidir</b>; JDK'nın <code>bin</code> klasörü PATH'te olmazsa <code>javac</code> “tanınmıyor” hatası verir. (<code>JAVA_HOME</code> = JDK'nın kurulu olduğu klasör.)</li>
+</ul>
+<h3>2.4 İlkel türler (8 tane) ve referans türleri</h3>
+<table>
+<tr><th>Tür</th><th>Bit</th><th>Aralık / değer</th><th>Grup</th></tr>
+<tr><td><code>byte</code></td><td class="c">8</td><td>−128 … 127</td><td rowspan="4">Tam sayı (kesir yok; fark yalnız aralık). Önce <b>int</b> düşünülür, büyük değer için <b>long</b></td></tr>
+<tr><td><code>short</code></td><td class="c">16</td><td>−32 768 … 32 767</td></tr>
+<tr><td><code>int</code></td><td class="c">32</td><td>≈ ±2,1 milyar</td></tr>
+<tr><td><code>long</code></td><td class="c">64</td><td>≈ ±9,2 × 10¹⁸ (sonuna <code>L</code>)</td></tr>
+<tr><td><code>float</code></td><td class="c">32</td><td>≈ 7 basamak (sonuna <code>f</code>)</td><td rowspan="2">Kesirli (yaklaşık)</td></tr>
+<tr><td><code>double</code></td><td class="c">64</td><td>≈ 15–16 basamak</td></tr>
+<tr><td><code>char</code></td><td class="c">16</td><td>Tek karakter, tek tırnak: <code>'A'</code></td><td>Karakter</td></tr>
+<tr><td><code>boolean</code></td><td class="c">—</td><td><code>true</code> / <code>false</code></td><td>Mantıksal</td></tr>
+</table>
+<table>
+<tr><th></th><th>İlkel tür (primitive)</th><th>Türetilmiş / referans türü</th></tr>
+<tr><td>Örnek</td><td>int, double, boolean, char</td><td>String, Scanner, Urun, diziler</td></tr>
+<tr><td>Değişken ne tutar?</td><td><b>Değerin kendisini</b></td><td>Nesneye giden <b>referansı</b> (adres)</td></tr>
+<tr><td>Varsayılan (alanda)</td><td>0, 0.0, false</td><td><code>null</code></td></tr>
+<tr><td>Metodu var mı?</td><td>Hayır</td><td>Evet (<code>s.length()</code>)</td></tr>
+<tr><td>Karşılaştırma</td><td><code>==</code> değeri karşılaştırır</td><td><code>==</code> kimliği, <code>equals</code> içeriği</td></tr>
+</table>
+<h3>2.5 Scanner ile girdi</h3>
+<pre>import java.util.Scanner;
+public class Main {
+    public static void main(String[] args) {
+        Scanner girdi = new Scanner(System.in);
+        System.out.print("Koli sayısı: ");         <span class="y">// istem (prompt)</span>
+        int koli = girdi.nextInt();
+        System.out.print("Bir kolinin ağırlığı: ");
+        double agirlik = girdi.nextDouble();      <span class="y">// tr_TR yerel ayarında 2,5 yazılır!</span>
+        System.out.println("Toplam: " + koli * agirlik + " kg");
+    }
+}</pre>
+<div class="kutu dikkat"><b>nextInt() + nextLine() tuzağı:</b> <code>nextInt()</code> sayıyı okur ama Enter'ın bıraktığı <b>satır sonunu</b> tamponda bırakır; hemen ardından gelen <code>nextLine()</code> bu boş satırı okur ve <code>""</code> döner. Çözüm: araya boş bir <code>girdi.nextLine();</code> koymak.
+<pre style="margin:4px 0 0">int adet = girdi.nextInt();
+girdi.nextLine();                          <span class="y">// satır sonunu temizle</span>
+String urunAdi = girdi.nextLine();</pre>
+Yerel ayar (locale) ondalık ayırıcıyı belirler: Türkçe ayarda <code>nextDouble</code> <b>virgül</b> bekler; nokta girilirse <b>InputMismatchException</b>.</div>
+<h3>2.6 Tür dönüşümü ve aritmetik tuzakları</h3>
+<table>
+<tr><th>Kavram</th><th>Açıklama</th><th>Örnek</th></tr>
+<tr><td><b>Genişletme</b> (widening)</td><td>Dar → geniş tür; <b>kendiliğinden</b></td><td><code>int → long → double</code></td></tr>
+<tr><td><b>Daraltma</b> (narrowing)</td><td>Geniş → dar; <b>açık dönüşüm</b> (cast) şart, kesir/bit atılır</td><td><code>(int) 3.99</code> → 3</td></tr>
+<tr><td><b>Tür yükseltme</b></td><td>İşlem en az int ile; taraflardan biri double ise double'da yapılır</td><td><code>5 / 2</code> → 2 · <code>5 / 2.0</code> → 2.5</td></tr>
+<tr><td><b>Taşma</b> (overflow)</td><td>Aralık aşılınca sessizce “döner”</td><td><code>Integer.MAX_VALUE + 1</code> → −2 147 483 648</td></tr>
+<tr><td><b>Yuvarlama</b></td><td><code>Math.round</code> en yakın tam sayıya (long döner)</td><td><code>Math.round(2.5)</code> → 3</td></tr>
+</table>
+<div class="kutu ornek"><b>Nottaki önemli örnek:</b> cast yalnızca <b>hemen sağındaki</b> değere uygulanır.
+<pre style="margin:4px 0 0">System.out.println((double) (70 + 85) / 2);    <span class="y">// 155.0 / 2 = 77.5</span>
+System.out.println((double) ((70 + 85) / 2));  <span class="y">// önce 155/2 = 77 (tam sayı bölmesi) → 77.0</span></pre></div>
+<table>
+<tr><th>Sıfıra bölme</th><th>Sonuç</th></tr>
+<tr><td><code>5 / 0</code> (int)</td><td><b>ArithmeticException: / by zero</b> → program durur</td></tr>
+<tr><td><code>5.0 / 0</code> (double, float)</td><td><b>Infinity</b> (sonsuz), hata yok</td></tr>
+<tr><td><code>0.0 / 0</code></td><td><b>NaN</b> (Not a Number), hata yok</td></tr>
+</table>
+<div class="kutu dikkat">Nottaki <code>System.out.print(0,1+0,2)</code> hatası: <b>kaynak kodda ondalık ayırıcı her zaman noktadır</b>. Virgül, argümanları ayırır; bu satır <b>derlenmez</b>. Virgül/nokta farkı yalnızca <b>kullanıcı girdisinde</b> (Scanner, yerel ayar) ve printf çıktısında görülür.</div>
+<p><code>0.1 + 0.2</code> → <code>0.30000000000000004</code>: double ikili kesir saklar, 0,1'i tam tutamaz → para hesabı <b>kuruş cinsinden long/int</b> ile yapılır (derste fiyatlar kuruş).</p>
+<h3>2.7 printf: biçim belirteci ve alan genişliği</h3>
+<table>
+<tr><th>Belirteç</th><th>Anlam</th><th>Örnek → çıktı</th></tr>
+<tr><td><code>%s</code></td><td>Metin</td><td><code>"%8s", "Fare"</code> → <code>"    Fare"</code> (sağa yaslı)</td></tr>
+<tr><td><code>%-8s</code></td><td>Eksi = sola yasla</td><td><code>"Fare    "</code></td></tr>
+<tr><td><code>%d</code></td><td>Tam sayı</td><td><code>"%5d", 42</code> → <code>"   42"</code></td></tr>
+<tr><td><code>%05d</code></td><td>0 ile başlayan genişlik → boşluk yerine 0</td><td><code>"00042"</code></td></tr>
+<tr><td><code>%.2f</code></td><td>Ondalıklı, 2 basamak (Türkçe ayarda virgül)</td><td><code>"%.2f", 3.14159</code> → <code>3,14</code></td></tr>
+<tr><td><code>%n</code></td><td>Satır sonu</td><td></td></tr>
+</table>
+<div class="kutu ipucu">Değer genişlikten kısaysa <b>boşlukla doldurulur ve sağa yaslanır</b>; <b>-</b> sola yaslar; <b>0</b> sıfırla doldurur. Bileşik atama (<code>+=</code>) sonucu sessizce sol tarafın türüne çevirir.</div>
+</section>
+
+<!-- ============================ HAFTA 3 ============================ -->
+<section class="hafta" id="h3">
+<div class="hafta-ust"><span>Hafta 3 · ders notunda 4. hafta (08.10)</span><span><span class="etiket vize">VİZE</span><span class="etiket final">sınav sorusu olabilir</span></span></div>
+<h2>Karar, döngü ve hata ayıklayıcı</h2>
+<h3>3.1 Karşılaştırma, atama, eşitlik</h3>
+<ul>
+<li>Karşılaştırma işleçleri <code>== != &lt; &lt;= &gt; &gt;=</code> → sonuç <b>boolean</b> (true/false).</li>
+<li><b>Atama</b> <code>=</code> (sağdakini soldakine yazar) · <b>eşitlik sınaması</b> <code>==</code> (hiçbir şeyi değiştirmez).</li>
+</ul>
+<div class="kutu dikkat"><b>Tek eşittir tuzağı:</b> <code>if (stok = 0)</code> atamadır, sınama değildir. Java'da koşul <b>boolean</b> olmak zorunda olduğu için bu satır <b>derlenmez</b> (“incompatible types: int cannot be converted to boolean”). Doğrusu <code>if (stok == 0)</code>.</div>
+<h3>3.2 if / else if / else ve mantıksal işleçler</h3>
+<pre>if (stok == 0) {
+    System.out.println("Tükendi");
+} else if (stok &lt;= 5) {
+    System.out.println("Kritik");
+} else {
+    System.out.println("Yeterli");
+}</pre>
+<table>
+<tr><th>İşleç</th><th>Anlam</th><th>Kısa devre</th></tr>
+<tr><td><code>&amp;&amp;</code></td><td>VE: ikisi de true</td><td>Sol false ise sağa bakmaz</td></tr>
+<tr><td><code>||</code></td><td>VEYA: biri true</td><td>Sol true ise sağa bakmaz</td></tr>
+<tr><td><code>!</code></td><td>DEĞİL</td><td>—</td></tr>
+</table>
+<p><b>Sınır değeri:</b> kuralın değiştiği nokta ve komşuları (stok 0, 5, 6) önce sınanır.</p>
+<h3>3.3 Metin karşılaştırma: == değil equals</h3>
+<pre>String cevap = girdi.nextLine();            <span class="y">// kullanıcı "evet" yazdı</span>
+System.out.println(cevap == "evet");        <span class="y">// false → iki AYRI nesne (kimlik)</span>
+System.out.println(cevap.equals("evet"));   <span class="y">// true  → içerik aynı</span>
+System.out.println(cevap.equals("Evet"));   <span class="y">// false → büyük/küçük harfe duyarlı</span>
+System.out.println(cevap.equalsIgnoreCase("Evet")); <span class="y">// true</span></pre>
+<div class="kutu duzelt">Notta “primitive tip değişkenleri referans tutar” yazıyor; tersi doğru: <b>String bir sınıftır (referans türü)</b>. Değişken nesnenin kendisini değil <b>referansını</b> tutar; <code>==</code> iki referansın <b>aynı nesneyi</b> gösterip göstermediğine bakar. İçerik için <code>equals</code> kullanılır. İlkel türlerde (int) <code>==</code> değeri karşılaştırır.</div>
+<div class="kutu duzelt">“Değişken olarak final kullanılmaz” → <code>final</code> bir <b>anahtar sözcüktür</b>, değişken <b>adı</b> olamaz. Ama <code>final int KDV = 20;</code> geçerlidir ve değişkeni <b>sabit</b> yapar (yeniden atanamaz).</div>
+<h3>3.4 switch (ok biçimi) ve menü</h3>
+<pre>boolean devam = true;                       <span class="y">// bayrak (flag)</span>
+while (devam) {
+    int secim = girdi.nextInt();
+    switch (secim) {
+        case 1 -&gt; System.out.println("Satış");
+        case 2 -&gt; System.out.println("Stok: " + stok);
+        case 0 -&gt; devam = false;
+        default -&gt; System.out.println("Geçersiz");
+    }
+}</pre>
+<p>Ok biçiminde <b>düşme (fall-through) yoktur</b>; eski <code>case 1:</code> biçiminde <code>break</code> unutulursa alttaki dallar da çalışır.</p>
+<h3>3.5 Döngüler ve kalıplar</h3>
+<table>
+<tr><th>Döngü</th><th>Ne zaman?</th></tr>
+<tr><td><code>for</code></td><td>Tur sayısı belli</td></tr>
+<tr><td><code>while</code></td><td>Koşul sağlandıkça (0 kez de çalışabilir)</td></tr>
+<tr><td><code>do-while</code></td><td>Gövde <b>en az bir kez</b> çalışacaksa → <b>girdi doğrulama</b></td></tr>
+</table>
+<table>
+<tr><th>Kalıp</th><th>Görev</th></tr>
+<tr><td><b>Sayaç</b></td><td>Her turda 1 artar; “kaç kez?”</td></tr>
+<tr><td><b>Toplayıcı</b></td><td>Her turun değerini kendine ekler (<code>toplam += n</code>)</td></tr>
+<tr><td><b>Bekçi değer</b> (sentinel)</td><td>Girdinin bittiğini bildiren özel değer (ör. 0)</td></tr>
+<tr><td><b>Bayrak</b> (flag)</td><td>Döngünün sürüp sürmediğini tutan boolean</td></tr>
+</table>
+<div class="iki">
+<div>
+<h4>i++ ile ++i farkı</h4>
+<pre>int i = 5;
+int a = i++;   <span class="y">// a = 5, sonra i = 6 (önce kullan, sonra artır)</span>
+int j = 5;
+int b = ++j;   <span class="y">// j = 6, sonra b = 6 (önce artır, sonra kullan)</span></pre>
+<p class="kucuk">Tek başına satırda (<code>i++;</code>) ikisi aynıdır; fark yalnız bir ifadenin içinde görünür.</p>
+</div>
+<div>
+<h4>do-while ile girdi doğrulama</h4>
+<pre>int adet;
+do {
+    System.out.print("Adet (1-99): ");
+    adet = girdi.nextInt();
+} while (adet &lt; 1 || adet &gt; 99);</pre>
+</div>
+</div>
+<h3>3.6 Sınav sorusu olabilir: kullanıcının belirlediği çarpım tablosu</h3>
+<pre>Scanner scanner = new Scanner(System.in);
+System.out.print("Sayıyı gir: ");
+int sayi = scanner.nextInt();
+
+System.out.print("    |");                      <span class="y">// başlık satırı</span>
+for (int j = 1; j &lt;= sayi; j++) System.out.printf("%4d", j);
+System.out.println();
+System.out.print("----+");                      <span class="y">// ayırıcı çizgi</span>
+for (int j = 1; j &lt;= sayi; j++) System.out.print("----");
+System.out.println();
+
+for (int i = 1; i &lt;= sayi; i++) {               <span class="y">// dış döngü: satırlar</span>
+    System.out.printf("%3d |", i);
+    for (int j = 1; j &lt;= sayi; j++) {           <span class="y">// iç döngü: sütunlar</span>
+        System.out.printf("%4d", i * j);         <span class="y">// 4 karakter genişlik, sağa yaslı</span>
+    }
+    System.out.println();
+}</pre>
+<div class="kutu ornek"><b>Ödev (otopark gişesi):</b> Görevli her araç için tür, giriş ve çıkış saatini girer. Otomobil tarifesi: <b>15 dk ücretsiz</b> · 1 saate kadar 60 TL · 3 saate kadar 100 TL · 6 saate kadar 150 TL · 6 saatten sonra başlayan her saat +30 TL · <b>günlük tavan 400 TL</b>. Motosiklet <b>yarısını</b>, minibüs <b>1,5 katını</b> öder. Vardiya sonunda: araç sayısı, ücretsiz çıkan araç sayısı, en uzun kalış, kasa.
+<pre style="margin:4px 0 0">int sure = cikisDk - girisDk;                <span class="y">// saatleri dakikaya çevir: sa*60 + dk</span>
+if (sure &lt; 0) sure += 24 * 60;               <span class="y">// gece yarısını geçen kalış</span>
+int ucret;
+if (sure &lt;= 15) ucret = 0;
+else if (sure &lt;= 60) ucret = 60;
+else if (sure &lt;= 180) ucret = 100;
+else if (sure &lt;= 360) ucret = 150;
+else ucret = 150 + ((sure - 360 + 59) / 60) * 30;  <span class="y">// başlayan her saat (yukarı yuvarla)</span>
+if (ucret &gt; 400) ucret = 400;                 <span class="y">// tavan</span>
+<span class="y">// tür katsayısı: motosiklet ucret / 2, minibüs ucret * 3 / 2 → sayaç, toplayıcı, en büyük kalıpları</span></pre></div>
+<h3>3.7 Hata türleri ve hata ayıklayıcı</h3>
+<ul>
+<li><b>Derleme hatası:</b> sözdizimi/tür hatası; program hiç çalışmaz (dosya, satır, açıklama ve <code>^</code> ile bildirilir).</li>
+<li><b>Çalışma zamanı hatası (istisna):</b> çalışırken durur (ArithmeticException, InputMismatchException).</li>
+<li><b>Mantık hatası:</b> hata vermeden <b>yanlış sonuç</b> üretir → <b>izleme tablosu</b> ve <b>hata ayıklayıcı</b> ile bulunur.</li>
+<li>Hata ayıklayıcı: <b>kesme noktası</b> (breakpoint), <b>adım adım ilerleme</b> (step over), <b>izleme ifadesi</b> (watch), <b>koşullu kesme noktası</b>. Hatanın göründüğü yer ile üretildiği yer farklı olabilir.</li>
+<li><b>Sonsuz döngü:</b> koşulu hiç false olmayan döngü.</li>
+</ul>
+</section>
+
+<!-- ============================ HAFTA 4 ============================ -->
+<section class="hafta" id="h4">
+<div class="hafta-ust"><span>Hafta 4 · ders notunda 5. hafta (15.10)</span><span><span class="etiket vize">VİZE</span></span></div>
+<h2>Diziler, metotlar ve bellek modeli</h2>
+<h3>4.1 Dizi</h3>
+<div class="kutu tanim"><b>Dizi (array):</b> aynı türden, sabit sayıda değeri tek bir ad altında tutan yapı. Her değere <b>eleman</b>, sıra numarasına <b>indis (index)</b> denir. Java'da indis <b>0'dan</b> başlar; N elemanlı dizinin indisleri <b>0 … N−1</b>'dir. Elemana <code>ad[indis]</code> ile ulaşılır, eleman sayısı <code>ad.length</code>. Boyut oluşturulduğu anda belirlenir ve <b>sonradan değişmez</b>.</div>
+<pre>int[] stoklar = new int[5];                 <span class="y">// 5 eleman, hepsi 0 (varsayılan)</span>
+String[] kodlar = {"U-101", "U-102", "U-103"};  <span class="y">// 3 eleman</span>
+stoklar[1] = 14;
+System.out.println(stoklar.length);         <span class="y">// 5  (length bir alan; parantez yok)</span>
+stoklar[5] = 3;                             <span class="y">// ArrayIndexOutOfBoundsException!</span></pre>
+<div class="sekil">
+<svg width="470" height="112" viewBox="0 0 470 112">
+<text x="10" y="58" font-size="13" font-weight="700" fill="#1f4e8c">stoklar</text>
+<rect x="70" y="42" width="34" height="24" fill="#fff" stroke="#1d2330"/><circle cx="87" cy="54" r="4" fill="#1d2330"/>
+<line x1="91" y1="54" x2="160" y2="54" stroke="#1d2330" stroke-width="1.4"/><polygon points="160,54 151,49 151,59" fill="#1d2330"/>
+<g font-size="13" text-anchor="middle">
+<rect x="165" y="38" width="56" height="34" fill="#eaf1fb" stroke="#1d2330"/><text x="193" y="60">7</text>
+<rect x="221" y="38" width="56" height="34" fill="#fff5d1" stroke="#1d2330"/><text x="249" y="60">14</text>
+<rect x="277" y="38" width="56" height="34" fill="#eaf1fb" stroke="#1d2330"/><text x="305" y="60">21</text>
+<rect x="333" y="38" width="56" height="34" fill="#eaf1fb" stroke="#1d2330"/><text x="361" y="60">0</text>
+<rect x="389" y="38" width="56" height="34" fill="#eaf1fb" stroke="#1d2330"/><text x="417" y="60">0</text>
+</g>
+<g font-size="11" text-anchor="middle" fill="#b3261e" font-weight="700"><text x="193" y="88">[0]</text><text x="249" y="88">[1]</text><text x="305" y="88">[2]</text><text x="361" y="88">[3]</text><text x="417" y="88">[4]</text></g>
+<text x="305" y="26" font-size="10.5" text-anchor="middle" fill="#5f6670">öbekteki (heap) dizi nesnesi · length = 5 (kapasite)</text>
+<text x="87" y="88" font-size="10" text-anchor="middle" fill="#5f6670">referans</text>
+<text x="305" y="106" font-size="10" text-anchor="middle" fill="#5f6670">indis 0'dan başlar · son indis = length − 1</text>
+</svg>
+</div>
+<h3>4.2 Diziyi dolaşmak</h3>
+<p><b>Dolaşmak:</b> dizinin elemanlarını baştan sona sırayla ele almak.</p>
+<div class="iki">
+<pre style="margin:0"><span class="y">// sayaçlı for: indis gerekiyorsa</span>
+for (int i = 0; i &lt; stoklar.length; i++) {
+    System.out.println(i + ": " + stoklar[i]);
+}</pre>
+<pre style="margin:0"><span class="y">// gelişmiş for (for-each): indissiz okuma</span>
+int toplam = 0;
+for (int n : stoklar) {
+    toplam += n;            <span class="y">// toplayıcı</span>
+}</pre>
+</div>
+<p class="kucuk">for-each ile dizinin elemanı <b>değiştirilemez</b> (n bir kopya) ve indis bilinmez. Diğer kalıplar: <b>koşullu sayma</b>, <b>doğrusal arama</b> (baştan sona tek tek dene).</p>
+<h3>4.3 Paralel diziler</h3>
+<div class="kutu tanim"><b>Paralel diziler:</b> bir varlığın farklı bilgilerinin <b>ayrı dizilerde, aynı indiste</b> tutulduğu düzen. Bir dizinin bütün elemanları aynı türden olduğu için farklı türdeki bilgiler ayrı dizilere konur. Örn. <code>kodlar[1], adlar[1], fiyatlar[1], stoklar[1]</code> = farenin bilgileri.</div>
+<div class="sekil">
+<svg width="520" height="160" viewBox="0 0 520 160">
+<g font-size="11">
+<text x="8" y="44" font-weight="700" fill="#1f4e8c">kodlar</text><text x="8" y="72" font-weight="700" fill="#1f4e8c">adlar</text><text x="8" y="100" font-weight="700" fill="#1f4e8c">fiyatlar</text><text x="8" y="128" font-weight="700" fill="#1f4e8c">stoklar</text>
+</g>
+<rect x="166" y="16" width="118" height="128" rx="6" fill="#fff5d1" stroke="#c99700" stroke-width="2"/>
+<g font-size="11" text-anchor="middle">
+<rect x="70" y="28" width="90" height="24" fill="#fff" stroke="#1d2330"/><text x="115" y="44">"U-101"</text>
+<rect x="170" y="28" width="110" height="24" fill="#fff" stroke="#1d2330"/><text x="225" y="44">"U-102"</text>
+<rect x="290" y="28" width="100" height="24" fill="#fff" stroke="#1d2330"/><text x="340" y="44">"U-103"</text>
+<rect x="70" y="56" width="90" height="24" fill="#fff" stroke="#1d2330"/><text x="115" y="72">"Klavye"</text>
+<rect x="170" y="56" width="110" height="24" fill="#fff" stroke="#1d2330"/><text x="225" y="72">"Fare"</text>
+<rect x="290" y="56" width="100" height="24" fill="#fff" stroke="#1d2330"/><text x="340" y="72">"Monitör"</text>
+<rect x="70" y="84" width="90" height="24" fill="#fff" stroke="#1d2330"/><text x="115" y="100">44900</text>
+<rect x="170" y="84" width="110" height="24" fill="#fff" stroke="#1d2330"/><text x="225" y="100">29900</text>
+<rect x="290" y="84" width="100" height="24" fill="#fff" stroke="#1d2330"/><text x="340" y="100">189900</text>
+<rect x="70" y="112" width="90" height="24" fill="#fff" stroke="#1d2330"/><text x="115" y="128">12</text>
+<rect x="170" y="112" width="110" height="24" fill="#fff" stroke="#1d2330"/><text x="225" y="128">5</text>
+<rect x="290" y="112" width="100" height="24" fill="#fff" stroke="#1d2330"/><text x="340" y="128">3</text>
+</g>
+<g font-size="11" text-anchor="middle" fill="#b3261e" font-weight="700"><text x="115" y="158">[0]</text><text x="225" y="158">[1] = Fare</text><text x="340" y="158">[2]</text></g>
+<text x="225" y="11" font-size="10.5" text-anchor="middle" fill="#8a6700" font-weight="700">bir sütun = bir ürün</text>
+<g font-size="10.5" fill="#5f6670"><text x="398" y="44">String[]</text><text x="398" y="72">String[]</text><text x="398" y="100">int[] (kuruş)</text><text x="398" y="128">int[]</text></g>
+</svg>
+</div>
+<div class="kutu dikkat">“Aynı indis = aynı ürün” kuralını <b>derleyici bilmez</b>. Bir bilgi yanlış indise yazılırsa program <b>derlenir</b> ama ürünlerin bilgileri karışır. (Bu sorun 5. haftada <b>sınıf</b> ile çözülür: bir ürünün bütün bilgisi tek nesnede.)<br><b>Kapasite</b> = dizinin <code>length</code>'i (değişmez) · <b>kayıt sayısı</b> = baştan itibaren dolu eleman sayısı.</div>
+<h3>4.4 Metot</h3>
+<div class="kutu tanim"><b>Metot:</b> belirli bir işi yapan, adı olan program parçası; akış şemasındaki alt sürecin Java karşılığı. Bir kez tanımlanır, gereken her yerden adıyla çağrılır. Girdisini <b>parametrelerinden</b> alır, sonucunu <b>dönüş değeriyle</b> verir. Sınıfın içinde, başka metotların dışında yazılır; <code>main</code> de bir metottur.</div>
+<pre>public static void main(String[] args) {
+    int[] uc = {12, 5, 3};
+    int t = toplamStok(uc);                 <span class="y">// çağrı; uc = argüman</span>
+    System.out.println("toplamStok: " + t); <span class="y">// 20</span>
+}
+static int toplamStok(int[] stoklar) {      <span class="y">// başlık: dönüş türü + ad + parametre</span>
+    int toplam = 0;                          <span class="y">// yerel değişken</span>
+    for (int s : stoklar) toplam += s;
+    return toplam;                           <span class="y">// dönüş değeri</span>
+}</pre>
+<table>
+<tr><th>Terim</th><th>Anlam</th></tr>
+<tr><td><b>Parametre / argüman</b></td><td>Başlıktaki girdi değişkeni / çağrıda verilen değer</td></tr>
+<tr><td><b>void</b></td><td>Değer döndürmeyen metodun dönüş türü</td></tr>
+<tr><td><b>Yerel değişken</b></td><td>Metodun içinde tanımlanır, yalnız metot çalışırken vardır; <b>varsayılan değeri yoktur</b></td></tr>
+<tr><td><b>static</b> <span class="etiket final">sorulabilir</span></td><td>Metot <b>sınıfa</b> aittir, nesne oluşturmadan çağrılır. <code>main</code> static olduğu için main'den doğrudan çağrılan yardımcı metotlar da static yazılır.</td></tr>
+</table>
+<h3>4.5 Bellek modeli: yığın (stack) ve öbek (heap)</h3>
+<div class="sekil">
+<svg width="500" height="170" viewBox="0 0 500 170">
+<rect x="10" y="20" width="200" height="140" rx="6" fill="#eaf1fb" stroke="#1f4e8c"/><text x="110" y="14" font-size="11.5" font-weight="700" text-anchor="middle" fill="#1f4e8c">YIĞIN (stack) · çerçeveler</text>
+<rect x="22" y="30" width="176" height="58" fill="#fff" stroke="#1d2330"/><text x="30" y="44" font-size="10" fill="#5f6670">toplamStok çerçevesi (üstte)</text>
+<text x="30" y="62" font-size="11">toplam = 20</text><text x="30" y="80" font-size="11">stoklar</text>
+<rect x="150" y="68" width="26" height="16" fill="#fff" stroke="#1d2330"/><circle cx="163" cy="76" r="3.5" fill="#1d2330"/>
+<rect x="22" y="94" width="176" height="58" fill="#fff" stroke="#1d2330"/><text x="30" y="108" font-size="10" fill="#5f6670">main çerçevesi</text>
+<text x="30" y="126" font-size="11">t = 20</text><text x="30" y="144" font-size="11">uc</text>
+<rect x="150" y="132" width="26" height="16" fill="#fff" stroke="#1d2330"/><circle cx="163" cy="140" r="3.5" fill="#1d2330"/>
+<rect x="300" y="20" width="190" height="140" rx="6" fill="#e7f5ec" stroke="#1e7a46"/><text x="395" y="14" font-size="11.5" font-weight="700" text-anchor="middle" fill="#1e7a46">ÖBEK (heap) · nesneler</text>
+<g font-size="12" text-anchor="middle"><rect x="325" y="72" width="44" height="28" fill="#fff" stroke="#1d2330"/><text x="347" y="91">12</text><rect x="369" y="72" width="44" height="28" fill="#fff" stroke="#1d2330"/><text x="391" y="91">5</text><rect x="413" y="72" width="44" height="28" fill="#fff" stroke="#1d2330"/><text x="435" y="91">3</text></g>
+<path d="M166 76 C 230 76, 270 80, 320 82" fill="none" stroke="#b3261e" stroke-width="1.4"/><polygon points="324,82 313,77 313,87" fill="#b3261e"/>
+<path d="M166 140 C 240 140, 280 110, 320 92" fill="none" stroke="#b3261e" stroke-width="1.4"/><polygon points="324,90 312,90 317,99" fill="#b3261e"/>
+<text x="395" y="124" font-size="10" text-anchor="middle" fill="#5f6670">tek dizi nesnesi, iki referans</text>
+<text x="395" y="138" font-size="10" text-anchor="middle" fill="#5f6670">(argüman = referansın kopyası)</text>
+</svg>
+</div>
+<ul>
+<li><b>Çerçeve (frame):</b> bir metot çağrısının parametrelerini ve yerel değişkenlerini taşıyan bellek bölümü; çağrılar <b>yığında</b> üst üste durur, metot bitince çerçevesi silinir.</li>
+<li><b>Öbek:</b> <code>new</code> ile oluşan nesneler (diziler dahil) burada durur. Değişken nesneyi değil <b>referansı</b> tutar.</li>
+<li><b>Değerle aktarım:</b> Java argümanın <b>değerini kopyalar</b>. İlkel türde değer kopyalanır (metot değiştirse de çağıranınki değişmez); dizi/nesnede <b>referans</b> kopyalanır → metot dizinin <b>elemanını</b> değiştirirse çağıran da görür.</li>
+<li><b>Komut satırı argümanı:</b> <code>java Program a b</code> → <code>args[0] = "a"</code>.</li>
+</ul>
+<div class="kutu ipucu">Dizi = aynı tür, sabit boyut, indis 0…length−1. Paralel dizilerde tutarlılık programcıya kalır. Metot = parametre al, return ile sonuç ver. Yerel değişken yığında ve varsayılansız; nesne öbekte ve alanları varsayılanlı.</div>
+</section>
+
+<!-- ============================ HAFTA 5 ============================ -->
+<section class="hafta" id="h5">
+<div class="hafta-ust"><span>Hafta 5 · ders notunda 6. hafta (22.10)</span><span><span class="etiket vize">VİZE</span></span></div>
+<h2>Sınıf ve nesne</h2>
+<h3>5.1 Nesne, sınıf, örnek</h3>
+<div class="kutu tanim"><b>Sınıf (class):</b> bir türden nesnelerin hangi bilgileri (<b>alanlar</b>) taşıyacağını ve hangi işlemleri (<b>metotlar</b>) yapabileceğini tanımlayan <b>kalıp</b>; yeni bir <b>tür</b> tanımlar.<br><b>Nesne (object):</b> bir sınıftan <code>new</code> ile oluşturulan ve her alan için kendi değerini taşıyan varlık. Sınıfın bir <b>örneği (instance)</b> de denir. Bir sınıftan istenildiği kadar nesne oluşturulabilir.</div>
+<table>
+<tr><th>Nesnenin 3 özelliği</th><th>Anlamı</th></tr>
+<tr><td><b>Durum</b> (state)</td><td>Alanlarının o anki değerleri; zamanla değişir</td></tr>
+<tr><td><b>Davranış</b> (behavior)</td><td>Yapabildiği işler = örnek metotları</td></tr>
+<tr><td><b>Kimlik</b> (identity)</td><td>Onu ötekilerden ayıran şey; durumdan bağımsız. Aynı bilgili iki nesne yine <b>iki ayrı</b> nesnedir</td></tr>
+</table>
+<p><b>Soyutlama:</b> gerçek varlıktan problemin gerektirdiği özellikleri seçerek <b>model</b> kurmak (klavyenin sayısız özelliğinden yalnız kod, ad, fiyat, stok). String ve Scanner da birer sınıftır.</p>
+<div class="iki">
+<div>
+<h4>UML sınıf kutusu (3 bölme)</h4>
+<svg width="230" height="150" viewBox="0 0 230 150">
+<rect x="10" y="6" width="210" height="138" fill="#fff" stroke="#1d2330" stroke-width="1.5"/>
+<text x="115" y="25" font-size="13" font-weight="700" text-anchor="middle">Urun</text>
+<line x1="10" y1="34" x2="220" y2="34" stroke="#1d2330"/>
+<g font-size="11" font-family="Consolas, monospace"><text x="18" y="50">- kod : String</text><text x="18" y="64">- ad : String</text><text x="18" y="78">- fiyat : int</text><text x="18" y="92">- stok : int</text></g>
+<line x1="10" y1="100" x2="220" y2="100" stroke="#1d2330"/>
+<g font-size="11" font-family="Consolas, monospace"><text x="18" y="116">+ cikar(adet : int) : void</text><text x="18" y="132">+ kritikMi() : boolean</text></g>
+</svg>
+<p class="kucuk">Ad · alanlar · metotlar. <b>−</b> private, <b>+</b> public, <b>#</b> protected, <b>~</b> paket.</p>
+</div>
+<div>
+<h4>new ve nokta (.)</h4>
+<pre>Urun klavye = new Urun();
+klavye.kod = "U-101";
+klavye.ad = "Klavye";
+klavye.fiyat = 44900;   <span class="y">// kuruş</span>
+klavye.stok = 52;</pre>
+<p class="kucuk">Nesne <code>new</code> ile oluşturulur, alanına <b>nokta</b> ile ulaşılır. Problem metnindeki <b>isimler → sınıf/alan</b>, <b>fiiller → metot</b> adayıdır.</p>
+</div>
+</div>
+<h3>5.2 Referans, null, ==</h3>
+<ul>
+<li>Sınıf türündeki değişken nesneyi değil, öbekteki nesneye giden <b>referansı</b> tutar.</li>
+<li><b>Atama yeni nesne oluşturmaz:</b> <code>Urun b = klavye;</code> → iki değişken <b>aynı nesneyi</b> gösterir (referans paylaşımı / aliasing). <code>b.stok = 0</code> klavyenin stoğunu da sıfırlar.</li>
+<li><code>==</code> kimliği karşılaştırır (3. haftadaki equals kuralının nedeni).</li>
+<li><b>null:</b> hiçbir nesneyi göstermeyen referans. null üzerinden alan/metot → <b>NullPointerException</b>.</li>
+<li><b>Varsayılan değer:</b> alanlar ve dizi elemanları 0 / false / null alır; <b>yerel değişkenler almaz</b> (değer verilmeden kullanılırsa derlenmez).</li>
+</ul>
+<h3>5.3 Nesne dizisi</h3>
+<pre>Urun[] katalog = new Urun[5];
+System.out.println(katalog[3]);        <span class="y">// null  (hücre referans tutar, başta hepsi null)</span>
+System.out.println(katalog[3].kod);    <span class="y">// NullPointerException!</span>
+katalog[0] = new Urun();               <span class="y">// nesne ayrıca new ile oluşturulmalı</span></pre>
+<p>Eleman türü bir sınıf olan dizi; hücreler nesneleri değil, nesnelere giden <b>referansları</b> tutar.</p>
+<h3>5.4 Örnek metodu, mesaj, static</h3>
+<pre>class Urun {
+    String kod, ad; int fiyat, stok;
+    boolean kritikMi() { return stok &lt;= 5; }     <span class="y">// örnek metodu: kendi stoğunu kullanır</span>
+}
+klavye.kritikMi();   <span class="y">// klavyeye "kritik misin?" mesajı; hedef nesne = klavye</span></pre>
+<ul>
+<li><b>Örnek metodu:</b> static olmadan yazılır, nesne üzerinden çağrılır, <b>o nesnenin alanlarıyla</b> çalışır. Aynı metot hangi nesneye gönderilirse onun stoğunu kullanır.</li>
+<li><b>Bilgiyi tutan uygular</b> (information expert): bir iş, o iş için gereken bilgiyi tutan sınıfa verilir → stok kuralı Urun'da.</li>
+<li>Hesaplanan bilgi (kritik mi?) alanda <b>saklanmaz</b>, metotla hesaplanır.</li>
+</ul>
+<table>
+<tr><th></th><th>Örnek üyesi</th><th>Sınıf üyesi (<code>static</code>)</th></tr>
+<tr><td>Kime ait?</td><td>Her nesneye; her nesnede ayrı kopya</td><td><b>Sınıfa</b>; tek kopya, bütün nesneler paylaşır</td></tr>
+<tr><td>Çağrı</td><td><code>klavye.kritikMi()</code></td><td><code>Urun.sayac</code>, <code>Math.max(a,b)</code></td></tr>
+<tr><td>Nesne gerekir mi?</td><td>Evet</td><td>Hayır → <code>main</code> bu yüzden static</td></tr>
+</table>
+<div class="kutu ipucu"><b>static ne işe yarar?</b> Üyeyi nesneye değil sınıfa bağlar: nesne oluşturmadan kullanılır ve tektir (ör. oluşturulan ürün sayacı). static metot örnek alanlarına doğrudan erişemez (hangi nesnenin alanı?).</div>
+</section>
+
+<!-- ============================ HAFTA 6 ============================ -->
+<section class="hafta" id="h6">
+<div class="hafta-ust"><span>Hafta 6 · 6. hafta notunun sonu</span><span><span class="etiket vize">VİZE</span><span class="etiket final">FİNAL ★</span></span></div>
+<h2>Kurucu, paketler ve kapsülleme</h2>
+<h3>6.1 Kurucu (constructor)</h3>
+<div class="kutu tanim"><b>Kurucu:</b> bir sınıftan <code>new</code> ile nesne oluşturulurken çalışan ve nesnenin <b>başlangıç durumunu kuran</b> bildirim. <b>Adı sınıfın adıyla aynıdır</b> ve <b>dönüş türü yazılmaz</b> (void bile).</div>
+<p><b><code>new</code> işleci 3 iş yapar:</b> (1) nesneye yer ayırıp alanlara varsayılan değerlerini verir · (2) argümanlara uyan kurucuyu çalıştırır · (3) nesnenin <b>referansını döndürür</b>.</p>
+<pre>class Urun {
+    private String kod; private String ad; private int fiyat; private int stok;
+
+    Urun(String kod, String ad, int fiyat, int stok) {
+        if (kod == null || kod.isBlank()) throw new IllegalArgumentException("Kod boş olamaz.");
+        if (fiyat &lt; 0) throw new IllegalArgumentException("Fiyat negatif olamaz.");
+        this.kod = kod;          <span class="y">// this.kod = alan, kod = parametre</span>
+        this.ad = ad; this.fiyat = fiyat; this.stok = stok;
+    }
+    Urun(String kod, String ad, int fiyat) {
+        this(kod, ad, fiyat, 0); <span class="y">// kurucu zinciri: kural tek yerde</span>
+    }
+}</pre>
+<ul>
+<li><b>Varsayılan kurucu:</b> sınıfa <b>hiç kurucu yazılmazsa</b> derleyici parametresiz kurucu ekler. Bir kurucu yazılınca eklenmez → <code>new Urun()</code> artık derlenmez (bilgisi eksik ürün oluşturma yolu kapanır).</li>
+<li><b>this:</b> üzerinde çalışılan nesneye giden referans. Parametre alanla aynı adlıysa alanı <b>gölgeler</b>; <code>this</code> unutulursa (<code>kod = kod;</code>) alan değişmez, sessizce yanlış sonuç.</li>
+<li><b><code>this(...)</code></b> aynı sınıfın başka kurucusunu çağırır; kurucunun <b>ilk satırı</b> olmalı.</li>
+</ul>
+<h3>6.2 Aşırı yükleme (overloading)</h3>
+<div class="kutu tanim"><b>Aşırı yükleme:</b> aynı sınıfta <b>aynı adı</b> taşıyan, <b>parametre listeleri farklı</b> metot ya da kurucular yazmak. <b>İmza</b> = metodun adı + parametre türlerinin sırası; <b>dönüş türü imzaya girmez</b>. Hangi metodun çağrılacağını derleyici <b>derleme sırasında</b> seçer.</div>
+<pre>int topla(int a, int b)       { … }
+double topla(double a, double b) { … }   <span class="y">// geçerli: parametre türü farklı</span>
+double topla(int a, int b)    { … }   <span class="y">// DERLENMEZ: yalnız dönüş türü farklı</span></pre>
+<h3>6.3 Paketler</h3>
+<ul>
+<li><b>Paket:</b> ilişkili sınıfları bir ad altında toplayan ve bir <b>klasöre</b> karşılık gelen ad alanı: <code>package depo.model;</code></li>
+<li><b>Tam ad:</b> <code>depo.model.Urun</code> · <b>import:</b> başka paketteki türü kısa adıyla kullanmayı sağlar, <b>erişim izni vermez</b>.</li>
+<li>Derleme: <code>javac -d out …</code> · çalıştırma: <code>java -cp out depo.Uygulama</code> (<b>-cp</b> = sınıf yolu).</li>
+</ul>
+<h3>6.4 Erişim belirleyiciler (4 düzey)</h3>
+<table>
+<tr><th>Belirleyici</th><th>UML</th><th>Aynı sınıf</th><th>Aynı paket</th><th>Başka paketteki alt sınıf</th><th>Her yer</th></tr>
+<tr><td><code>private</code></td><td class="c">−</td><td class="c">✓</td><td class="c">✗</td><td class="c">✗</td><td class="c">✗</td></tr>
+<tr><td><i>(yazılmaz)</i> paket erişimi</td><td class="c">~</td><td class="c">✓</td><td class="c">✓</td><td class="c">✗</td><td class="c">✗</td></tr>
+<tr><td><code>protected</code></td><td class="c">#</td><td class="c">✓</td><td class="c">✓</td><td class="c">✓ (kendi türü üzerinden)</td><td class="c">✗</td></tr>
+<tr><td><code>public</code></td><td class="c">+</td><td class="c">✓</td><td class="c">✓</td><td class="c">✓</td><td class="c">✓</td></tr>
+</table>
+<p class="kucuk">İlke: her üye için <b>gereken en dar</b> düzey seçilir. Alanlar genellikle <b>private</b>.</p>
+<h3>6.5 Kapsülleme</h3>
+<div class="kutu tanim"><b>Kapsülleme (encapsulation):</b> nesnenin durumunu dışarıya kapatıp (<b>private</b> alanlar) nesneyle yalnız <b>kurallı işlemler</b> (metotlar) üzerinden çalışmak.</div>
+<table>
+<tr><th>Kavram</th><th>Anlam</th></tr>
+<tr><td><b>Okuma metodu</b> (getter)</td><td>Alanın değerini verir: <code>int stok() { return stok; }</code></td></tr>
+<tr><td><b>Değiştirme metodu</b> (setter)</td><td>Alanı değiştirir; <b>kuralsız setter kapıyı yeniden açar</b> → değiştirme metodu kuralı denetlemeli</td></tr>
+<tr><td><b>Değişmez koşul</b> (invariant)</td><td>Nesnenin her an sağlaması gereken kural (stok ≥ 0). Kurucu ve her metot korur</td></tr>
+<tr><td><b>IllegalArgumentException</b></td><td>Geçersiz argümanda fırlatılır → geçersiz nesne <b>hiç oluşmaz</b></td></tr>
+<tr><td><b>final</b> alan</td><td>Bir kez atanır, değişmez (kod). <code>static final</code> = <b>sabit</b> (<code>KDV_ORANI</code>)</td></tr>
+<tr><td><b>Değişmez nesne</b> (immutable)</td><td>Oluştuktan sonra durumu hiç değişmeyen nesne (String)</td></tr>
+</table>
+<pre>void cikar(int adet) {
+    if (adet &lt;= 0) throw new IllegalArgumentException("Adet pozitif olmalı.");
+    if (adet &gt; stok) throw new IllegalArgumentException("Stok yetersiz.");
+    stok -= adet;                 <span class="y">// önce bütün denetimler, sonra değişiklik</span>
+}</pre>
+<div class="kutu ipucu">Kurucu: sınıfla aynı ad, dönüş türü yok, new ile çalışır. Kurucu yazınca varsayılan kurucu gider. this = bu nesne; this(...) = başka kurucu. Aşırı yükleme derlemede seçilir, dönüş türü imzada yok. private alan + kurallı metot = kapsülleme.</div>
+</section>
+
+<!-- ============================ HAFTA 7 ============================ -->
+<section class="hafta" id="h7">
+<div class="hafta-ust"><span>Hafta 7</span><span><span class="etiket vize">VİZE</span><span class="etiket final">FİNAL ★</span></span></div>
+<h2>Nesne ilişkileri, record ve enum</h2>
+<p>“Sepetteki adet kime ait?” → adet ürünün alanı olunca iki müşterinin seçimi birbirini ezer. <b>Bilgi, anlattığı kavramın nesnesinde durur</b> → <b>SepetKalemi</b> (ürün + adet + birim fiyatın anlık kopyası).</p>
+<table>
+<tr><th>İlişki</th><th>Anlam</th><th>Yaşam süresi</th><th>UML</th></tr>
+<tr><td><b>İlişkilendirme</b> (association)</td><td>Nesne, alanındaki referansla başka nesneyi bilir ve kullanır (kalem → ürün)</td><td>Bağımsız</td><td>Düz çizgi; tek yönlüyse <b>ok</b></td></tr>
+<tr><td><b>Toplama</b> (aggregation)</td><td>Bütün, <b>dışarıda oluşmuş</b>, bağımsız yaşayan parçaları bir arada tutar (gevşek: kampanya → ürünler)</td><td>Parça bütünsüz yaşar</td><td><b>Boş elmas ◇</b> bütün ucunda</td></tr>
+<tr><td><b>Bileşim</b> (composition)</td><td>Bütün, parçalarını <b>kendisi oluşturur ve yönetir</b> (güçlü sahiplik: müşteri → sepet, sepet → kalemler; <code>this.sepet = new Sepet();</code>)</td><td>Parça bütünle birlikte anlamını yitirir</td><td><b>Dolu elmas ◆</b> bütün ucunda</td></tr>
+</table>
+<div class="sekil">
+<svg width="520" height="74" viewBox="0 0 520 74">
+<g font-size="11.5" text-anchor="middle">
+<rect x="5" y="20" width="90" height="30" fill="#fff" stroke="#1d2330"/><text x="50" y="40">Musteri</text>
+<rect x="190" y="20" width="80" height="30" fill="#fff" stroke="#1d2330"/><text x="230" y="40">Sepet</text>
+<rect x="360" y="20" width="110" height="30" fill="#fff" stroke="#1d2330"/><text x="415" y="40">SepetKalemi</text>
+</g>
+<line x1="95" y1="35" x2="190" y2="35" stroke="#1d2330" stroke-width="1.4"/><polygon points="95,35 106,29 117,35 106,41" fill="#1d2330"/>
+<line x1="270" y1="35" x2="360" y2="35" stroke="#1d2330" stroke-width="1.4"/><polygon points="270,35 281,29 292,35 281,41" fill="#1d2330"/>
+<line x1="470" y1="35" x2="515" y2="35" stroke="#1d2330" stroke-width="1.4"/><polygon points="515,35 506,30 506,40" fill="#1d2330"/>
+<g font-size="10" fill="#b3261e"><text x="176" y="30">1</text><text x="335" y="30">0..*</text></g>
+<text x="495" y="60" font-size="10" text-anchor="middle" fill="#5f6670">→ Urun</text>
+<text x="140" y="66" font-size="10" text-anchor="middle" fill="#5f6670">bileşim (dolu elmas)</text><text x="315" y="66" font-size="10" text-anchor="middle" fill="#5f6670">bileşim + çokluk</text>
+</svg>
+</div>
+<ul>
+<li><b>“İçerir” (has-a):</b> bir sınıfın başka sınıfı alan olarak taşıması; üç ilişkinin ortak okunuşu.</li>
+<li><b>Çokluk (multiplicity):</b> karşı uçtaki bir nesneye kaç nesne bağlanabilir: <code>1</code>, <code>0..1</code>, <code>0..*</code>.</li>
+<li>Sepetin iç dizisini dışarı vermek, alan private olsa bile kuralları atlatır → kopya ya da okuma metodu ver.</li>
+</ul>
+<h3>7.1 Varlık mı, değer nesnesi mi?</h3>
+<table>
+<tr><th>Varlık (entity)</th><th>Değer nesnesi (value object)</th></tr>
+<tr><td><b>Kimliğiyle</b> ayırt edilir; durumu değişse de aynı nesne (müşteri, ürün)</td><td>Yalnız <b>taşıdığı değerle</b> anlam kazanır; değişmez, eşitliği değerle sınanır (Para, Adres)</td></tr>
+</table>
+<div class="iki">
+<div>
+<h4>record (değişmez değer nesnesi)</h4>
+<pre>record Para(long kurus) {
+    Para {                          <span class="y">// kısa (compact) kurucu</span>
+        if (kurus &lt; 0) throw new IllegalArgumentException();
+    }
+}
+Para p = new Para(4500);
+p.kurus();                          <span class="y">// okuma metodu (getX değil!)</span></pre>
+<p class="kucuk">Derleyici <b>alanları (private final), kanonik kurucuyu, okuma metotlarını, equals/hashCode/toString'i</b> üretir.</p>
+</div>
+<div>
+<h4>enum (kapalı değer kümesi)</h4>
+<pre>enum Kategori {
+    ELEKTRONIK(20), KITAP(10);
+    private final int kdv;
+    Kategori(int kdv) { this.kdv = kdv; }
+    int kdv() { return kdv; }
+}
+Kategori k = Kategori.KITAP;</pre>
+<p class="kucuk">Alabileceği bütün değerler bildirimde sayılır; her sabit program boyunca <b>tek nesnedir</b>; alanı ve metodu olabilir.</p>
+</div>
+</div>
+</section>
+
+<!-- ============================ HAFTA 8 ============================ -->
+<section class="hafta" id="h8">
+<div class="hafta-ust"><span>Hafta 8 · Final 1. hafta (19.11)</span><span><span class="etiket final">FİNAL ★★★ super kesin soruluyor</span></span></div>
+<h2>Kalıtım (inheritance)</h2>
+<div class="kutu tanim"><b>Kalıtım:</b> bir sınıfın başka bir sınıfın alanlarını ve metotlarını <b>devralarak</b> onun bir türü olarak tanımlanması. Devralınan = <b>üst sınıf (superclass)</b>, devralan = <b>alt sınıf (subclass)</b>. Alt sınıf devraldıklarına kendi üyelerini ekler.</div>
+<ul>
+<li>Okunuşu <b>“bir türüdür” (is-a)</b>: “fiziksel ürün bir üründür”. Cümle anlamsızsa kalıtım kurulmaz: “müşteri bir üründür” ✗ (ortak alan adı gerekçe değildir). Sepet ürün içerir → has-a (bileşim).</li>
+<li>Üst sınıfın <b>private alanları alt sınıfın nesnesinde de vardır</b>, ama alt sınıf kodu onları <b>adıyla kullanamaz</b>.</li>
+<li>Java'da bir sınıf <b>yalnız bir sınıftan</b> türeyebilir (<code>extends</code> tek).</li>
+<li><b>Kurucular miras alınmaz.</b></li>
+</ul>
+<div class="iki">
+<div>
+<h4>UML: içi boş üçgen, düz çizgi</h4>
+<svg width="250" height="190" viewBox="0 0 250 190">
+<rect x="40" y="6" width="170" height="58" fill="#fff" stroke="#1d2330" stroke-width="1.4"/><text x="125" y="22" font-size="12" font-weight="700" text-anchor="middle">Urun</text><line x1="40" y1="28" x2="210" y2="28" stroke="#1d2330"/><text x="47" y="42" font-size="10" font-family="Consolas">- kod, ad, fiyat, stok</text><text x="47" y="56" font-size="10" font-family="Consolas">+ satir() : String</text>
+<line x1="125" y1="64" x2="125" y2="96" stroke="#1d2330" stroke-width="1.4"/><polygon points="125,66 116,80 134,80" fill="#fff" stroke="#1d2330" stroke-width="1.4"/>
+<line x1="60" y1="96" x2="190" y2="96" stroke="#1d2330" stroke-width="1.4"/><line x1="60" y1="96" x2="60" y2="118" stroke="#1d2330" stroke-width="1.4"/><line x1="190" y1="96" x2="190" y2="118" stroke="#1d2330" stroke-width="1.4"/>
+<rect x="5" y="118" width="112" height="62" fill="#fff" stroke="#1d2330" stroke-width="1.4"/><text x="61" y="134" font-size="11" font-weight="700" text-anchor="middle">FizikselUrun</text><line x1="5" y1="140" x2="117" y2="140" stroke="#1d2330"/><text x="10" y="154" font-size="9.5" font-family="Consolas">- agirlikGram : int</text><text x="10" y="170" font-size="9.5" font-family="Consolas">+ kargo() : int</text>
+<rect x="133" y="118" width="112" height="62" fill="#fff" stroke="#1d2330" stroke-width="1.4"/><text x="189" y="134" font-size="11" font-weight="700" text-anchor="middle">DijitalUrun</text><line x1="133" y1="140" x2="245" y2="140" stroke="#1d2330"/><text x="138" y="154" font-size="9.5" font-family="Consolas">- boyutMb : int</text><text x="138" y="170" font-size="9.5" font-family="Consolas">+ satir() : String</text>
+</svg>
+<p class="kucuk">Ok <b>alt sınıftan üst sınıfa</b>, üçgen üst sınıfta. Alt sınıf kutusuna yalnız <b>eklediği</b> üyeler yazılır.</p>
+</div>
+<div>
+<h4>extends ve super(...)</h4>
+<pre>class FizikselUrun extends Urun {
+    private final int agirlikGram;
+
+    FizikselUrun(String kod, String ad,
+                 int fiyat, int stok, int agirlikGram) {
+        super(kod, ad, fiyat, stok); <span class="y">// 1. İLK SATIR</span>
+        if (agirlikGram &lt;= 0)
+            throw new IllegalArgumentException(
+                "Ağırlık pozitif olmalı.");
+        this.agirlikGram = agirlikGram; <span class="y">// 2. kendi alanı</span>
+    }
+    int agirlikGram() { return agirlikGram; }
+}</pre>
+</div>
+</div>
+<div class="kutu tanim"><b><code>super(...)</code>:</b> üst sınıfın kurucusunu çağırır ve argümanları ona iletir; <b>kurucunun ilk deyimidir</b>. Urun'un kurucusu kod, ad, fiyat kurallarını denetler ve atar; alt sınıf yalnız <b>kendi kuralını ve alanını</b> ekler, <b>kuralları kopyalamaz</b>.<br><b>Kurucu zinciri:</b> alt nesne kurulurken önce üst, sonra alt kurucu çalışır; <b>tek nesne</b> oluşur.</div>
+<div class="kutu dikkat"><ul>
+<li><code>super(...)</code> ilk satırda değilse <b>derlenmez</b>.</li>
+<li>Alt kurucuda <code>super(...)</code> yazılmazsa derleyici gizlice <code>super()</code> (parametresiz) ekler; üst sınıfın parametresiz kurucusu yoksa <b>derlenmez</b>.</li>
+<li>Alt sınıf <code>this.kod = kod;</code> yazamaz: kod Urun'da <b>private</b>.</li>
+</ul></div>
+<h3>8.1 Metot ezme (overriding)</h3>
+<pre>class DijitalUrun extends Urun {
+    @Override                                   <span class="y">// derleyici: üstte bu imza var mı?</span>
+    String satir() {
+        return super.satir() + " (" + boyutMb + " MB)";  <span class="y">// üsttekini de kullan</span>
+    }
+}</pre>
+<table>
+<tr><th></th><th>Aşırı yükleme (overloading)</th><th>Ezme (overriding)</th></tr>
+<tr><td>Nerede?</td><td>Aynı sınıfta</td><td>Alt sınıfta</td></tr>
+<tr><td>İmza</td><td><b>Farklı</b> parametre listesi</td><td><b>Aynı</b> imza</td></tr>
+<tr><td>Seçim ne zaman?</td><td><b>Derleme</b> zamanı (argümanın statik türü)</td><td><b>Çalışma</b> zamanı (nesnenin sınıfı)</td></tr>
+<tr><td>Amaç</td><td>Aynı işi farklı girdilerle</td><td>Türe göre farklı davranış</td></tr>
+</table>
+<ul>
+<li><b>@Override:</b> derleyiciye “bu metot üsttekini eziyor” der; imza hatasını (yanlış ad/parametre) <b>yakalar</b>.</li>
+<li><b><code>super.metot()</code>:</b> aynı nesne için üst sınıftaki uygulamayı çağırır.</li>
+<li><b>Gölgeleme:</b> alt sınıfta üsttekiyle aynı adlı <b>alan</b> tanımlamak; ezme değildir (kaçınılır).</li>
+</ul>
+<h3>8.2 Object: bütün sınıfların atası</h3>
+<table>
+<tr><th>Metot</th><th>Neden ezilir?</th></tr>
+<tr><td><code>toString()</code></td><td>Nesneyi okunur metinle tanıtmak (<code>println(u)</code> bunu çağırır)</td></tr>
+<tr><td><code>equals(Object o)</code></td><td>“Aynı ürün” kuralı (ör. aynı kod) → <b>eşitlik</b>. <code>==</code> ise <b>kimlik</b></td></tr>
+<tr><td><code>hashCode()</code></td><td>equals ile <b>tutarlı</b>: eşit nesnelerin hash kodu <b>aynı</b> olmalı (HashSet/HashMap için)</td></tr>
+</table>
+<div class="kutu ipucu">Kalıtım = is-a, <code>extends</code>, tek üst sınıf. <b>super(...) ilk satır</b>, üst kurucuyu çağırır, ortak kuralları tekrar yazdırmaz. Ezme = aynı imza + @Override; aşırı yükleme = farklı parametre. equals ezilirse hashCode da ezilir.</div>
+</section>
+
+<!-- ============================ HAFTA 9 ============================ -->
+<section class="hafta" id="h9">
+<div class="hafta-ust"><span>Hafta 9 · Final 2. hafta (26.11)</span><span><span class="etiket final">FİNAL ★★★ derlenir mi?</span></span></div>
+<h2>Çok biçimlilik (polymorphism)</h2>
+<h3>9.1 Bir değişkenin iki türü</h3>
+<pre>Urun u = new FizikselUrun("U-101", "Klavye", 12250, 12, 800);</pre>
+<table>
+<tr><th></th><th>Derleme zamanı türü (statik tür)</th><th>Çalışma zamanı türü (runtime type)</th></tr>
+<tr><td>Tanım</td><td>Değişkenin <b>bildiriminde yazan</b> tür</td><td>Değişkenin o anda <b>gösterdiği nesnenin sınıfı</b></td></tr>
+<tr><td>Örnekte</td><td><b>Urun</b></td><td><b>FizikselUrun</b></td></tr>
+<tr><td>Kim bakar?</td><td><b>Derleyici</b> → hangi metotlar <b>çağrılabilir</b></td><td><b>JVM</b> → ezilmiş metodun <b>hangi gövdesi çalışır</b></td></tr>
+<tr><td>Değişir mi?</td><td>Program boyunca <b>değişmez</b></td><td>Değişkene başka nesne atanırsa <b>değişir</b></td></tr>
+</table>
+<div class="kutu dikkat"><b>Sınav:</b> nesne Urun değişkenine konunca <b>Urun'a dönüşmez</b>; hâlâ FizikselUrun'dur. Değişkene başka bir nesne atanırsa çalışma zamanı türü değişir, derleme zamanı türü değişmez.</div>
+<div class="kutu tanim"><b>Çok biçimlilik:</b> aynı türden değişken üzerinden yapılan <b>aynı çağrının</b>, gösterilen nesnenin sınıfına göre <b>farklı davranması</b>. Örn. tek <code>Urun u</code> değişkenine sırayla klavye, monitör ve e-kitap verilir; aynı <code>u.kargo()</code> çağrısı 3000, 5000 ve 0 kuruş (30, 50, 0 TL) verir. İlk ikisinde FizikselUrun'un, üçüncüsünde Urun'un gövdesi çalışır.<br><b>Dinamik bağlama:</b> ezilmiş bir metodun hangi sınıftaki gövdesinin çalışacağı <b>derlenirken değil, program çalışırken</b> nesnenin sınıfına bakılarak seçilir. (Bağlama = çağrının bir metot gövdesine bağlanması.)</div>
+<h3>9.2 Çağrı çizelgesi: 4 soru (derlenir mi / ne çalışır?)</h3>
+<p class="kucuk">Derste metodun adı <code>kargoKurus()</code> olarak yazıldı, kitapta <code>kargo()</code>. İkisi aynı metottur; sınavda hangisi gelirse aynı kuralla çöz.</p>
+<ol>
+<li>Değişkenin <b>statik türü</b> nedir?</li>
+<li>Gösterdiği nesnenin <b>çalışma zamanı türü</b> nedir?</li>
+<li>Statik türde bu ada ve parametrelere uyan bir metot var mı? → <b>derlenir mi?</b> (Hayırsa 4. soru sorulmaz.)</li>
+<li>Derleniyorsa, <b>nesnenin sınıfından başlayarak</b> aranan ilk uygulama hangisi?</li>
+</ol>
+<pre>Urun u = new DijitalUrun("U-105", "Java e-kitabı", 9000, 100, 12);</pre>
+<table>
+<tr><th>Çağrı</th><th>Statik tür</th><th>Çalışma z. türü</th><th>Derlenir mi?</th><th>Çalışan uygulama</th><th>Neden?</th></tr>
+<tr><td><code>u.satir()</code></td><td>Urun</td><td>DijitalUrun</td><td class="c">evet</td><td>DijitalUrun.satir()</td><td>Urun'da satir var; DijitalUrun ezmiş</td></tr>
+<tr><td><code>u.kargo()</code></td><td>Urun</td><td>DijitalUrun</td><td class="c">evet</td><td>Urun.kargo() → 0</td><td>DijitalUrun ezmemiş, arama üst sınıfa iner</td></tr>
+<tr><td><code>u.cikar(3)</code></td><td>Urun</td><td>DijitalUrun</td><td class="c">evet</td><td>Urun.cikar()</td><td>Yalnız Urun'da var</td></tr>
+<tr><td><code>u.boyutMb()</code></td><td>Urun</td><td>DijitalUrun</td><td class="c"><b>hayır</b></td><td>—</td><td>Urun'da boyutMb <b>yok</b>; derleyici statik türe bakar</td></tr>
+</table>
+<div class="kutu ipucu">Hap kural: <b>“Derlenir mi?” → statik türe bak. “Hangisi çalışır?” → nesneye (çalışma zamanı türüne) bak.</b> Üst sınıfta yazılmış metodun içindeki <code>kargo()</code> aslında <code>this.kargo()</code>'dur ve yine dinamik bağlanır: metodun hangi sınıfta yazıldığı değil, <b>nesnenin sınıfı</b> belirleyicidir.</div>
+<p><b>Aşırı yüklemede seçim</b> ise derleme zamanında, <b>argümanın statik türüne</b> göre yapılır → türe göre davranış <b>ezmeyle</b> kurulur, aşırı yüklemeyle değil.</p>
+<h3>9.3 Türler arası dönüşüm</h3>
+<table>
+<tr><th></th><th>Üst türe dönüşüm (upcasting)</th><th>Alt türe dönüşüm (downcasting)</th></tr>
+<tr><td>Ne?</td><td>Alt sınıf nesnesini üst türden değişkene/parametreye/listeye vermek</td><td>Üst türden değişkenin gösterdiği nesneye alt tür üzerinden bakmak</td></tr>
+<tr><td>Yazılış</td><td><b>Kendiliğinden</b>: <code>Urun u = klavye;</code></td><td><b>Açıkça</b>: <code>FizikselUrun f = (FizikselUrun) u;</code></td></tr>
+<tr><td>Güvenli mi?</td><td><b>Her zaman</b> doğru</td><td>İddia <b>çalışırken denetlenir</b>; nesne o türden değilse <b>ClassCastException</b></td></tr>
+</table>
+<div class="kutu dikkat"><ul>
+<li>Dönüşüm <b>yeni bir şey üretmez</b>: ne nesneyi ne de hangi metodun çalışacağını değiştirir; yalnız <b>çağırabileceğin metotlar artar</b> (f.agirlikGram()).</li>
+<li><b>Kardeş türler</b> arası dönüşümü derleyici <b>reddeder</b>: <code>DijitalUrun d = …; (FizikselUrun) d</code> → <b>derlenmez</b>.</li>
+<li>Yanlış alt tür: <code>Urun u = new DijitalUrun(…); (FizikselUrun) u</code> → <b>derlenir</b> ama çalışırken <b>ClassCastException</b>.</li>
+</ul></div>
+<pre>if (u instanceof FizikselUrun f) {      <span class="y">// sınama + dönüşüm birlikte (örüntü eşleme)</span>
+    System.out.println(f.agirlikGram()); <span class="y">// f = örüntü değişkeni</span>
+}
+String bilgi = switch (u) {              <span class="y">// switch örüntüsü (Java 21)</span>
+    case FizikselUrun f -&gt; f.agirlikGram() + " g";
+    case DijitalUrun d  -&gt; d.boyutMb() + " MB";
+    default             -&gt; "?";
+};</pre>
+<p class="kucuk"><code>instanceof</code> null için <b>false</b> verir. Önceki dalın kapsadığı bir dal sonra gelirse <b>baskın dal</b> hatası (erişilemeyen dal). Ölçüt: her türde bulunan davranış <b>ezilir</b>, yalnız bir türün bilgisi <b>örüntüyle</b> okunur; aynı tür dalı birçok yerde tekrarlanıyorsa eksik olan ortak bir davranıştır.</p>
+</section>
+
+<!-- ============================ HAFTA 10 ============================ -->
+<section class="hafta" id="h10">
+<div class="hafta-ust"><span>Hafta 10 · Final 2–3. hafta (26.11 · 03.12)</span><span><span class="etiket final">FİNAL ★★★ UML'den kod</span></span></div>
+<h2>Soyutlama, soyut sınıf ve arayüz</h2>
+<div class="kutu tanim"><b>Soyutlama:</b> kullanan koda <b>ne</b> yapıldığını gösterip <b>nasıl</b> yapıldığını saklamak.<br><b>Soyut sınıf (abstract class):</b> <code>abstract</code> ile bildirilen, <b>doğrudan nesnesi oluşturulamayan</b>, alt sınıfların ortak kalıbı olan sınıf. Ortak <b>alanları, kurucuyu ve kuralları</b> taşır.<br><b>Soyut metot:</b> gövdesiz metot; soyut olmayan her alt sınıf <b>yazmak zorundadır</b>.</div>
+<pre>abstract class Urun {
+    <span class="y">// alanlar, kurucu, cikar, satir, toString…</span>
+    abstract int kargo();                      <span class="y">// gövdesiz: her alt tür yazar</span>
+    final long teslimDahil() { return fiyat + kargo(); }  <span class="y">// şablon akış: final, ezilemez</span>
+}
+class DijitalUrun extends Urun {
+    @Override int kargo() { return 0; }        <span class="y">// artık açıkça yazılmak ZORUNDA</span>
+}
+new Urun(…);                                   <span class="y">// DERLENMEZ: soyut sınıftan nesne olmaz</span>
+Urun u = new DijitalUrun(…);                   <span class="y">// geçerli: soyut tür değişken türü olabilir</span></pre>
+<ul>
+<li><b>Şablon akış</b> (template method): akış üst sınıfta <b>final</b> metotta sabit; değişen adım alt sınıfta soyut metot.</li>
+<li><b>final metot</b> ezilemez · <b>final sınıf</b> türetilemez · <b>sealed</b> sınıf/arayüz doğrudan alt türlerini <code>permits</code> listesiyle sınırlar.</li>
+</ul>
+<h3>10.1 Arayüz (interface)</h3>
+<div class="kutu tanim"><b>Arayüz:</b> bir sınıfın <b>hangi metotları sunacağını</b> söyleyen, yalnız <b>sözleşme</b> taşıyan tür. Gövdesiz (soyut) metotların gövdesini arayüzü uygulayan sınıf yazar: <b>ne yapılacağını arayüz, nasıl yapılacağını sınıf</b> söyler.</div>
+<pre>interface Odeme {
+    boolean ode(long tutar);          <span class="y">// gövdesiz, örtük olarak public abstract</span>
+}
+class KapidaOdeme implements Odeme {
+    private static final long UST_SINIR = 100000;   <span class="y">// kuruş</span>
+    @Override
+    public boolean ode(long tutar) {               <span class="y">// public YAZILMAK ZORUNDA</span>
+        if (tutar &lt; 0) throw new IllegalArgumentException("Tutar negatif olamaz.");
+        return tutar &lt;= UST_SINIR;
+    }
+}</pre>
+<div class="kutu dikkat"><b>Sınav kuralları:</b><ul>
+<li>Arayüzdeki metotlar erişim belirleyici yazılmasa da <b>public</b>'tir (ve soyuttur).</li>
+<li>Arayüzden <code>new</code> ile <b>nesne türetilemez</b>: <code>new Odeme()</code> derlenmez.</li>
+<li>Sınıf <code>implements Odeme</code> yazarak arayüzü uyguladığını bildirir. <b>Soyut olmayan</b> sınıf arayüzün soyut metotlarının <b>hepsini gövdeleriyle</b> karşılamak zorundadır.</li>
+<li>Uygulayan metot <b>public yazılır; yazılmazsa sınıf derlenmez</b> (erişim daraltılamaz).</li>
+<li><b>@Override</b> ile derleyici metodun arayüzdekini karşıladığını denetler.</li>
+<li>Bir sınıf <b>tek sınıftan</b> türer ama <b>birden çok arayüzü</b> uygulayabilir: <code>class A extends B implements C, D</code>.</li>
+</ul></div>
+<pre>class Kasa {
+    boolean tahsilEt(Odeme yontem, long tutar) {  <span class="y">// arayüz türünden parametre</span>
+        return yontem.ode(tutar);                  <span class="y">// yöntemin sınıfını bilmez</span>
+    }
+}   <span class="y">// üçüncü bir ödeme yöntemi eklenince Kasa DEĞİŞMEZ</span></pre>
+<p><b>Sözleşme</b> = imza + birim (kuruş) + geçerli girdi + dönüş değerinin anlamı + başarısızlığın etkisi (<b>ret hiçbir şeyi değiştirmez</b>).</p>
+<h3>10.2 List bir arayüzdür</h3>
+<pre>List&lt;Odeme&gt; odemeler = new ArrayList&lt;&gt;();     <span class="y">// sol: arayüz türü · sağ: sınıf</span></pre>
+<p><code>List</code> Java'nın kendi arayüzüdür; <b>ArrayList</b> ve <b>LinkedList</b> onu uygulayan iki sınıftır. Değişkenin, parametrenin ve alanın türüne <b>List</b>, <code>new</code>'den sonra <b>sınıfın adı</b> yazılır → sınıf değiştirmek tek satır.</p>
+<h3>10.3 Soyut sınıf ↔ arayüz</h3>
+<table>
+<tr><th></th><th>Soyut sınıf</th><th>Arayüz</th></tr>
+<tr><td>Ne taşır?</td><td>Alt sınıfların <b>ortak alanları, kurucusu ve kuralları</b> + soyut metotlar</td><td>Yalnız <b>hangi metotların olacağı</b>; <b>ortak durum taşımaz</b></td></tr>
+<tr><td>Alan</td><td>Her tür alan</td><td>Yalnız sabit (public static final)</td></tr>
+<tr><td>Kurucu</td><td>Var (super ile çağrılır)</td><td>Yok</td></tr>
+<tr><td>Anahtar sözcük</td><td><code>extends</code> (tek)</td><td><code>implements</code> (birden çok)</td></tr>
+<tr><td>new ile nesne</td><td>Hayır</td><td>Hayır</td></tr>
+<tr><td>İlişki</td><td>“bir türüdür” (Urun ailesi)</td><td>“yapabilir” (ortak verisi olmayan ödeme yöntemleri)</td></tr>
+<tr><td>UML</td><td>Ad <i>italik</i>/«abstract»; <b>düz çizgi</b> + boş üçgen</td><td>«interface»; <b>kesikli çizgi</b> + boş üçgen (“uygular”)</td></tr>
+</table>
+<h3>10.4 Sınav: UML diyagramından kod yazma</h3>
+<div class="sekil">
+<svg width="572" height="200" viewBox="0 0 572 200">
+<g font-size="11">
+<rect x="20" y="6" width="200" height="66" fill="#fff" stroke="#1d2330" stroke-width="1.4"/><text x="120" y="22" text-anchor="middle" font-size="10" fill="#5f6670">«abstract»</text><text x="120" y="36" text-anchor="middle" font-weight="700" font-style="italic">Urun</text><line x1="20" y1="42" x2="220" y2="42" stroke="#1d2330"/><text x="26" y="56" font-family="Consolas" font-size="10"># fiyat : long</text><text x="26" y="68" font-family="Consolas" font-size="10" font-style="italic">+ kargo() : int  {abstract}</text>
+<line x1="120" y1="72" x2="120" y2="104" stroke="#1d2330" stroke-width="1.4"/><polygon points="120,74 111,88 129,88" fill="#fff" stroke="#1d2330" stroke-width="1.4"/>
+<line x1="60" y1="104" x2="180" y2="104" stroke="#1d2330" stroke-width="1.4"/><line x1="60" y1="104" x2="60" y2="128" stroke="#1d2330" stroke-width="1.4"/><line x1="180" y1="104" x2="180" y2="128" stroke="#1d2330" stroke-width="1.4"/>
+<rect x="6" y="128" width="108" height="50" fill="#fff" stroke="#1d2330" stroke-width="1.4"/><text x="60" y="146" text-anchor="middle" font-weight="700">FizikselUrun</text><line x1="6" y1="152" x2="114" y2="152" stroke="#1d2330"/><text x="12" y="168" font-family="Consolas" font-size="10">+ kargo() : int</text>
+<rect x="126" y="128" width="108" height="50" fill="#fff" stroke="#1d2330" stroke-width="1.4"/><text x="180" y="146" text-anchor="middle" font-weight="700">DijitalUrun</text><line x1="126" y1="152" x2="234" y2="152" stroke="#1d2330"/><text x="132" y="168" font-family="Consolas" font-size="10">+ kargo() : int</text>
+<rect x="330" y="6" width="200" height="58" fill="#fff" stroke="#1d2330" stroke-width="1.4"/><text x="430" y="22" text-anchor="middle" font-size="10" fill="#5f6670">«interface»</text><text x="430" y="36" text-anchor="middle" font-weight="700">Odeme</text><line x1="330" y1="42" x2="530" y2="42" stroke="#1d2330"/><text x="336" y="57" font-family="Consolas" font-size="10">+ ode(tutar : long) : boolean</text>
+<line x1="430" y1="64" x2="430" y2="104" stroke="#1d2330" stroke-width="1.4" stroke-dasharray="6,4"/><polygon points="430,66 421,80 439,80" fill="#fff" stroke="#1d2330" stroke-width="1.4"/>
+<line x1="364" y1="104" x2="500" y2="104" stroke="#1d2330" stroke-width="1.4" stroke-dasharray="6,4"/><line x1="364" y1="104" x2="364" y2="128" stroke="#1d2330" stroke-width="1.4" stroke-dasharray="6,4"/><line x1="500" y1="104" x2="500" y2="128" stroke="#1d2330" stroke-width="1.4" stroke-dasharray="6,4"/>
+<rect x="300" y="128" width="128" height="50" fill="#fff" stroke="#1d2330" stroke-width="1.4"/><text x="364" y="146" text-anchor="middle" font-weight="700">KapidaOdeme</text><line x1="300" y1="152" x2="428" y2="152" stroke="#1d2330"/><text x="306" y="168" font-family="Consolas" font-size="10">+ ode(long) : boolean</text>
+<rect x="436" y="128" width="128" height="50" fill="#fff" stroke="#1d2330" stroke-width="1.4"/><text x="500" y="146" text-anchor="middle" font-weight="700">KartOdeme</text><line x1="436" y1="152" x2="564" y2="152" stroke="#1d2330"/><text x="442" y="168" font-family="Consolas" font-size="10">+ ode(long) : boolean</text>
+<text x="120" y="196" text-anchor="middle" fill="#5f6670" font-size="10">düz çizgi = extends (bir türüdür)</text><text x="430" y="196" text-anchor="middle" fill="#5f6670" font-size="10">kesikli çizgi = implements (uygular)</text>
+</g>
+</svg>
+</div>
+<p><b>Okuma adımları:</b> (1) «interface» → <code>interface</code>; «abstract»/italik ad → <code>abstract class</code>; italik metot → <code>abstract</code> metot · (2) düz çizgi + üçgen → <code>extends</code>; kesikli → <code>implements</code> · (3) <b>−</b> private, <b>+</b> public, <b>#</b> protected · (4) <code>ad : Tür</code> → Java'da <code>Tür ad</code> · (5) soyut metotların hepsini alt sınıfta <code>@Override</code> ile yaz.</p>
+<pre>abstract class Urun {
+    protected long fiyat;
+    public abstract int kargo();
+}
+class FizikselUrun extends Urun {
+    @Override public int kargo() { return 3000; }
+}
+interface Odeme { boolean ode(long tutar); }
+class KartOdeme implements Odeme {
+    @Override public boolean ode(long tutar) { return tutar &gt; 0; }
+}</pre>
+<p class="kucuk">Diğer terimler: <b>anonim sınıf</b> (adı olmayan, kullanıldığı yerde tanımlanan tek nesneli sınıf) · <b>etkin olarak final</b> (atandıktan sonra değişmeyen yerel değişken; anonim sınıf/lambda içinde kullanılabilir) · <b>statik iç içe sınıf</b> (dış nesneye bağlı değil) · <b>iç sınıf</b> (static olmayan, bir dış nesneye bağlı).</p>
+</section>
+
+<!-- ============================ HAFTA 11 ============================ -->
+<section class="hafta" id="h11">
+<div class="hafta-ust"><span>Hafta 11 · Final 4. hafta (10.12)</span><span><span class="etiket final">FİNAL ★★★</span></span></div>
+<h2>İstisnalar ve null güvenliği</h2>
+<div class="kutu tanim"><b>İstisna (exception):</b> işlemin olağan akışla tamamlanamadığını bildiren <b>nesne</b>. <b>Fırlatmak</b> (throw): istisnayı oluşturup akışı kesmek. <b>Yığın izi</b> (stack trace): yakalanmayan istisnanın bıraktığı çağrı yolu; <b>en üstte istisnanın doğduğu çerçeve</b>, kendi kodunun satırını oradan bul.</div>
+<h3>11.1 try / catch / finally</h3>
+<pre>while (true) {
+    System.out.print("Adet: ");
+    String satir = girdi.nextLine();
+    try {                                        <span class="y">// istisna fırlatabilecek deyimler</span>
+        int adet = Integer.parseInt(satir);     <span class="y">// "abc" → NumberFormatException</span>
+        urun.cikar(adet);
+        break;
+    } catch (NumberFormatException e) {          <span class="y">// bu tür ya da alt türü fırlatılırsa</span>
+        System.out.println("Sayı girin.");       <span class="y">// soru yinelenir</span>
+    } catch (YetersizStokException e) {
+        System.out.println(e.getMessage());
+    } finally {
+        System.out.println("Deneme bitti.");     <span class="y">// try nasıl biterse bitsin çalışır</span>
+    }
+}</pre>
+<ul>
+<li><b>try:</b> istisna fırlatabilecek deyimleri kapsar. <b>catch (Tür e):</b> try'da o türden <b>ya da alt türünden</b> istisna fırlatılırsa çalışır; istisnanın yukarı çıkışı orada durur, program yapının ardından sürer.</li>
+<li><b>finally:</b> try nasıl biterse bitsin çalışan sonlandırma bloğu; <b>geri alma değildir</b>.</li>
+<li><b>catch sırası:</b> <b>özelden genele</b>. Üst tür (Exception) önce yazılırsa alttaki catch'e hiç ulaşılmaz → <b>derlenmez</b>.</li>
+</ul>
+<div class="iki">
+<div>
+<h4>İstisna ailesi</h4>
+<svg width="100%" viewBox="0 0 372 196" style="max-width:372px">
+<g font-size="10.5" text-anchor="middle">
+<rect x="130" y="4" width="100" height="22" fill="#eaf1fb" stroke="#1f4e8c"/><text x="180" y="19">Throwable</text>
+<line x1="180" y1="26" x2="65" y2="44" stroke="#1d2330"/><line x1="180" y1="26" x2="290" y2="44" stroke="#1d2330"/>
+<rect x="20" y="44" width="90" height="22" fill="#fdecea" stroke="#b3261e"/><text x="65" y="59">Error</text>
+<text x="65" y="80" font-size="9.5" fill="#b3261e">unchecked</text><text x="65" y="92" font-size="9.5" fill="#b3261e">(JVM'in ciddi hatası)</text>
+<rect x="240" y="44" width="100" height="22" fill="#eaf1fb" stroke="#1f4e8c"/><text x="290" y="59">Exception</text>
+<line x1="290" y1="66" x2="170" y2="104" stroke="#1d2330"/><line x1="290" y1="66" x2="312" y2="104" stroke="#1d2330"/>
+<rect x="105" y="104" width="130" height="22" fill="#fff5d1" stroke="#c99700"/><text x="170" y="119">RuntimeException</text>
+<rect x="268" y="104" width="88" height="22" fill="#e7f5ec" stroke="#1e7a46"/><text x="312" y="119">IOException</text>
+<g font-size="9.5" fill="#8a6700"><text x="165" y="140" font-weight="700">unchecked:</text><text x="165" y="152">NumberFormatException</text><text x="165" y="164">IllegalArgumentException</text><text x="165" y="176">NullPointer-, ClassCast-</text><text x="165" y="188">ArrayIndexOutOfBounds-</text></g>
+<g font-size="9.5" fill="#1e7a46"><text x="312" y="140" font-weight="700">checked:</text><text x="312" y="152">NoSuchFileException</text><text x="312" y="170">özel: YetersizStok-</text><text x="312" y="182">Exception (extends</text><text x="312" y="194">Exception)</text></g>
+</g></svg>
+</div>
+<div>
+<table>
+<tr><th></th><th>Checked</th><th>Unchecked</th></tr>
+<tr><td>Nerede?</td><td>Exception altında, RuntimeException <b>dışında</b></td><td>RuntimeException ve Error altında</td></tr>
+<tr><td>Derleyici zorlar mı?</td><td><b>Evet</b>: ya yakala ya <code>throws</code> ile bildir</td><td>Hayır</td></tr>
+<tr><td>Örnek</td><td>IOException, YetersizStokException</td><td>NumberFormatException, NullPointerException</td></tr>
+</table>
+</div>
+</div>
+<h3>11.2 Başarısızlığın 4 grubu (hangi araç?)</h3>
+<table>
+<tr><th>Grup</th><th>Örnek</th><th>Araç</th><th>Gerekçe</th></tr>
+<tr><td><b>Girdi biçimi</b></td><td>Sayı yerine harf</td><td>NumberFormatException; konsolda yakalanır, soru yinelenir</td><td>Kullanıcı düzeltebilir</td></tr>
+<tr><td><b>İş durumu</b></td><td>Stok yetersizliği</td><td><b>Checked özel istisna</b></td><td>Olağan işleyişte her an olabilir; derleyici çağıranı ele almaya zorlar</td></tr>
+<tr><td><b>Geçersiz değer</b></td><td>Sıfır adet, negatif fiyat</td><td>IllegalArgumentException (unchecked)</td><td>Çağıran, çağırmadan önce bilebilir</td></tr>
+<tr><td><b>Programlama hatası</b></td><td>Dizi sınırı, null üzerinden çağrı</td><td>Yakalanmaz</td><td>Yığın izinden yeri bulunur, kod düzeltilir</td></tr>
+</table>
+<h3>11.3 Özel istisna, throw ve throws</h3>
+<pre>class YetersizStokException extends Exception {          <span class="y">// Exception → checked</span>
+    private static final long serialVersionUID = 1L;
+    YetersizStokException(String urunAdi, int istenen, int mevcut) {
+        super("Stok yetersiz: " + urunAdi + " (istenen " + istenen + ", stok " + mevcut + ")");
+    }
+}
+void cikar(int adet) throws YetersizStokException {       <span class="y">// throws: iletebileceğini bildirir</span>
+    if (adet &lt;= 0) throw new IllegalArgumentException("Adet pozitif olmalı.");
+    if (adet &gt; stok) throw new YetersizStokException(ad, adet, stok);   <span class="y">// throw: fırlatır</span>
+    stok -= adet;                                          <span class="y">// önce denetim, sonra değişiklik</span>
+}</pre>
+<table>
+<tr><th><code>throw</code></th><th><code>throws</code></th></tr>
+<tr><td>Metodun <b>gövdesinde</b>, bir istisna nesnesini <b>fırlatır</b>: <code>throw new X(…)</code></td><td>Metodun <b>imzasında</b>, checked istisnayı çağırana <b>iletebileceğini bildirir</b></td></tr>
+</table>
+<ul>
+<li><b>Sarmalama (chaining):</b> <code>throw new DepoException("Yüklenemedi", e);</code> → asıl neden kaybolmaz; yığın izinde <b>Caused by</b>.</li>
+<li><b>Durum koruma (failure atomicity):</b> önce bütün denetimler, sonra değişiklik → <b>reddedilen işlem durumu bozmaz</b>.</li>
+<li><code>e.getMessage()</code> mesajı verir; özel istisna mesajı <code>super(mesaj)</code> ile üst kurucuya iletir.</li>
+</ul>
+<h3>11.4 null güvenliği</h3>
+<ul>
+<li><b>Beklenen yokluk:</b> kaydın bulunamaması sözleşmede yazılı olağan sonuçtur → null dönebilir ama <b>belgelenir ve denetlenir</b> (<code>if (u == null)</code>).</li>
+<li><b><code>Objects.requireNonNull(x, "mesaj")</code>:</b> zorunlu değer null ise <b>açıklamalı mesajla erken reddeder</b>.</li>
+<li>null üzerinden alan/metot → <b>NullPointerException</b> (programlama hatası).</li>
+<li><b>Sınır durumu:</b> sıfır, stoğa eşit, stok + 1, aynı ürünün iki kalemi. <b>Regresyon kontrolü:</b> düzeltmeden sonra eski senaryoları yeniden çalıştırmak.</li>
+</ul>
+<div class="kutu ipucu">try = riskli kod · catch = özelden genele · finally = her durumda · throw = fırlat (gövde) · throws = bildir (imza) · checked = derleyici zorlar (Exception, IOException) · unchecked = RuntimeException altı. Özel checked istisna = <code>extends Exception</code>.</div>
+</section>
+
+<!-- ============================ HAFTA 12 ============================ -->
+<section class="hafta" id="h12">
+<div class="hafta-ust"><span>Hafta 12 · kitap konusu (List kısmı 03.12'de işlendi)</span><span><span class="etiket final">FİNAL ★</span></span></div>
+<h2>Jenerikler ve koleksiyonlar</h2>
+<p>Dizinin iki sınırı: <b>sabit boyut</b> ve <b>sayaç/kaydırma</b> zorunluluğu → koleksiyonlar çözer.</p>
+<table>
+<tr><th>Yapı</th><th>Özellik</th><th>Temel metotlar</th><th>Soru</th></tr>
+<tr><td><b>List</b> (ArrayList)</td><td><b>Sıralı</b>, tekrar <b>olabilir</b>, büyür</td><td><code>add, get(i), set, remove, size, contains</code></td><td>“Sırayla neler var?”</td></tr>
+<tr><td><b>Map</b> (HashMap, TreeMap)</td><td>Her <b>anahtarı</b> tek <b>değere</b> bağlar; anahtar tekrar etmez</td><td><code>put, get, getOrDefault, containsKey, keySet</code></td><td>“Bu koda karşılık ne?”</td></tr>
+<tr><td><b>Set</b> (HashSet)</td><td>Aynı öğeyi <b>iki kez tutmaz</b>, sırasız</td><td><code>add</code> (tekrarsa false), <code>contains</code></td><td>“Daha önce var mıydı?”</td></tr>
+</table>
+<pre>List&lt;SepetKalemi&gt; kalemler = new ArrayList&lt;&gt;();   <span class="y">// &lt;&gt; = elmas; tür soldan çıkarılır</span>
+kalemler.add(new SepetKalemi(klavye, 2));
+Map&lt;String, Urun&gt; katalog = new HashMap&lt;&gt;();
+katalog.put("U-101", klavye);
+Urun u = katalog.get("U-101");                      <span class="y">// yoksa null</span>
+Set&lt;String&gt; kodlar = new HashSet&lt;&gt;();
+boolean yeni = kodlar.add("U-101");                 <span class="y">// ikinci kez false</span>
+List&lt;Integer&gt; sayilar = new ArrayList&lt;&gt;();         <span class="y">// ilkel değil: sarmalayıcı Integer</span></pre>
+<ul>
+<li><b>Tür argümanı:</b> listede hangi türden öğe olacağını derleyiciye söyler; yanlış öğe <b>derlerken</b> reddedilir. <b>Ham tür</b> (<code>List</code> tek başına) bu güvenceyi kaldırır.</li>
+<li><b>Sarmalayıcı türler:</b> Integer, Long, Double, Boolean · <b>kutulama</b> (autoboxing): int ↔ Integer kendiliğinden.</li>
+<li><code>remove(int)</code> indisle, <code>remove(Object)</code> değerle siler: <code>sayilar.remove(Integer.valueOf(5))</code> (aşırı yükleme tuzağı).</li>
+<li><b>Jenerik sınıf:</b> <code>class Raf&lt;T&gt;</code> · <b>jenerik metot:</b> <code>static &lt;T&gt; void numaraliYaz(List&lt;T&gt; l)</code>. <code>Raf&lt;FizikselUrun&gt;</code> bir <code>Raf&lt;Urun&gt;</code> <b>değildir</b>.</li>
+<li>equals ve hashCode hash yapılarında <b>birlikte</b> gerekir. <b>Çakışma</b> (farklı nesne, aynı hash) hata değildir.</li>
+<li>İç listeyi dışarı <b>değiştirilemeyen kopya</b> ile ver: <code>List.copyOf(kalemler)</code>. Sonuç yoksa null değil <b>boş liste</b> döndür.</li>
+</ul>
+<div class="kutu dikkat">for-each ile dolaşırken listeden silmek → <b>ConcurrentModificationException</b>; sayaçlı for'la baştan silmek bir öğeyi <b>atlar</b>. Çözüm: <b>sondan başa</b> sil (<code>for (int i = l.size()-1; i &gt;= 0; i--)</code>) ya da <code>removeIf</code>.</div>
+<p class="kucuk">Seçim verinin türüne göre değil, <b>sorulan soruya göre</b> yapılır.</p>
+</section>
+
+<!-- ============================ HAFTA 13 ============================ -->
+<section class="hafta" id="h13">
+<div class="hafta-ust"><span>Hafta 13 · Final 4. hafta: metin dosyaları (10.12)</span><span><span class="etiket final">FİNAL ★★★</span></span></div>
+<h2>Dosya girdi/çıktı</h2>
+<div class="kutu tanim"><b>Kalıcılık:</b> verinin program bittikten sonra da saklanması ve geri okunması. Dosyaya <b>nesnenin kendisi değil</b>, nesneyi yeniden kurmaya yeten bilgi yazılır.</div>
+<table>
+<tr><th>Kavram</th><th>Açıklama</th></tr>
+<tr><td><b>Path</b></td><td>Dosyanın yeri: <code>Path.of("veri", "urunler.csv")</code></td></tr>
+<tr><td><b>Göreli / mutlak yol</b></td><td>Çalışma klasörüne göre / diskin kökünden. Göreli yol, <code>java</code> komutunun verildiği klasöre göre çözülür</td></tr>
+<tr><td><b>IOException</b></td><td>Dosya işlerinin başarısızlığını bildiren <b>checked</b> istisna (dosya silinmiş, izin yok, disk dolu)</td></tr>
+<tr><td><b>NoSuchFileException</b></td><td>Dosya yokken; IOException'ın alt sınıfı</td></tr>
+<tr><td><b>Kaynak (resource)</b></td><td>İşletim sisteminden ödünç alınan, <b>kapatılması gereken</b> şey (açık dosya)</td></tr>
+<tr><td><b>try-with-resources</b></td><td>Parantezde açılan kaynağı blok bitince, <b>istisnada da</b> kapatır (AutoCloseable)</td></tr>
+<tr><td><b>Karakter kodlaması</b></td><td>Harflerin hangi baytlarla saklanacağı; Türkçe için her yazıcıda ve okuyucuda <b>UTF-8</b> açıkça verilir</td></tr>
+</table>
+<h3>13.1 Yazma ve okuma</h3>
+<pre>import java.io.*; import java.nio.file.*; import java.nio.charset.StandardCharsets;
+
+static void yaz(Path dosya) throws IOException {               <span class="y">// checked → throws ya da try/catch</span>
+    Files.createDirectories(dosya.getParent());
+    try (BufferedWriter yazici = Files.newBufferedWriter(dosya, StandardCharsets.UTF_8)) {
+        yazici.write("U-101,Klavye,44900,12");
+        yazici.newLine();
+    }                                                            <span class="y">// burada kendiliğinden kapanır</span>
+}
+static void oku(Path dosya) {
+    try (BufferedReader okuyucu = Files.newBufferedReader(dosya, StandardCharsets.UTF_8)) {
+        String satir;
+        while ((satir = okuyucu.readLine()) != null) {           <span class="y">// dosya sonunda null</span>
+            System.out.println(satir);
+        }
+    } catch (NoSuchFileException e) {                            <span class="y">// önce özel</span>
+        System.out.println("Dosya yok: " + e.getMessage());
+    } catch (IOException e) {                                    <span class="y">// sonra genel</span>
+        System.out.println("Okunamadı: " + e.getMessage());
+    }
+}</pre>
+<div class="kutu dikkat">Dosyaya dokunan metot ya başlığında <code>throws IOException</code> bildirir ya da çağrıyı <code>try/catch</code> içine alır; <b>ikisi de yoksa derlenmez</b> (“unreported exception IOException; must be caught or declared to be thrown”).</div>
+<h3>13.2 CSV ve doğrulama</h3>
+<ul>
+<li><b>CSV:</b> her kayıt bir satır, alanlar virgülle ayrılır; ilk satır <b>başlık</b> olabilir.</li>
+<li><code>satir.split(",", -1)</code> → <b>-1</b> sondaki boş alanları da korur (alan sayısı doğru sayılır).</li>
+<li><b>Bölmek doğrulamak değildir:</b> alan sayısı, sayı biçimi (parseInt), tür ve iş kuralı <b>ayrı ayrı</b> denetlenir; her ret <b>satır numarasıyla</b> bildirilir.</li>
+<li><b>Bütün ya da hiç yükleme:</b> yeni koleksiyona yükle, yalnız <b>bütün dosya geçerliyse</b> kataloğu değiştir.</li>
+<li><b>Gidiş-dönüş</b> (round trip): yazılan veri okununca bütün alanlarıyla aynı kalmalı. Okunamayan dosyanın <b>üzerine yazılmaz</b>; biçimi bozacak veri (virgüllü ad) girişte reddedilir.</li>
+<li><b>Gösterim ≠ veri biçimi:</b> insan için biçimli metin (“449,00 TL”) ile programın geri okuyacağı kurallı metin (44900) ayrıdır.</li>
+</ul>
+<div class="kutu ipucu">Path.of → newBufferedWriter/Reader(…, UTF_8) → <b>try-with-resources</b> → readLine null'a kadar. IOException checked (throws ya da catch); NoSuchFileException onun alt sınıfı, önce yakalanır.</div>
+</section>
+
+<!-- ============================ HAFTA 14 ============================ -->
+<section class="hafta" id="h14">
+<div class="hafta-ust"><span>Hafta 14 · kitap konusu</span><span><span class="etiket final">FİNAL</span></span></div>
+<h2>Kod kalitesi ve SOLID</h2>
+<table>
+<tr><th>Terim</th><th>Kısa karşılık</th></tr>
+<tr><td><b>Kod kokusu</b></td><td>Çalışan kodda değiştirmeyi zorlaştıran sorunun <b>belirtisi</b>; hata değil, incelenecek yer. Beş koku: <b>uzun metot, tekrarlanan bilgi, tekrarlanan kalıp, ölü kod, tür dalı</b></td></tr>
+<tr><td><b>DRY</b> (Don't Repeat Yourself)</td><td>Her bilginin <b>tek sahibi</b>; aynı bilgi iki yerde yazılmaz</td></tr>
+<tr><td><b>Yanlış ortaklaştırma</b></td><td>Görünüşü aynı, anlamı farklı değerleri tek sabite bağlamak (yanlış)</td></tr>
+<tr><td><b>Refaktör</b></td><td>Dışarıdan görünen <b>davranışı değiştirmeden</b> iç yapıyı düzenlemek (küçük adımlar + her adımda karşılaştırma)</td></tr>
+<tr><td><b>Çıktı yönlendirme / regresyon</b></td><td><code>java Program &gt; once.txt</code> ile davranışı kaydet, değişiklikten sonra diff ile karşılaştır</td></tr>
+<tr><td><b>Metot / sınıf çıkarmak</b></td><td>Satırları adı olan metoda; bilgi ve metotları yeni sınıfa taşımak</td></tr>
+<tr><td><b>SRP</b> — Tek sorumluluk</td><td>Bir sınıfın <b>tek bir değişme nedeni</b> olmalı</td></tr>
+<tr><td><b>OCP</b> — Açık/kapalı</td><td>Genişlemeye açık, değişikliğe kapalı: yeni davranış, kararlı kodu değiştirmeden <b>yeni sınıfla</b> eklenir (yeni Odeme → Kasa değişmez)</td></tr>
+<tr><td><b>SOLID</b></td><td>Nesne yönelimli tasarımın beş ilkesinin baş harfleri. Bu dönem yalnız ilk ikisi işlendi: <b>S = SRP</b>, <b>O = OCP</b></td></tr>
+<tr><td><b>Boş davranış nesnesi</b></td><td>Davranış yokken de sözleşmeyi uygulayan etkisiz sınıf (Indirimsiz)</td></tr>
+<tr><td><b>Seçen kod</b> (simple factory)</td><td>Hangi uygulamanın kullanılacağına karar veren ve nesneyi kuran <b>tek yer</b></td></tr>
+<tr><td><b>KISS</b></td><td>Bugünkü ihtiyacı karşılayan en basit yapı; gereksiz soyutlama yok</td></tr>
+</table>
+</section>
+
+<!-- ============================ SON TEKRAR ============================ -->
+<section class="hafta" id="son">
+<div class="hafta-ust"><span>Sınavdan önceki son 15 dakika</span><span></span></div>
+<h2>Son tekrar listesi</h2>
+<ul class="kontrol">
+<li>İşlemcinin 5 işi · derleme / yorumlama / karma · JDK ⊃ JRE ⊃ JVM · javac derler, java çalıştırır</li>
+<li>Paradigmalar (buyurgan, bildirimsel, yordamsal, OO, fonksiyonel) · Wegner: nesne tabanlı → sınıf tabanlı → nesne yönelimli</li>
+<li>8 ilkel tür ve bitleri · ilkel vs referans · genişletme/daraltma · <code>(double)(a+b)/2</code> vs <code>(double)((a+b)/2)</code> · int/0 hata, double/0 Infinity</li>
+<li>nextInt + nextLine tuzağı · printf <code>%5d %-8s %05d %.2f</code></li>
+<li><code>=</code> vs <code>==</code> · String için <b>equals</b> · switch ok biçimi · i++ vs ++i · do-while doğrulama</li>
+<li>Dizi tanımı, indis 0…length−1, for-each · paralel diziler · metot / parametre / return / static · yığın–öbek</li>
+<li>Sınıf / nesne / örnek · new'in 3 işi · referans paylaşımı · null ve NPE · nesne dizisi başta null</li>
+<li>Kurucu (ad = sınıf, dönüş türü yok) · varsayılan kurucu · this / this(...) · aşırı yükleme (imza, dönüş türü dahil değil)</li>
+<li>Erişim: private − · paket ~ · protected # · public + · kapsülleme, invariant, IllegalArgumentException</li>
+<li>İlişkilendirme / toplama ◇ / bileşim ◆ · çokluk · record · enum</li>
+<li><b>Kalıtım, extends, super(...) ilk satır, kurucular miras alınmaz, @Override, ezme vs aşırı yükleme, equals + hashCode</b></li>
+<li><b>Statik tür vs çalışma zamanı türü · çağrı çizelgesi 4 soru · dinamik bağlama · upcast / downcast · ClassCastException · instanceof</b></li>
+<li><b>abstract sınıf/metot · interface, implements, public zorunlu, new yok · List arayüzü · UML düz vs kesikli çizgi · UML → kod</b></li>
+<li><b>try/catch/finally · catch sırası · checked vs unchecked · throw vs throws · özel istisna · 4 başarısızlık grubu</b></li>
+<li>List / Map / Set · elmas &lt;&gt; · sarmalayıcı · sondan başa silme</li>
+<li><b>Path, newBufferedWriter/Reader + UTF-8, try-with-resources, readLine null, IOException checked, split(",", -1)</b></li>
+<li>Kod kokusu, DRY, refaktör, SRP, OCP, KISS</li>
+</ul>
+</section>
+
+</body>
+</html>

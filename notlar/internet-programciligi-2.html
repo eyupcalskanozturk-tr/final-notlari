@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>İnternet Programcılığı II · Final Ana Notu</title>
+<style>
+@page { size: A4; margin: 14mm 13mm 15mm 13mm;
+  @bottom-center { content: "İnternet Programcılığı II · Final Ana Notu · " counter(page); font: 8pt "Segoe UI", sans-serif; color: #8a8f98; } }
+:root { --ana:#1f4e8c; --ana-a:#eaf1fb; --sari:#fff5d1; --sari-k:#c99700; --kir:#b3261e; --kir-a:#fdecea; --yes:#1e7a46; --yes-a:#e7f5ec; --mor:#6a3d9a; --mor-a:#f3edf9; --gri:#5f6670; --cizgi:#d5d9e0; }
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: "Segoe UI", Calibri, Arial, sans-serif; font-size: 10.8pt; line-height: 1.5; color: #1d2330; max-width: 186mm; margin: 0 auto; padding: 0 2mm; }
+h1 { font-size: 26pt; color: var(--ana); margin: 0 0 4px; letter-spacing: -0.5px; }
+h2 { font-size: 17pt; color: #fff; background: var(--ana); padding: 7px 12px; border-radius: 6px; margin: 4px 0 10px; }
+h3 { font-size: 13pt; color: var(--ana); border-bottom: 2px solid var(--ana-a); padding-bottom: 2px; margin: 16px 0 6px; break-after: avoid; }
+h4 { font-size: 11pt; margin: 10px 0 3px; color: #2b3445; break-after: avoid; }
+p { margin: 4px 0 6px; }
+ul, ol { margin: 3px 0 7px; padding-left: 20px; }
+li { margin: 1px 0; }
+b, strong { color: #0f2747; }
+.hafta { break-before: page; }
+.hafta-ust { display: flex; justify-content: space-between; align-items: baseline; font-size: 9pt; color: var(--gri); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 2px; }
+.etiket { display: inline-block; font-size: 8pt; font-weight: 700; padding: 1px 7px; border-radius: 10px; margin-left: 4px; vertical-align: middle; letter-spacing: .3px; text-transform: none; }
+.final { background: var(--kir); color: #fff; }
+.vize { background: #dfe4ea; color: #3a4250; }
+.ilk { background: var(--yes); color: #fff; }
+.kutu { border-radius: 6px; padding: 7px 11px 7px 11px; margin: 9px 0; break-inside: avoid; }
+.kutu::before { display: block; font-size: 8.5pt; font-weight: 700; text-transform: uppercase; letter-spacing: .6px; margin-bottom: 2px; }
+.tanim { background: var(--ana-a); border-left: 4px solid var(--ana); }
+.tanim::before { content: "Tanım"; color: var(--ana); }
+.ipucu { background: var(--sari); border-left: 4px solid var(--sari-k); }
+.ipucu::before { content: "★ Kısaca / Sınav İpucu"; color: #8a6700; }
+.dikkat { background: var(--kir-a); border-left: 4px solid var(--kir); }
+.dikkat::before { content: "⚠ Dikkat / Tuzak"; color: var(--kir); }
+.duzelt { background: var(--mor-a); border-left: 4px solid var(--mor); }
+.duzelt::before { content: "✎ Ders notundaki düzeltme"; color: var(--mor); }
+.ornek { background: var(--yes-a); border-left: 4px solid var(--yes); }
+.ornek::before { content: "Örnek"; color: var(--yes); }
+.kutu p:first-of-type { margin-top: 0; }
+.kutu ul, .kutu ol { margin-bottom: 2px; }
+table { border-collapse: collapse; width: 100%; margin: 6px 0 10px; font-size: 9.8pt; break-inside: avoid; }
+th, td { border: 1px solid var(--cizgi); padding: 4px 7px; text-align: left; vertical-align: top; }
+th { background: #eef1f6; color: #24324a; font-weight: 700; }
+td.c, th.c { text-align: center; }
+code { font-family: Consolas, "Cascadia Mono", monospace; font-size: 9.4pt; background: #f1f3f7; padding: 0 3px; border-radius: 3px; }
+pre { font-family: Consolas, "Cascadia Mono", monospace; font-size: 9.2pt; line-height: 1.4; background: #f5f7fa; border: 1px solid #e3e7ee; border-left: 4px solid #9aa7bb; border-radius: 5px; padding: 7px 10px; margin: 6px 0 10px; white-space: pre-wrap; break-inside: avoid; }
+pre .y { color: #7a8494; }
+.iki { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.iki > div { min-width: 0; }
+.akis { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin: 6px 0 10px; font-size: 9.6pt; break-inside: avoid; }
+.akis span { background: var(--ana-a); border: 1px solid #c4d5ee; border-radius: 5px; padding: 3px 8px; font-weight: 600; color: #163a6b; }
+.akis i { font-style: normal; color: var(--gri); }
+.sekil { text-align: center; margin: 6px 0 10px; break-inside: avoid; }
+.sekil img { max-width: 100%; border: 1px solid var(--cizgi); border-radius: 4px; }
+.sekil .alt { font-size: 9pt; color: var(--gri); margin-top: 3px; }
+svg text { font-family: "Segoe UI", sans-serif; }
+svg text[font-family^="Consolas"] { font-family: Consolas, "Cascadia Mono", monospace; }
+.kapak .harita th, .kapak .harita td { padding: 2px 7px; }
+.kapak { min-height: 255mm; display: flex; flex-direction: column; }
+.kapak .ust { border-bottom: 3px solid var(--ana); padding-bottom: 10px; margin-bottom: 14px; }
+.kapak .alt-bilgi { color: var(--gri); font-size: 10pt; }
+.lejant { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; }
+.lejant .kutu { margin: 0; font-size: 9.6pt; }
+.harita td:first-child { white-space: nowrap; font-weight: 700; color: var(--ana); }
+.yildiz { color: var(--kir); font-weight: 700; white-space: nowrap; }
+.kontrol li { list-style: none; margin-left: -16px; }
+.kontrol li::before { content: "☐ "; color: var(--ana); font-weight: 700; }
+.kucuk { font-size: 9.2pt; color: var(--gri); }
+a { color: inherit; text-decoration: none; }
+@media screen { body { padding: 10px 14px 40px; } .hafta { border-top: 2px dashed #ccd3de; padding-top: 18px; margin-top: 26px; } }
+
+/* --- web yayını eki (yayinla.py) --- */
+.ust-cubuk { display: none; }
+@media screen {
+  .ust-cubuk { display: flex; gap: 8px; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 5;
+    background: rgba(255,255,255,.95); backdrop-filter: blur(6px); border-bottom: 1px solid #d5d9e0;
+    margin: -10px -14px 16px; padding: 9px 14px; font-size: 10pt; }
+  .ust-cubuk a { font-weight: 600; color: #1f4e8c; }
+  .ust-cubuk a.pdf { background: #1f4e8c; color: #fff; border-radius: 6px; padding: 4px 11px; }
+  .kapak { min-height: 0; }
+  svg { max-width: 100%; height: auto; }
+}
+@media screen and (max-width: 720px) {
+  body { font-size: 15px; padding: 10px 10px 40px; }
+  h1 { font-size: 25px; } h2 { font-size: 19px; }
+  .iki, .lejant { grid-template-columns: 1fr !important; }
+  table { display: block; overflow-x: auto; }
+  .ust-cubuk { margin: -10px -10px 14px; }
+}
+</style>
+</head>
+<body>
+<nav class="ust-cubuk"><a href="../">← Tüm notlar</a><a class="pdf" href="../pdf/Internet-Programciligi-II-Final-Notu.pdf" download>PDF indir</a></nav>
+
+<!-- ============================ KAPAK ============================ -->
+<section class="kapak">
+  <div class="ust">
+    <div class="kucuk">ÇOMÜ Çanakkale Teknik Bilimler MYO · Öğr. Gör. Murat Sarı · 2026–2027 Güz</div>
+    <h1>İnternet Programcılığı II</h1>
+    <div style="font-size:14pt;color:#3a4250;">Final Ana Notu · PHP → Laravel → JavaScript → Vue</div>
+    <div class="alt-bilgi">Kaynak: hocanın ders kitabı ve sunumları (etkinlik ve atölye kayıt sistemi: Event, Category, User, kayıt, kontenjan), 2–6. hafta ders notları, İP Final 3 notu ve vize sayfası · PHP 8.3 · Laravel 13 · Vue 3 · Son güncelleme: 16 Aralık 2026</div>
+  </div>
+
+  <h3 style="margin-top:4px">Kutuların anlamı</h3>
+  <div class="lejant">
+    <div class="kutu tanim">Ezberlenecek resmî tanım (hocanın cümlesine yakın).</div>
+    <div class="kutu ipucu">Bölüm sonu hap bilgi; sınavdan önce yalnız bunları oku.</div>
+    <div class="kutu dikkat">Şaşırtmalı soru, sık yapılan hata.</div>
+    <div class="kutu duzelt">Ders notunda yanlış/eksik olup burada düzeltilen yer.</div>
+  </div>
+  <p class="kucuk" style="margin-top:8px"><span class="etiket final">FİNAL ★</span> = vize sonrası işlenen ya da notta “sınavda sorulabilir” diye işaretli konu. <span class="etiket vize">VİZE</span> = hocanın vize listesindeki konu (final bütün dönemi kapsayabilir).</p>
+
+  <h3>Konu haritası ve öncelik</h3>
+  <table class="harita">
+    <tr><th>Hafta</th><th>Konu</th><th>Öncelik</th></tr>
+    <tr><td><a href="#h1">1</a></td><td>Web nasıl çalışır: HTTP, yöntemler, durum kodları, PRG, oturum, süper küreseller</td><td class="yildiz">★★</td></tr>
+    <tr><td><a href="#h2">2</a></td><td>PHP'de nesneler, static ve ::, PSR-4, Composer, composer.lock, MVC</td><td class="yildiz">★★</td></tr>
+    <tr><td><a href="#h3">3</a></td><td>Laravel kurulumu, klasör yapısı, .env, isteğin yaşam döngüsü, rotalar</td><td class="yildiz">★★</td></tr>
+    <tr><td><a href="#h4">4</a></td><td>Controller, resource controller, view, compact, Blade, layout, dd()</td><td class="yildiz">★★</td></tr>
+    <tr><td><a href="#h5">5</a></td><td>Migration, model, Eloquent, migrate komutları, factory/seeder</td><td class="yildiz">★★★</td></tr>
+    <tr><td><a href="#h6">6</a></td><td>Formlar, CSRF, doğrulama kuralları, form request, dosya yükleme</td><td class="yildiz">★★★</td></tr>
+    <tr><td><a href="#h7">7</a></td><td>Eloquent ilişkileri (hasOne → …), yabancı anahtar, N+1, eager loading</td><td class="yildiz">★★★</td></tr>
+    <tr><td><a href="#h8">8</a></td><td>Kimlik doğrulama ve yetkilendirme: Auth, Hash, middleware, policy, transaction</td><td class="yildiz">★★★</td></tr>
+    <tr><td><a href="#h9">9</a></td><td>JSON API: api.php, API resource, sayfalama, hata kodları, CORS</td><td class="yildiz">★★★</td></tr>
+    <tr><td><a href="#h10">10</a></td><td><b>JavaScript temelleri</b>: let/const, türler, ===, fonksiyon, modül, map/filter/reduce</td><td class="yildiz">★★★</td></tr>
+    <tr><td><a href="#h11">11</a></td><td>DOM ve olaylar: seçiciler, textContent, addEventListener, preventDefault</td><td class="yildiz">★★</td></tr>
+    <tr><td><a href="#h12">12</a></td><td>Eşzamansız JS: Promise, async/await, fetch, response.ok, AbortController</td><td class="yildiz">★★</td></tr>
+    <tr><td><a href="#h13">13</a></td><td>Vue 3: ref, v-if, v-for, v-model, computed, props, emit</td><td class="yildiz">★</td></tr>
+    <tr><td><a href="#h14">14</a></td><td>watch, yaşam döngüsü, npm ve Vite, yayına alma (dağıtım)</td><td class="yildiz">★</td></tr>
+    <tr><td><a href="#son">Son</a></td><td>Komut ezber tablosu + son tekrar listesi</td><td></td></tr>
+  </table>
+  <div class="kutu ipucu">Dönem boyunca tek uygulama büyür: <b>etkinlik ve atölye kayıt sistemi</b> (ziyaretçi listeler, katılımcı kaydolur, yönetici etkinlik açar, kontenjan dolunca kayıt kapanır). Dönemin ana sorusu: <b>“Bu denetim hangi katmanda?”</b> Tarayıcıdaki denetim <b>yardım eder</b>, kararı <b>sunucu</b> verir.</div>
+</section>
+
+<!-- ============================ HAFTA 1 ============================ -->
+<section class="hafta" id="h1">
+<div class="hafta-ust"><span>Hafta 1 · 18.09.2026</span><span><span class="etiket vize">VİZE: HTTP metotları, durum kodları</span></span></div>
+<h2>Web nasıl çalışır?</h2>
+<h3>1.1 Roller ve adresin yolculuğu</h3>
+<ul>
+<li><b>İstemci</b> isteği başlatan rol (tarayıcı, curl), <b>sunucu</b> isteği karşılayıp yanıt üreten rol; <b>makine değil roldür</b>.</li>
+<li><b>Web sunucusu</b> (nginx, Apache): HTTP isteklerini kabul eder, statik dosyaları verir, .php isteklerini <b>PHP yorumlayıcısına</b> devreder. Yorumlayıcı dosyayı çalıştırıp çıktıyı üretir. Geliştirmede <code>php -S localhost:8000</code> (Laravel'de <code>php artisan serve</code>) ikisinin işini görür; <b>yayında kullanılmaz</b>.</li>
+</ul>
+<pre>https://www.comu.edu.tr:443/index.php?ad=Web#kayit
+└─┬─┘   └──────┬──────┘ └┬┘ └───┬───┘ └──┬─┘ └─┬─┘
+ şema        host      port   yol     sorgu  parçacık  <span class="y"># sonrası sunucuya GİTMEZ</span></pre>
+<p><b>Origin</b> = şema + host + port; biri farklıysa origin farklıdır (localhost:8000 ≠ 127.0.0.1:8000).</p>
+<div class="akis"><span>DNS: ad → IP</span><i>→</i><span>TCP: bağlantı (80/443)</span><i>→</i><span>TLS: şifre + sertifika</span><i>→</i><span>HTTP: istek/yanıt</span></div>
+<table>
+<tr><th>Katman bozulursa</th><th>Tarayıcı ne der?</th></tr>
+<tr><td>DNS</td><td>ERR_NAME_NOT_RESOLVED</td></tr>
+<tr><td>TCP</td><td>ERR_CONNECTION_REFUSED (port dinlenmiyor, sunucu kapalı)</td></tr>
+<tr><td>TLS</td><td>NET::ERR_CERT_…</td></tr>
+<tr><td>HTTP</td><td>Durum kodu görünür (404, 500…) → bütün alt katmanlar çalışmış demektir</td></tr>
+</table>
+<h3>1.2 İstek ve yanıt</h3>
+<div class="iki" style="grid-template-columns:1.1fr .9fr">
+<pre style="margin:0">POST /kayit.php HTTP/1.1     <span class="y">← istek satırı</span>
+Host: 127.0.0.1:8000         <span class="y">← başlıklar</span>
+Content-Type: application/x-www-form-urlencoded
+
+ad=Ay%C5%9Fe                 <span class="y">← gövde</span></pre>
+<pre style="margin:0">HTTP/1.1 200 OK   <span class="y">← durum satırı</span>
+Content-Type: text/html; charset=UTF-8
+
+&lt;!doctype html&gt; …            <span class="y">← gövde</span></pre>
+</div>
+<p>Form: <code>action</code> yolu, <code>method</code> yöntemi, her alanın <code>name</code>'i verinin adını verir; <b>name'i olmayan alan gönderilmez</b>. HTTP'de her değer <b>metin</b> gelir ("20").</p>
+<h3>1.3 HTTP yöntemleri <span class="etiket vize">VİZE</span></h3>
+<table>
+<tr><th>Yöntem</th><th>Niyet</th><th>Etkinlik sisteminde</th></tr>
+<tr><td><b>GET</b></td><td>Okuma; sunucuda değişiklik yapmaz (<b>güvenli yöntem</b>)</td><td>Liste, ayrıntı, arama</td></tr>
+<tr><td><b>POST</b></td><td>Yeni kayıt / yan etkili iş</td><td>Kaydolma, giriş</td></tr>
+<tr><td><b>PUT / PATCH</b></td><td>Var olanı güncelleme (tamamı / bir kısmı)</td><td>Etkinliği düzenleme</td></tr>
+<tr><td><b>DELETE</b></td><td>Silme</td><td>Etkinliği kaldırma</td></tr>
+</table>
+<table>
+<tr><th></th><th>GET</th><th>POST</th></tr>
+<tr><td>Veri nerede?</td><td>URL'nin sorgusunda (<code>?q=web</code>)</td><td>İsteğin gövdesinde</td></tr>
+<tr><td>Görünür mü?</td><td>Adres çubuğu, geçmiş, sunucu kayıtları</td><td>URL'de görünmez ama <b>şifreli değildir</b> (HTTPS gerekir)</td></tr>
+<tr><td>Yer imi / paylaşma</td><td>Olur</td><td>Olmaz</td></tr>
+<tr><td>Ne için?</td><td>Okuma, listeleme, arama</td><td>Kayıt, giriş, veri değiştiren her iş</td></tr>
+<tr><td>Düz PHP</td><td><code>$_GET['ad']</code></td><td><code>$_POST['ad']</code></td></tr>
+</table>
+<p class="kucuk">HTML formu yalnız <b>GET ve POST</b> gönderebilir (PUT/DELETE Laravel'de gizli <code>_method</code> alanıyla, 6. hafta). Şifre asla GET ile gönderilmez.</p>
+<h3>1.4 Durum kodları <span class="etiket vize">VİZE</span></h3>
+<div class="akis"><span>1xx bilgi</span><span>2xx başarı</span><span>3xx yönlendirme</span><span>4xx istemci hatası</span><span>5xx sunucu hatası</span></div>
+<table>
+<tr><th>Kod</th><th>Ad</th><th>Ne zaman?</th></tr>
+<tr><td class="c">200</td><td>OK</td><td>İstek başarılı. <b>Boş liste de 200</b>'dür</td></tr>
+<tr><td class="c">201</td><td>Created</td><td>Yeni kayıt oluşturuldu (API)</td></tr>
+<tr><td class="c">204</td><td>No Content</td><td>Başarılı, gövde yok (API'de silme)</td></tr>
+<tr><td class="c">301 / 302</td><td>Moved Permanently / Found</td><td>Kalıcı / geçici yönlendirme (Laravel <code>redirect()</code>, doğrulama hatasında forma dönüş)</td></tr>
+<tr><td class="c">303</td><td>See Other</td><td>Formdan sonra “sonucu GET ile iste” (<b>PRG</b>)</td></tr>
+<tr><td class="c">401</td><td>Unauthorized</td><td><b>Kimlik yok</b> (giriş yapılmamış)</td></tr>
+<tr><td class="c">403</td><td>Forbidden</td><td>Kimlik var, <b>yetki yok</b></td></tr>
+<tr><td class="c">404</td><td>Not Found</td><td>Böyle bir kaynak / yol yok</td></tr>
+<tr><td class="c">405</td><td>Method Not Allowed</td><td>Yol var, yöntem uymuyor (Allow başlığı)</td></tr>
+<tr><td class="c">409</td><td>Conflict</td><td>Kaynağın durumuyla çelişiyor (<b>kontenjan dolu</b>)</td></tr>
+<tr><td class="c">419</td><td>Page Expired</td><td>Laravel'e özel: <b>CSRF belirteci yok</b></td></tr>
+<tr><td class="c">422</td><td>Unprocessable Content</td><td>Girdi kurala uymuyor (ad boş)</td></tr>
+<tr><td class="c">500</td><td>Internal Server Error</td><td>Sunucudaki kod hata verdi</td></tr>
+</table>
+<div class="kutu dikkat"><b>422 ≠ 409:</b> 422'de isteğin kendisi kurala uymuyor (kullanıcı düzeltir). 409'da istek doğru ama kaynağın şu anki durumu izin vermiyor. <b>401 ≠ 403:</b> 401 “kimsin?”, 403 “seni tanıyorum ama izin yok”.</div>
+<h3>1.5 PRG, PHP–JS ayrımı, oturum</h3>
+<ul>
+<li><b>PRG (Post/Redirect/Get):</b> POST'u işleyen kod sayfa üretmez, <b>303 + Location</b> ile yönlendirir; yenileme (F5) kaydı tekrar yazmaz. Kanıt: <code>POST /kayit.php · 303 → GET /kayit.php?durum=alindi · 200</code>.</li>
+<li><b>PHP sunucuda, JavaScript tarayıcıda</b> çalışır: iki ayrı makine, iki ayrı zaman. Değer ancak HTML ya da JSON metni olarak aktarılır.</li>
+<li><b>Paylaşımsız çalışma</b> (shared-nothing): PHP her isteği baştan çalıştırır, istek bitince her şeyi siler. <b>HTTP durum bilgisizdir</b> (stateless).</li>
+<li><b>Çerez taşır, oturum saklar:</b> <code>session_start()</code> → veri sunucuda <code>$_SESSION</code>'da; tarayıcıya yalnız <b>oturum kimliği</b> çerezle gider.</li>
+</ul>
+<h3>1.6 Süper küresel değişkenler (superglobals) <span class="etiket final">notta “öğren”</span></h3>
+<div class="kutu tanim"><b>Süper küreseller:</b> PHP'nin her kapsamda (fonksiyon ve sınıf içinde de) <code>global</code> yazmadan erişilebilen hazır dizileridir.</div>
+<table>
+<tr><th>Dizi</th><th>İçerik</th><th>Laravel'deki karşılığı</th></tr>
+<tr><td><code>$_GET</code></td><td>URL sorgu parametreleri</td><td><code>$request->query('q')</code></td></tr>
+<tr><td><code>$_POST</code></td><td>Form gövdesindeki alanlar</td><td><code>$request->input('ad')</code></td></tr>
+<tr><td><code>$_REQUEST</code></td><td>GET + POST (+ çerez) birlikte</td><td><code>$request->all()</code></td></tr>
+<tr><td><code>$_FILES</code></td><td>Yüklenen dosyalar</td><td><code>$request->file('poster')</code></td></tr>
+<tr><td><code>$_COOKIE</code></td><td>Tarayıcının gönderdiği çerezler</td><td><code>$request->cookie('ad')</code></td></tr>
+<tr><td><code>$_SESSION</code></td><td>Oturum verisi (session_start sonrası)</td><td><code>session('anahtar')</code></td></tr>
+<tr><td><code>$_SERVER</code></td><td>Sunucu ve istek bilgisi (REQUEST_METHOD, REQUEST_URI…)</td><td><code>$request->method()</code></td></tr>
+<tr><td><code>$_ENV</code> · <code>$GLOBALS</code></td><td>Ortam değişkenleri · bütün küresel değişkenler</td><td><code>config(…)</code> / <code>env()</code> yalnız config'te</td></tr>
+</table>
+<div class="kutu ipucu">2 tamam · 3 şuraya git · 4 sen hatalısın · 5 ben hatalıyım. Okuma GET, yan etkili iş POST + 303. # sunucuya gitmez. Oturum sunucuda, çerez tarayıcıda.</div>
+</section>
+
+<!-- ============================ HAFTA 2 ============================ -->
+<section class="hafta" id="h2">
+<div class="hafta-ust"><span>Hafta 2 · 25.09.2026</span><span><span class="etiket vize">VİZE: Composer, vendor, lock, MVC</span></span></div>
+<h2>PHP'de nesneler ve Composer</h2>
+<div class="kutu duzelt">Nottaki yazımlar: “Compaser” → <b>Composer</b> · “Compase locke” → <b>composer.lock</b> · “lavarel / Laverel” → <b>Laravel</b> · <code>Public string baslik;</code> → PHP'de değişkenler <b>$</b> ile: <code>public string $baslik;</code> (anahtar sözcükler küçük harf).</div>
+<h3>2.1 Sınıf, nesne, kurucu</h3>
+<pre>&lt;?php
+declare(strict_types=1);                <span class="y">// tür bildirimlerini katı yapar; dosyanın İLK ifadesi</span>
+class Etkinlik
+{
+    public const EN_AZ_KAPASITE = 1;     <span class="y">// sınıf sabiti → Etkinlik::EN_AZ_KAPASITE</span>
+    public static int $toplam = 0;       <span class="y">// static: sınıfa ait, bütün nesneler paylaşır</span>
+
+    public function __construct(         <span class="y">// kurucu (yapıcı) metot: new anında bir kez çalışır</span>
+        public string $baslik,           <span class="y">// kurucuda alan tanımı (constructor property promotion)</span>
+        public int $kapasite,
+        private int $kayitli = 0         <span class="y">// private: dışarıdan değiştirilemez</span>
+    ) {
+        if ($kapasite &lt; self::EN_AZ_KAPASITE) {
+            throw new InvalidArgumentException('Kapasite en az 1 olmalı.');
+        }
+        self::$toplam++;
+    }
+    public function kalan(): int { return $this-&gt;kapasite - $this-&gt;kayitli; }
+    public function kaydet(): void {     <span class="y">// $kayitli'ya yalnız bu metot dokunur → kapsülleme</span>
+        if ($this-&gt;kalan() === 0) throw new RuntimeException('Kontenjan doldu.');
+        $this-&gt;kayitli++;
+    }
+}
+$e = new Etkinlik('Tanışma', 30);
+try { $e-&gt;kaydet(); } catch (RuntimeException $hata) { echo $hata-&gt;getMessage(); }
+echo Etkinlik::$toplam;                  <span class="y">// 1 → :: sınıfın üyesi</span></pre>
+<table>
+<tr><th>Kavram</th><th>Kısa karşılık</th></tr>
+<tr><td><code>$this</code> · <code>-></code></td><td>Metodun üzerinde çalıştığı nesne · nesnenin alanına/metoduna erişim</td></tr>
+<tr><td><code>__construct</code></td><td>Kurucu: nesnenin <b>geçerli doğmasını</b> sağlar</td></tr>
+<tr><td><code>strict_types=1</code></td><td>Normalde PHP "5"i sessizce 5'e çevirir; açıkken <b>TypeError</b>. Yalnız o dosyayı etkiler</td></tr>
+<tr><td>Tür ≠ iş kuralı</td><td><code>int $kapasite</code> biçimi denetler; −5 de int'tir. “En az 1” kuralı ayrıca yazılır</td></tr>
+<tr><td>Görünürlük</td><td><b>public</b> herkes · <b>protected</b> sınıf + alt sınıflar · <b>private</b> yalnız sınıfın kendisi</td></tr>
+<tr><td><b>static</b> ve <code>::</code></td><td>Nesneye değil <b>sınıfa</b> ait üye; nesne oluşturmadan <code>Sinif::uye</code> ile (kapsam çözümleme işleci). static metotta <code>$this</code> yok. <code>self::</code> aynı sınıf, <code>parent::</code> üst sınıf. Laravel: <code>Route::get()</code>, <code>Event::all()</code>, <code>EventController::class</code></td></tr>
+<tr><td>Nesne paylaşılır, dizi kopyalanır</td><td><code>$b = $e;</code> → aynı nesne; dizi olsaydı kopyalanırdı</td></tr>
+<tr><td><code>extends</code> · <code>implements</code></td><td>Kalıtım (“bir çeşididir”) · arayüz sözleşmesi</td></tr>
+<tr><td>Kapanış (closure)</td><td>Adsız, değer gibi taşınan fonksiyon: <code>function () {…}</code>, kısa: <code>fn ($x) => $x * 2</code></td></tr>
+</table>
+<h3>2.2 Ad alanı, otomatik yükleme, PSR-4</h3>
+<ul>
+<li><b>namespace:</b> sınıf adına eklenen mantıksal adres (<code>App\Models\Event</code>); ad çakışmasını önler. <b>use</b> kısa adı tam ada eşler; <b>dosya yüklemez</b>.</li>
+<li><b>Otomatik yükleme:</b> sınıf ilk kullanıldığında dosyası kendiliğinden yüklenir (require yazılmaz).</li>
+<li><b>PSR-4</b> (PHP Standards Recommendation 4): <b>ad alanı öneki → klasör, sınıf adı → dosya adı</b>. Eşleme composer.json'da:</li>
+</ul>
+<pre>"autoload": { "psr-4": { "App\\": "app/" } }
+App\Models\Event                     → app/Models/Event.php    <span class="y">// harfler birebir</span>
+App\Http\Controllers\EventController → app/Http/Controllers/EventController.php</pre>
+<h3>2.3 Composer <span class="etiket vize">VİZE</span></h3>
+<div class="kutu tanim"><b>Composer:</b> PHP'nin <b>bağımlılık (paket) yöneticisidir</b>. Projenin istediği paketleri ve uyumlu sürümlerini <b>Packagist</b>'ten bulur, <b>vendor/</b> klasörüne kurar ve otomatik yükleyiciyi (<code>vendor/autoload.php</code>) üretir. Laravel'in kendisi de bir Composer paketidir.</div>
+<div class="iki">
+<table style="margin:0">
+<tr><th>Dosya / klasör</th><th>Görevi</th></tr>
+<tr><td><b>composer.json</b></td><td>Bildirim dosyası: <b>istenen</b> paketler ve sürüm aralıkları (<code>^3.14</code>)</td></tr>
+<tr><td><b>composer.lock</b></td><td>Kilit dosyası: <b>kurulan kesin sürümler</b> (3.14.0); herkes aynı sürümü kurar, elle düzenlenmez</td></tr>
+<tr><td><b>vendor/</b></td><td>Paketlerin kurulduğu klasör; teslim edilmez, Git'e eklenmez</td></tr>
+</table>
+<table style="margin:0">
+<tr><th>Komut</th><th>Ne yapar?</th></tr>
+<tr><td><code>composer -v</code></td><td>Kurulu mu, sürüm</td></tr>
+<tr><td><code>composer require paket/ad</code></td><td>Paket ekler, json + lock yazar</td></tr>
+<tr><td><code>composer install</code></td><td>Lock'taki birebir sürümleri kurar</td></tr>
+<tr><td><code>composer update</code></td><td>Aralık içinde yükseltir, lock'u yeniler</td></tr>
+<tr><td><code>composer dump-autoload</code></td><td>Yükleyiciyi yeniden üretir</td></tr>
+</table>
+</div>
+<p class="kucuk">Sürüm kısıtı: <code>^3.14</code> = 3.14 ≤ s &lt; 4.0 · <code>~3.14.0</code> = 3.14.0 ≤ s &lt; 3.15 · ANA.ARA.YAMA. npm karşılıkları: package.json ↔ composer.json, package-lock.json ↔ composer.lock, node_modules ↔ vendor.</p>
+<h3>2.4 MVC <span class="etiket vize">VİZE</span></h3>
+<div class="akis"><span>İstek</span><i>→</i><span>Route</span><i>→</i><span>Controller</span><i>⇄</i><span>Model ⇄ Veritabanı</span><i>→</i><span>View</span><i>→</i><span>HTML yanıt</span></div>
+<table>
+<tr><th>Katman</th><th>Görevi</th><th>Laravel'de</th></tr>
+<tr><td><b>Model</b></td><td>Veri katmanı: veri ve verinin kuralları; HTML bilmez</td><td><code>app/Models</code></td></tr>
+<tr><td><b>View</b></td><td>Görüntü katmanı: kendisine verileni HTML olarak gösterir</td><td><code>resources/views</code></td></tr>
+<tr><td><b>Controller</b></td><td>Mantıksal işler: isteği karşılar, Model'den veri ister (çift yönlü), View'ı seçer</td><td><code>app/Http/Controllers</code></td></tr>
+</table>
+<div class="kutu ipucu">Composer = PHP paket yöneticisi; json istek, lock kesin sürüm, vendor kurulum klasörü. PSR-4 = ad alanı → klasör. <code>-></code> nesnenin, <code>::</code> sınıfın üyesi. MVC: Controller ortada, Model veri, View görüntü.</div>
+</section>
+
+<!-- ============================ HAFTA 3 ============================ -->
+<section class="hafta" id="h3">
+<div class="hafta-ust"><span>Hafta 3 · 02.10.2026</span><span><span class="etiket vize">VİZE: kurulum adımları, Laravel yapısı</span></span></div>
+<h2>Laravel'e giriş ve yönlendirme</h2>
+<div class="kutu tanim"><b>Çerçeve (framework):</b> tekrar eden işleri hazır yapan ve <b>programcının kodunu kendisi çağıran</b> kod bütünü. <b>Kütüphaneyi sen çağırırsın</b> (Carbon), <b>çerçeve seni çağırır</b> (Laravel). <b>Laravel:</b> PHP için açık kaynaklı, MVC kullanan web uygulama çerçevesi (Taylor Otwell, 2011; derste 13. sürüm).</div>
+<h3>3.1 Composer ile kurulum <span class="etiket vize">vize sorusu</span></h3>
+<pre><span class="y">1. Klasör oluştur, cmd'yi o klasörde aç</span>
+composer -v                                 <span class="y">2. Composer kurulu mu?</span>
+composer create-project laravel/laravel     <span class="y">3. Laravel'i kur (sonuna klasör adı yazılabilir)</span>
+cd laravel                                  <span class="y">4. Proje klasörüne gir</span>
+php artisan serve                           <span class="y">5. Çalıştır → http://127.0.0.1:8000 (Ctrl+C durdurur)</span>
+<span class="y">6. PhpStorm → File → Open → proje klasörü</span></pre>
+<div class="kutu duzelt">Notta “Php artisan <b>server</b>” → doğrusu <code>php artisan serve</code>. “server” yazılırsa <i>Command "server" is not defined</i> hatası çıkar.</div>
+<table>
+<tr><th>laravel/laravel</th><th>laravel/framework</th></tr>
+<tr><td><b>Uygulama iskeleti</b>: klasör yapısı, ayarlar, örnek rota hazır gelen başlangıç projesi. Paket adı <b>yayıncı/paket</b> biçiminde</td><td>Çerçevenin kendisi (Route, Eloquent, Blade sınıfları); iskeletin bağımlılığı, <code>vendor/laravel/framework</code>'e kurulur</td></tr>
+</table>
+<p><b>Neden create-project?</b> Henüz proje yok, require değil. Tek komutta: iskeleti kopyalar → <code>composer install</code> → <code>.env.example</code>'dan <code>.env</code> → <b>APP_KEY</b> üretir → varsayılan tabloları kurar.</p>
+<h3>3.2 Klasör yapısı <span class="etiket vize">VİZE</span></h3>
+<table>
+<tr><th>Klasör / dosya</th><th>Görevi</th></tr>
+<tr><td><b>public/</b></td><td><b>Belge kökü</b>: dışarıya açık tek klasör. İlk erişilen dosya <code>public/index.php</code> (giriş noktası)</td></tr>
+<tr><td><b>routes/web.php</b></td><td>Rotalar (çok önemli): adresi koda bağlar. API: <code>routes/api.php</code></td></tr>
+<tr><td><b>app/</b></td><td>Sınıflar: <code>Http/Controllers</code>, <code>Models</code>, <code>Policies</code></td></tr>
+<tr><td><b>resources/</b></td><td><code>views</code> (Blade), <code>css</code>, <code>js</code> ham kaynak dosyalar</td></tr>
+<tr><td><b>config/</b> · <b>database/</b></td><td>Yapılandırma · migrations, factories, seeders, database.sqlite</td></tr>
+<tr><td><b>storage/</b></td><td>Saklanan dosyalar: <code>app/public</code> (herkese açık), <code>app/private</code> (gizli), logs, önbellek</td></tr>
+<tr><td><b>tests/</b> · <b>vendor/</b> · <b>bootstrap/</b></td><td>Otomatik testler · Composer paketleri · açılış</td></tr>
+<tr><td><b>.env</b> · <b>artisan</b></td><td>Makineye özgü gizli değerler (Git'e girmez) · komut satırı aracı</td></tr>
+</table>
+<div class="kutu dikkat"><b>Sınav ihtimali: CSS/JS neden public'te değil resources'ta?</b> resources'takiler <b>ham kaynaktır</b>; Vite onları birleştirip küçültür ve <code>public/build</code>'e yazar, tarayıcıya yalnız derlenmiş hâli gider. public'teki her dosya URL ile açılabildiği için oraya yalnız yayına hazır dosya konur. View'lar da sunucuda işlendiği için resources'tadır: kaynak kod dışarı sızmaz, <b>HTML ile PHP iç içe yazılmaz</b>.</div>
+<h3>3.3 .env ve config</h3>
+<ul>
+<li><code>APP_ENV</code> ortam adı · <code>APP_KEY</code> şifreleme anahtarı (<b>kopyalanmaz</b>) · <code>APP_DEBUG</code> hata ayrıntısı: geliştirmede true, <b>yayında false</b>.</li>
+<li>Kod değeri <code>config('app.name')</code> ile okur; <code>env()</code> yalnız config dosyalarında. Değişiklik görünmüyorsa: <code>php artisan config:clear</code> (config:cache açıkken .env okunmaz).</li>
+</ul>
+<h3>3.4 İsteğin yaşam döngüsü ve rotalar</h3>
+<div class="akis"><span>public/index.php</span><i>→</i><span>uygulama kurulur</span><i>→</i><span>middleware</span><i>→</i><span>rota eşlenir</span><i>→</i><span>eylem (action)</span><i>→</i><span>yanıt</span></div>
+<p><b>Middleware (ara katman):</b> isteğin rotadan önce, yanıtın dönerken geçtiği katman (oturum başlatma, “izin var mı?”).</p>
+<pre>use Illuminate\Support\Facades\Route;
+use Illuminate\Http\Request;
+
+Route::get('/deneme', function () {          <span class="y">// derste yazılan ilk rota</span>
+    return 'Merhaba Dünya';                   <span class="y">// echo da çalışır; Laravel'de return tercih edilir</span>
+});
+Route::get('/events/{id}', function (int $id) {   <span class="y">// rota parametresi</span>
+    abort_unless($id === 1, 404);              <span class="y">// biçim doğru, kayıt yok → 404</span>
+    return 'Web atölyesi';
+})-&gt;whereNumber('id')-&gt;name('events.show');   <span class="y">// kısıt + isimli rota</span>
+
+Route::get('/search', fn (Request $request) =&gt; 'Aranan: ' . $request-&gt;query('q', ''));   <span class="y">// ?q=</span>
+route('events.show', ['id' =&gt; 1]);             <span class="y">// adresi addan üret → /events/1</span>
+return redirect()-&gt;route('events.show', ['id' =&gt; 1]);   <span class="y">// 302 yönlendirme</span></pre>
+<p class="kucuk"><b>Rota parametresi</b> kaynağı seçer (<code>/events/5</code>), <b>sorgu parametresi</b> sunuşu (<code>?q=…&amp;sira=…</code>). Yol var, yöntem uymuyorsa <b>405</b>. Bütün rotalar: <code>php artisan route:list</code>.</p>
+<div class="kutu ipucu">Kurulum: composer -v → create-project laravel/laravel → cd → <b>php artisan serve</b>. Dışarıya yalnız <b>public/</b> açık, her istek <b>index.php</b>'den girer. Rotalar <b>routes/web.php</b>'de.</div>
+</section>
+
+<!-- ============================ HAFTA 4 ============================ -->
+<section class="hafta" id="h4">
+<div class="hafta-ust"><span>Hafta 4 · 09.10.2026</span><span><span class="etiket vize">VİZE: Blade, layout, compact</span></span></div>
+<h2>Controller, view ve Blade</h2>
+<h3>4.1 Controller</h3>
+<pre>php artisan make:controller EventController          <span class="y">// boş controller</span>
+php artisan make:controller EventController --resource   <span class="y">// 7 action'lı (-r)</span></pre>
+<div class="kutu duzelt">Nottaki “make:controller MakeController (sanırım)” → komut <code>php artisan make:controller XController</code>; ad senin seçtiğin sınıf adıdır, gelenek <b>Ad + Controller</b> (EventController, ComuController).</div>
+<pre>namespace App\Http\Controllers;
+use App\Models\Event;
+
+class EventController extends Controller
+{
+    public function index()                                  <span class="y">// action = public metot</span>
+    {
+        $events = Event::query()-&gt;orderBy('starts_at')-&gt;get();
+        return view('events.index', compact('events'));     <span class="y">// = ['events' =&gt; $events]</span>
+    }
+}
+<span class="y">// routes/web.php</span>
+Route::get('/events', [EventController::class, 'index'])-&gt;name('events.index');</pre>
+<div class="kutu duzelt"><b>compact</b> için notun: “aynı isimlerse direk beni kullan” → doğrusu: <code>compact('events')</code>, <b>aynı adlı değişkenden</b> <code>['events' => $events]</code> dizisini kurar; view'da değişken <code>$events</code> adıyla görünür. Eşdeğerleri: <code>view('events.index', ['events' => $events])</code> ve <code>view(…)->with('events', $events)</code>.</div>
+<h3>4.2 Resource controller (7 action) ve CRUD</h3>
+<table>
+<tr><th>Yöntem</th><th>Yol</th><th>Action</th><th>Route adı</th><th>İş</th></tr>
+<tr><td>GET</td><td>/events</td><td>index</td><td>events.index</td><td>Liste (Read)</td></tr>
+<tr><td>GET</td><td>/events/create</td><td>create</td><td>events.create</td><td>Yeni kayıt formu</td></tr>
+<tr><td>POST</td><td>/events</td><td>store</td><td>events.store</td><td>Kaydet (Create)</td></tr>
+<tr><td>GET</td><td>/events/{event}</td><td>show</td><td>events.show</td><td>Ayrıntı (Read)</td></tr>
+<tr><td>GET</td><td>/events/{event}/edit</td><td>edit</td><td>events.edit</td><td>Düzenleme formu</td></tr>
+<tr><td>PUT/PATCH</td><td>/events/{event}</td><td>update</td><td>events.update</td><td>Güncelle (Update)</td></tr>
+<tr><td>DELETE</td><td>/events/{event}</td><td>destroy</td><td>events.destroy</td><td>Sil (Delete)</td></tr>
+</table>
+<p><code>Route::resource('events', EventController::class);</code> yedisini tek satırda açar; <code>->only(['index','show'])</code> yalnız yazılanları. Parametre adı kaynağın tekili: <code>{event}</code>.</p>
+<h3>4.3 dd() ve Storage::get (quiz ödevi)</h3>
+<ul>
+<li><b><code>dd($x)</code> = dump and die:</b> değişkenin içeriğini okunur biçimde ekrana döker ve <b>çalışmayı durdurur</b> (hata ayıklama). <code>dump()</code> döker ama durdurmaz.</li>
+<li><b><code>Storage::get('sorular.json')</code>:</b> Laravel'in dosya sistemi cephesi; varsayılan <b>local</b> diskten (Laravel 13'te kökü <code>storage/app/private</code>) dosyanın <b>metnini</b> okur.</li>
+</ul>
+<pre>use Illuminate\Support\Facades\Storage;
+$sorular = json_decode(Storage::get('sorular.json'), true);   <span class="y">// JSON metni → PHP dizisi</span>
+$puan = 0;
+foreach ($sorular as $i =&gt; $soru) {
+    if ($request-&gt;input("cevap.$i") === $soru['dogru']) $puan += 10;   <span class="y">// formdan gelen cevaplar</span>
+}
+return view('quiz.sonuc', compact('puan'));</pre>
+<h3>4.4 View ve Blade</h3>
+<div class="kutu tanim"><b>View:</b> <code>resources/views</code> altındaki <code>.blade.php</code> şablonu; adı nokta gösterimiyle yazılır (<code>events.index</code> → <code>events/index.blade.php</code>). <b>Blade:</b> Laravel'in şablon motoru; sunucuda PHP'ye derlenir, tarayıcıya yalnız HTML gider.</div>
+<table>
+<tr><th>Yazım</th><th>Anlam</th></tr>
+<tr><td><code>{{ $event->title }}</code></td><td>Değeri <b>kaçırarak</b> yazar (<code>&lt;</code> → <code>&amp;lt;</code>) → XSS'e karşı güvenli</td></tr>
+<tr><td><code>{!! $html !!}</code></td><td><b>Ham çıktı</b>; kullanıcı verisinde kullanılmaz (<b>XSS</b>: kullanıcının metninin sayfada kod olarak çalışması)</td></tr>
+<tr><td><code>@if … @elseif … @else … @endif</code></td><td>Koşul</td></tr>
+<tr><td><code>@foreach ($events as $event) … @endforeach</code></td><td>Döngü; <code>$loop->iteration</code>, <code>first</code>, <code>last</code>, <code>count</code></td></tr>
+<tr><td><code>@forelse … @empty … @endforelse</code></td><td>Liste boşsa <b>boş durum</b> (hata değil, 200)</td></tr>
+<tr><td><code>@include('events._card')</code></td><td>Başka view parçasını ekler</td></tr>
+<tr><td><code>@csrf</code> · <code>@method('PUT')</code> · <code>@error('ad')</code></td><td>Form yardımcıları (6. hafta)</td></tr>
+</table>
+<div class="iki">
+<div>
+<h4>Layout (şablon kalıtımı)</h4>
+<pre style="margin:0"><span class="y">{{-- layouts/app.blade.php --}}</span>
+&lt;html&gt;
+&lt;head&gt;&lt;title&gt;@yield('title')&lt;/title&gt;&lt;/head&gt;
+&lt;body&gt;@yield('content')&lt;/body&gt;
+&lt;/html&gt;
+
+<span class="y">{{-- events/index.blade.php --}}</span>
+@extends('layouts.app')
+@section('title', 'Etkinlikler')
+@section('content')
+  @forelse ($events as $event)
+    &lt;p&gt;{{ $event-&gt;title }}&lt;/p&gt;
+  @empty
+    &lt;p&gt;Henüz etkinlik yok.&lt;/p&gt;
+  @endforelse
+@endsection</pre>
+</div>
+<div>
+<h4>Component</h4>
+<pre style="margin:0"><span class="y">{{-- components/event-card.blade.php --}}</span>
+@props(['event'])
+&lt;div {{ $attributes-&gt;class(['card']) }}&gt;
+  &lt;h3&gt;{{ $event-&gt;title }}&lt;/h3&gt;
+  {{ $slot }}
+&lt;/div&gt;
+
+<span class="y">{{-- kullanımı --}}</span>
+&lt;x-event-card :event="$event" class="mb-2"&gt;
+  Kalan yer: {{ $event-&gt;remaining }}
+&lt;/x-event-card&gt;</pre>
+<p class="kucuk"><code>:event</code> iki nokta = PHP ifadesi geçir. Layout bileşen olarak: <code>&lt;x-layout&gt;</code> + <code>{{ $slot }}</code>. Bootstrap 5.3.3 layout'a bir kez eklenir.</p>
+</div>
+</div>
+<div class="kutu ipucu">Controller veriyi hazırlar → <code>view('ad', compact('x'))</code>. <code>{{ }}</code> kaçırır (güvenli), <code>{!! !!}</code> kaçırmaz (XSS). Layout: <b>@extends + @section + @yield</b>. dd() = dök ve dur.</div>
+</section>
+
+<!-- ============================ HAFTA 5 ============================ -->
+<section class="hafta" id="h5">
+<div class="hafta-ust"><span>Hafta 5 · 16.10.2026</span><span><span class="etiket vize">VİZE</span><span class="etiket final">notta “SINAVDA SORULABİLİR”</span></span></div>
+<h2>Migration, model ve Eloquent</h2>
+<ul>
+<li><b>Kalıcılık:</b> verinin program durduktan sonra da saklanması. Bağlantı bilgisi <b>.env</b>'de (<code>DB_CONNECTION=sqlite</code> varsayılan; MySQL için <code>DB_HOST, DB_DATABASE, DB_USERNAME, DB_PASSWORD</code>).</li>
+<li><b>Migration:</b> şemadaki bir değişikliği kodla tanımlayan, <b>up()</b> (uygula) ve <b>down()</b> (geri al) metotlu dosya. <b>Uygulanmış migration değiştirilmez</b>; her değişiklik yeni migration'dır.</li>
+</ul>
+<h3>5.1 Komutlar <span class="etiket final">sorulabilir</span></h3>
+<table>
+<tr><th>Komut</th><th>Ne yapar?</th></tr>
+<tr><td><code>php artisan make:migration create_students_table</code></td><td>Yalnız migration dosyası oluşturur</td></tr>
+<tr><td><code>php artisan make:model Student -m</code></td><td><b>Model + migration</b> birlikte (-mfs: + factory + seeder)</td></tr>
+<tr><td><code>php artisan migrate</code></td><td>Bekleyen migration'ların <b>up()</b>'ını çalıştırır → <b>tabloları kurar</b> (bir batch)</td></tr>
+<tr><td><code>php artisan migrate:rollback</code></td><td><b>Son batch</b>'i geri alır (<b>down()</b>)</td></tr>
+<tr><td><code>migrate:status</code> · <code>reset</code> · <code>refresh</code> · <code>fresh</code></td><td>Durum (Ran/Pending) · hepsini geri al · geri al + yeniden çalıştır · tabloları sil + baştan kur</td></tr>
+<tr><td><code>db:seed</code> · <code>migrate:fresh --seed</code></td><td>Başlangıç verisi · sıfırla + doldur</td></tr>
+<tr><td><code>php artisan tinker</code></td><td>Eloquent'i komut satırında deneme kabuğu</td></tr>
+</table>
+<div class="kutu duzelt">Nottaki “DB'YE BAĞLAMA İÇİN php artisan migrate” → <b>migrate veritabanına bağlanmayı kurmaz</b>; bağlantı .env'deki ayarlarla zaten yapılır. migrate, bekleyen migration'ları çalıştırıp <b>tabloları oluşturur</b>.</div>
+<pre><span class="y">// database/migrations/2026_10_16_000000_create_students_table.php</span>
+return new class extends Migration {                      <span class="y">// anonim sınıf</span>
+    public function up(): void {
+        Schema::create('students', function (Blueprint $table) {
+            $table-&gt;id();                                  <span class="y">// birincil anahtar</span>
+            $table-&gt;string('name', 100);
+            $table-&gt;string('email')-&gt;unique();             <span class="y">// değiştirici zincirle</span>
+            $table-&gt;unsignedInteger('age')-&gt;nullable();
+            $table-&gt;foreignId('faculty_id')-&gt;constrained();   <span class="y">// yabancı anahtar (7. hafta)</span>
+            $table-&gt;timestamps();                          <span class="y">// created_at, updated_at</span>
+        });
+    }
+    public function down(): void { Schema::dropIfExists('students'); }
+};</pre>
+<h3>5.2 Model ve Eloquent</h3>
+<div class="kutu tanim"><b>ORM:</b> tablo satırlarını nesne olarak okuyup yazmayı sağlayan katman; Laravel'inki <b>Eloquent</b>. <b>Model</b> bir tabloyu temsil eder, her nesnesi bir satırdır. <b>Gelenek:</b> Student → <code>students</code> tablosu, <code>id</code>, zaman damgaları.</div>
+<pre>use Illuminate\Database\Eloquent\Attributes\Fillable;
+
+#[Fillable(['name', 'email', 'age'])]           <span class="y">// Laravel 13 yazımı (kitaptaki)</span>
+class Student extends Model
+{
+    use HasFactory;                              <span class="y">// trait</span>
+    <span class="y">// eski/yaygın eşdeğeri: protected $fillable = ['name', 'email', 'age'];</span>
+    protected function casts(): array { return ['age' =&gt; 'integer']; }
+}</pre>
+<table>
+<tr><th>Eloquent</th><th>Sonuç</th></tr>
+<tr><td><code>Student::all()</code></td><td>Bütün satırlar → <b>collection</b></td></tr>
+<tr><td><code>Student::find(5)</code> / <code>findOrFail(5)</code></td><td>Model ya da null / yoksa <b>404</b></td></tr>
+<tr><td><code>Student::where('age', '>', 18)->orderBy('name')->get()</code></td><td>Query builder → collection</td></tr>
+<tr><td><code>Student::create($veri)</code></td><td>Ekler (yalnız fillable alanlar: <b>mass assignment</b>)</td></tr>
+<tr><td><code>$s->update([...])</code> · <code>$s->save()</code> · <code>$s->delete()</code></td><td>Günceller · kaydeder · siler</td></tr>
+<tr><td><code>->paginate(6)</code> + <code>{{ $events->links() }}</code></td><td>Sayfalama</td></tr>
+</table>
+<ul>
+<li><b>SQL enjeksiyonu:</b> kullanıcı metni sorgunun yapısına karışır. Eloquent değerleri <b>bağlı parametre</b> (<code>?</code>) olarak gönderir; sütun adı gerekiyorsa <b>izinli listeden</b> kod seçer.</li>
+<li><b>Route model binding:</b> <code>public function show(Event $event)</code> → Laravel <code>{event}</code>'i satıra çevirir, yoksa 404.</li>
+<li><b>Factory</b> sahte veri kuralı, <b>seeder</b> başlangıç verisi (<code>DatabaseSeeder</code> → <code>$this->call()</code>). <b>Local scope:</b> tekrar eden koşula ad (<code>Event::upcoming()</code>).</li>
+</ul>
+<div class="kutu ipucu">make:model X <b>-m</b> = model + migration. migrate = up() → tablo kur; rollback = son batch'in down()'ı. Model tekil (Student), tablo çoğul (students). <code>$students = Student::all();</code> → <code>compact('students')</code>.</div>
+</section>
+
+<!-- ============================ HAFTA 6 ============================ -->
+<section class="hafta" id="h6">
+<div class="hafta-ust"><span>Hafta 6 · 23.10.2026</span><span><span class="etiket vize">VİZE: validasyon</span><span class="etiket final">FİNAL ★</span></span></div>
+<h2>Formlar, doğrulama ve dosya yükleme</h2>
+<h3>6.1 Formdan kayıt ve CSRF</h3>
+<div class="akis"><span>GET create (form)</span><i>→</i><span>POST store (doğrula + kaydet)</span><i>→</i><span>302 → show (flash mesaj)</span></div>
+<pre>&lt;form method="POST" action="{{ route('events.update', $event) }}" enctype="multipart/form-data"&gt;
+    @csrf                          <span class="y">{{-- gizli _token alanı; yoksa 419 Page Expired --}}</span>
+    @method('PUT')                 <span class="y">{{-- HTML yalnız GET/POST gönderir → gizli _method=PUT --}}</span>
+    &lt;input name="title" value="{{ old('title', $event-&gt;title) }}"&gt;   <span class="y">{{-- eski girdi --}}</span>
+    @error('title') &lt;div class="text-danger"&gt;{{ $message }}&lt;/div&gt; @enderror
+    &lt;input type="file" name="poster"&gt;
+    &lt;button&gt;Kaydet&lt;/button&gt;
+&lt;/form&gt;</pre>
+<div class="kutu tanim"><b>CSRF (Cross-Site Request Forgery, siteler arası istek sahteciliği):</b> kullanıcı başka bir sitedeyken o sitenin, kullanıcının oturumuyla senin uygulamana istek göndermesi. Laravel her oturuma bir <b>belirteç (token)</b> verir; veriyi değiştiren her formda <code>@csrf</code> bulunur, belirteci taşımayan istek <b>419</b> alır.</div>
+<div class="kutu duzelt">Nottaki “CRSF Protection” → <b>CSRF</b> (Cross-Site Request Forgery).</div>
+<h3>6.2 Doğrulama (validation)</h3>
+<pre>public function store(Request $request)
+{
+    $data = $request-&gt;validate([                          <span class="y">// kural çiğnenirse action durur</span>
+        'title'    =&gt; ['required', 'string', 'max:150'],
+        'email'    =&gt; ['required', 'email', 'unique:users,email'],
+        'capacity' =&gt; ['required', 'integer', 'between:1,500'],
+        'starts_at'=&gt; ['required', 'date', 'after:now'],
+        'category_id' =&gt; ['required', 'exists:categories,id'],
+        'poster'   =&gt; ['nullable', 'image', 'mimes:jpg,png', 'max:2048'],   <span class="y">// KB</span>
+    ]);
+    Event::create($data);                                 <span class="y">// yalnız doğrulanmış veri</span>
+    return redirect()-&gt;route('events.index')-&gt;with('status', 'Etkinlik eklendi');   <span class="y">// flash</span>
+}</pre>
+<p>Hata olursa: <b>302 ile forma geri</b> döner, hatalar ve eski girdi oturumda bir kez taşınır (<code>@error</code>, <code>old()</code>); JSON isteyen istemci <b>422</b> alır.</p>
+<h4>Nottaki kurallar (Laravel yazımı)</h4>
+<table style="break-inside:auto">
+<tr><th>Kural</th><th>Anlam</th><th>Kural</th><th>Anlam</th></tr>
+<tr><td><code>json</code></td><td>Geçerli JSON metni</td><td><code>in:a,b</code> · <code>not_in:a,b</code></td><td>Listede olmalı · olmamalı</td></tr>
+<tr><td><code>min:3</code> · <code>max:255</code></td><td>Metinde karakter, sayıda değer, dosyada KB</td><td><code>between:1,10</code></td><td>İki sınır arasında</td></tr>
+<tr><td><code>email</code></td><td>E-posta biçimi</td><td><code>gt:alan</code> · <code>lte:alan</code></td><td>Başka alandan büyük · küçük-eşit</td></tr>
+<tr><td><code>boolean</code></td><td>true/false, 1/0, "1"/"0"</td><td><code>array</code> · <code>in_array:diger.*</code></td><td>Dizi olmalı · başka dizinin içinde olmalı</td></tr>
+<tr><td><code>after:date</code> · <code>before:date</code></td><td>Tarihten sonra · önce (<code>after:today</code>, <code>after:starts_at</code>)</td><td><code>file</code> · <code>size:10</code></td><td>Yüklenmiş dosya · tam boyut (metin karakter, dosya KB)</td></tr>
+<tr><td><code>mimes:jpg,png</code></td><td>Dosya türü (içerikten tanınır)</td><td><code>exists:tablo,sutun</code></td><td>Değer tabloda <b>var olmalı</b> (yabancı anahtar)</td></tr>
+<tr><td><code>unique:tablo,sutun</code></td><td>Tabloda <b>tekrar olmamalı</b></td><td><code>required</code> · <code>nullable</code></td><td>Zorunlu · boş olabilir</td></tr>
+</table>
+<ul>
+<li><b>Form request:</b> <code>php artisan make:request StoreEventRequest</code>; kurallar <code>rules()</code>'ta. <b>Tuzak:</b> üretilen <code>authorize()</code> <b>false</b> döndürür → değiştirilmezse her istek <b>403</b>.</li>
+<li>Tarayıcı kısıtları (<code>required</code>, <code>maxlength</code>) yardımdır; <b>kararı sunucudaki doğrulama</b> verir.</li>
+</ul>
+<h3>6.3 Dosya yükleme</h3>
+<ul>
+<li>Form <code>enctype="multipart/form-data"</code> olmalı. Dosya türü adından değil <b>içeriğinden</b> tanınır.</li>
+<li><code>$path = $request->file('poster')?->store('posters', 'public');</code> → <code>storage/app/public/posters/rastgeleAd.png</code>; tabloya <b>yolu</b> kaydedilir.</li>
+<li><code>php artisan storage:link</code> → <code>public/storage</code> bağlantısı; dosya web'den açılır: <code>asset('storage/'.$path)</code>.</li>
+</ul>
+<h3>6.4 Hocanın ÇOMÜ formu adımları</h3>
+<div class="akis"><span>make:controller ComuController</span><i>→</i><span>web.php: Route::get('/comu', …'index')</span><i>→</i><span>ComuController@index</span><i>→</i><span>views/comu/index.blade.php</span><i>→</i><span>make:model Faculty -m</span></div>
+<pre>Route::get('/comu', [ComuController::class, 'index'])-&gt;name('comu.index');
+Route::post('/comu', [ComuController::class, 'store'])-&gt;name('comu.store');
+
+public function index() {
+    return view('comu.index', ['faculties' =&gt; Faculty::all()]);
+}
+public function store(Request $request) {
+    $data = $request-&gt;validate(['name' =&gt; 'required|unique:faculties,name']);  <span class="y">// | ile yazım</span>
+    Faculty::create($data);
+    return redirect()-&gt;route('comu.index')-&gt;with('status', 'Fakülte eklendi');
+}</pre>
+<div class="kutu ipucu">Veriyi değiştiren her formda <b>@csrf</b> (yoksa 419). PUT/DELETE için <b>@method</b>. <code>validate()</code>: hata → 302 geri + <code>@error</code>/<code>old()</code>; JSON → 422. exists = var olmalı, unique = tekrar etmemeli.</div>
+</section>
+
+<!-- ============================ HAFTA 7 ============================ -->
+<section class="hafta" id="h7">
+<div class="hafta-ust"><span>Hafta 7</span><span><span class="etiket vize">VİZE: hasMany, belongsTo</span><span class="etiket final">FİNAL ★★★</span></span></div>
+<h2>Eloquent ilişkileri ve eager loading</h2>
+<p>“Web” kategorisi her etkinlikte metin olarak yazılınca “Web/web” tutarsızlığı doğar → <b>bir bilgi tek satırda</b>: <code>categories</code> tablosu, etkinlik onu <code>category_id</code> ile gösterir.</p>
+<div class="sekil">
+<svg width="560" height="162" viewBox="0 0 560 162">
+<g font-size="11">
+<rect x="10" y="30" width="130" height="84" fill="#fff" stroke="#1d2330" stroke-width="1.4"/><rect x="10" y="30" width="130" height="22" fill="#eaf1fb" stroke="#1d2330" stroke-width="1.4"/><text x="75" y="45" text-anchor="middle" font-weight="700">categories</text>
+<text x="18" y="68" font-family="Consolas">id (PK)</text><text x="18" y="84" font-family="Consolas">name</text>
+<rect x="210" y="30" width="140" height="100" fill="#fff" stroke="#1d2330" stroke-width="1.4"/><rect x="210" y="30" width="140" height="22" fill="#eaf1fb" stroke="#1d2330" stroke-width="1.4"/><text x="280" y="45" text-anchor="middle" font-weight="700">events</text>
+<text x="218" y="68" font-family="Consolas">id (PK)</text><text x="218" y="84" font-family="Consolas">category_id (FK)</text><text x="218" y="100" font-family="Consolas">title, capacity</text><text x="218" y="116" font-family="Consolas">user_id (sahip)</text>
+<rect x="420" y="10" width="130" height="68" fill="#fff" stroke="#1d2330" stroke-width="1.4"/><rect x="420" y="10" width="130" height="22" fill="#fff5d1" stroke="#1d2330" stroke-width="1.4"/><text x="485" y="25" text-anchor="middle" font-weight="700">event_user (ara)</text>
+<text x="428" y="48" font-family="Consolas">event_id (FK)</text><text x="428" y="64" font-family="Consolas">user_id (FK)</text>
+<rect x="420" y="96" width="130" height="44" fill="#fff" stroke="#1d2330" stroke-width="1.4"/><rect x="420" y="96" width="130" height="22" fill="#eaf1fb" stroke="#1d2330" stroke-width="1.4"/><text x="485" y="111" text-anchor="middle" font-weight="700">users</text><text x="428" y="133" font-family="Consolas">id, name, role</text>
+</g>
+<line x1="140" y1="72" x2="210" y2="80" stroke="#1f4e8c" stroke-width="1.5"/><text x="148" y="66" font-size="11" fill="#b3261e" font-weight="700">1</text><text x="196" y="74" font-size="11" fill="#b3261e" font-weight="700">N</text>
+<line x1="350" y1="64" x2="420" y2="44" stroke="#1f4e8c" stroke-width="1.5"/><line x1="485" y1="78" x2="485" y2="96" stroke="#1f4e8c" stroke-width="1.5"/>
+<text x="175" y="140" font-size="10" fill="#5f6670" text-anchor="middle">bir-çok: bağı “çok” taraf taşır</text>
+<text x="485" y="156" font-size="10" fill="#5f6670" text-anchor="middle">çok-çok: bağ ara tabloda</text>
+</svg>
+</div>
+<pre><span class="y">// migration: yabancı anahtar + silme politikası</span>
+$table-&gt;foreignId('category_id')-&gt;nullable()-&gt;constrained()-&gt;nullOnDelete();
+<span class="y">// -&gt;restrictOnDelete() kullanılan satır silinemez · -&gt;cascadeOnDelete() bağlılar da silinir</span>
+
+class Event extends Model {
+    <span class="y">// FK bende → belongsTo</span>
+    public function category(): BelongsTo { return $this-&gt;belongsTo(Category::class); }
+    public function participants(): BelongsToMany { return $this-&gt;belongsToMany(User::class); }
+}
+class Category extends Model {
+    public function events(): HasMany { return $this-&gt;hasMany(Event::class); }
+}</pre>
+<h3>7.1 İlişki türleri (ödev: “hasOne'dan aşağı incele”)</h3>
+<table>
+<tr><th>Metot</th><th>İlişki</th><th>Örnek</th></tr>
+<tr><td><code>hasOne</code></td><td>Bire bir; FK <b>karşı</b> tabloda</td><td>User hasOne Profile</td></tr>
+<tr><td><code>belongsTo</code></td><td>Ters taraf: <b>FK'yi taşıyan model</b> yazar</td><td>Event belongsTo Category</td></tr>
+<tr><td><code>hasMany</code></td><td>Bire çok</td><td>Category hasMany Event · Faculty hasMany Department</td></tr>
+<tr><td><code>hasOneThrough</code> · <code>hasManyThrough</code></td><td>Ara model üzerinden uzak ilişki</td><td>Faculty → Department → Student</td></tr>
+<tr><td><code>belongsToMany</code></td><td>Çoka çok; iki taraf da yazar, <b>ara (pivot) tablo</b> <code>event_user</code></td><td>Event ⇄ User (katılımcılar)</td></tr>
+<tr><td><code>morphOne</code> · <code>morphMany</code> · <code>morphTo</code></td><td>Çok biçimli: bir model birden çok türe bağlanır (<code>commentable_id</code> + <code>_type</code>)</td><td>Comment → Event ya da Post</td></tr>
+<tr><td><code>morphToMany</code> · <code>morphedByMany</code></td><td>Çok biçimli çoka çok</td><td>Tag ⇄ Event, Post</td></tr>
+</table>
+<ul>
+<li><b>Parantezsiz</b> <code>$event->category</code> → ilişkili <b>veri</b>; <b>parantezli</b> <code>$event->category()</code> → <b>sorgu</b> (devam ettirilebilir).</li>
+<li>Boş kalabilen ilişki: <code>$event->category?->name ?? 'Kategorisiz'</code>.</li>
+<li>Çoka çok bağları: <code>attach</code>, <code>detach</code>, <code>sync</code>, <code>syncWithoutDetaching</code>. Formda kategori kimliğiyle seçilir, <code>exists:categories,id</code> ile denetlenir.</li>
+</ul>
+<h3>7.2 N+1 sorunu ve eager loading</h3>
+<table>
+<tr><th>Tembel (lazy) — N+1</th><th>Önceden yükleme (eager) — 2 sorgu</th></tr>
+<tr><td><pre style="margin:0">$events = Event::all();      <span class="y">// 1 sorgu</span>
+foreach ($events as $e)
+    echo $e-&gt;category-&gt;name; <span class="y">// +N sorgu</span></pre></td>
+<td><pre style="margin:0">$events = Event::with('category')
+    -&gt;withCount('participants')
+    -&gt;get();          <span class="y">// toplam 2 sorgu</span></pre></td></tr>
+</table>
+<p class="kucuk"><code>load()</code> sonradan yükler. <code>Model::preventLazyLoading()</code> geliştirmede unutulmuş eager loading'i hataya çevirir. Kaydın durumuyla çelişen istek <b>409</b>.</p>
+<div class="kutu ipucu">FK'yi taşıyan <b>belongsTo</b>, karşı taraf <b>hasOne/hasMany</b>, çoka çokta ikisi de <b>belongsToMany</b> + ara tablo. FK: <code>foreignId()->constrained()</code>. N+1 → <b>with()</b>, sayı için <b>withCount()</b>.</div>
+</section>
+
+<!-- ============================ HAFTA 8 ============================ -->
+<section class="hafta" id="h8">
+<div class="hafta-ust"><span>Hafta 8 · final dönemi</span><span><span class="etiket final">FİNAL ★★★</span></span></div>
+<h2>Kimlik doğrulama ve yetkilendirme</h2>
+<table>
+<tr><th>Kimlik doğrulama (authentication)</th><th>Yetkilendirme (authorization)</th></tr>
+<tr><td>İsteğin <b>hangi hesaba</b> ait olduğunu belirler: “kimsin?”</td><td>O hesabın bir kayıtta bir işi <b>yapıp yapamayacağına</b> karar verir: “izin var mı?”</td></tr>
+<tr><td>Oturum, Auth::attempt; yoksa <b>401</b> / giriş sayfasına yönlendirme</td><td>Policy, Gate::authorize; hayır → <b>403</b></td></tr>
+</table>
+<p><b>Önce kimlik, sonra izin.</b> HTTP kimin gönderdiğini söylemez; uygulama bunu <b>oturumla</b> kurar.</p>
+<h3>8.1 Parola: şifreleme değil özet (hash)</h3>
+<ul>
+<li>Parola tabloda <b>özetlenmiş</b> durur: özet <b>geri çözülmez</b>. Girişte yazılan parola yeniden özetlenip karşılaştırılır: <code>Hash::make($p)</code>, <code>Hash::check($p, $ozet)</code>.</li>
+<li><b>Tuz (salt):</b> her özete katılan rastgele değer → aynı parolanın özetleri farklı olur.</li>
+</ul>
+<h3>8.2 Giriş ve çıkış</h3>
+<pre>public function login(Request $request)
+{
+    $credentials = $request-&gt;validate(['email' =&gt; 'required|email', 'password' =&gt; 'required']);
+    if (! Auth::attempt($credentials)) {   <span class="y">// hesabı bul + özeti karşılaştır + oturuma yaz</span>
+        <span class="y">// hangi alanın yanlış olduğu SÖYLENMEZ</span>
+        return back()-&gt;withErrors(['email' =&gt; 'Giriş bilgileri doğrulanamadı.'])
+                     -&gt;onlyInput('email');   <span class="y">// parola forma geri yazılmaz</span>
+    }
+    $request-&gt;session()-&gt;regenerate();   <span class="y">// yeni oturum kimliği → session fixation önlenir</span>
+    return redirect()-&gt;intended(route('events.index'));
+}
+public function logout(Request $request)                 <span class="y">// çıkış bir POST formudur</span>
+{
+    Auth::logout();                                      <span class="y">// 1. oturumdan düşür</span>
+    $request-&gt;session()-&gt;invalidate();                   <span class="y">// 2. oturumu geçersiz kıl</span>
+    $request-&gt;session()-&gt;regenerateToken();              <span class="y">// 3. CSRF belirtecini yenile</span>
+    return redirect('/');
+}</pre>
+<table>
+<tr><th>Araç</th><th>İş</th></tr>
+<tr><td><code>$request->user()</code> · <code>Auth::user()</code></td><td>Oturumdaki kullanıcı modeli; yoksa null</td></tr>
+<tr><td>middleware <code>auth</code></td><td>Oturumu olmayanı giriş sayfasına gönderir</td></tr>
+<tr><td>middleware <code>guest</code></td><td>Oturumu olanı (giriş sayfasından) geri gönderir</td></tr>
+<tr><td>middleware <code>throttle:5,1</code></td><td>Bir sürede gelebilecek istek sayısını sınırlar (dakikada 5 deneme)</td></tr>
+<tr><td><code>@auth … @endauth</code> · <code>@guest</code></td><td>Görünümde oturuma göre parça gösterme</td></tr>
+</table>
+<pre>Route::middleware('auth')-&gt;group(function () {
+    Route::resource('events', EventController::class)-&gt;except(['index', 'show']);
+    Route::post('/events/{event}/registrations', [RegistrationController::class, 'store'])
+        -&gt;name('registrations.store');
+});</pre>
+<h3>8.3 Yetki: politika (policy)</h3>
+<pre>php artisan make:policy EventPolicy --model=Event
+
+class EventPolicy {
+    public function create(User $user): bool { return $user-&gt;role === 'admin'; }
+    public function update(User $user, Event $event): bool {            <span class="y">// rol + sahiplik</span>
+        return $user-&gt;role === 'admin' &amp;&amp; $event-&gt;user_id === $user-&gt;id;
+    }
+}
+<span class="y">// controller'da:</span>
+public function edit(Event $event) {
+    Gate::authorize('update', $event);          <span class="y">// false → 403, action durur</span>
+    return view('events.form', ['event' =&gt; $event]);
+}
+<span class="y">{{-- view'da: yalnız GÖRÜNÜMÜ değiştirir, korumaz --}}</span>
+@can('update', $event) &lt;a href="{{ route('events.edit', $event) }}"&gt;Düzenle&lt;/a&gt; @endcan</pre>
+<div class="kutu dikkat"><ul>
+<li><b>Giriş yapmış olmak izin değildir.</b> Kimin neyi yapabileceği rol ve sahiplikle bir <b>matrise</b> yazılır, politikada metoda dönüşür.</li>
+<li><code>@can</code> yalnız düğmeyi gizler; adresi elle yazan kullanıcıyı <b>Gate::authorize</b> durdurur.</li>
+<li><b>Kimlik formdan değil oturumdan gelir:</b> formdaki <code>user_id</code>, <code>role</code>, <code>owner_id</code> yok sayılır; <code>$request->user()->id</code> kullanılır.</li>
+</ul></div>
+<h3>8.4 Yarış durumu: transaction + satır kilidi</h3>
+<p><b>Yarış durumu (race condition):</b> kontenjan gibi sayıma bağlı kararda denetim ile yazma arasına başka bir istek girer (iki kişi aynı anda son yere başvurur).</p>
+<pre>DB::transaction(function () use ($event, $user) {   <span class="y">// ya hepsi kalıcı ya hiçbiri</span>
+    $locked = Event::query()-&gt;lockForUpdate()-&gt;findOrFail($event-&gt;id);   <span class="y">// SELECT … FOR UPDATE</span>
+    if ($locked-&gt;participants()-&gt;count() &gt;= $locked-&gt;capacity) {
+        abort(409, 'Kontenjan dolu.');                  <span class="y">// durumla çelişki → 409</span>
+    }
+    $locked-&gt;participants()-&gt;attach($user-&gt;id);
+});</pre>
+<p class="kucuk">Satır kilidi aynı kaydı isteyenleri <b>sıraya koyar</b> (reddetmez). <b>Benzersiz indeks</b> (event_id, user_id) ise aynı kişinin <b>ikinci kaydını</b> engeller; biri ötekinin yerini tutmaz. SQLite satır kilidi desteklemez (MySQL/MariaDB InnoDB'de denenir).</p>
+<div class="kutu ipucu">Kimlik = oturum (<b>Auth::attempt</b> + <b>regenerate</b>), izin = politika (<b>Gate::authorize</b> → 403). Parola <b>hash</b>lenir, çözülmez. Çıkış: logout + invalidate + regenerateToken. Kontenjan: <b>transaction + lockForUpdate</b>.</div>
+</section>
+
+<!-- ============================ HAFTA 9 ============================ -->
+<section class="hafta" id="h9">
+<div class="hafta-ust"><span>Hafta 9 · final dönemi</span><span><span class="etiket final">FİNAL ★★★</span></span></div>
+<h2>JSON API</h2>
+<div class="kutu tanim"><b>API:</b> bir programın başka bir programa HTTP üzerinden sunduğu, yanıtı <b>ayrıştırılmak için biçimlenmiş</b> uçlar. HTML insan için biçimlenir ve her an değişebilir; API yanıtı bir sözleşmedir. Biçim <b>JSON</b>: sayılar sayı, tarihler <b>ISO 8601</b> metni (<code>2026-12-04T09:00:00+00:00</code>).</div>
+<ul>
+<li><b>routes/api.php:</b> yollar <b>/api</b> önekini alır ve <b>oturumsuz</b> bir ara katman grubundan geçer. Yeni projede dosya yoktur: <code>php artisan install:api</code>.</li>
+<li><b>Modeli olduğu gibi döndürmek</b> gizli sütunları (katılımcının e-postası) dışarı taşır → alanlar <b>API resource</b> sınıfında tek tek seçilir.</li>
+</ul>
+<pre>php artisan make:resource EventResource
+
+class EventResource extends JsonResource {
+    public function toArray(Request $request): array {
+        return [                                         <span class="y">// burada yazılmayan sütun yanıta GİRMEZ</span>
+            'id'         =&gt; $this-&gt;id,
+            'title'      =&gt; $this-&gt;title,
+            'starts_at'  =&gt; $this-&gt;starts_at-&gt;toIso8601String(),
+            'remaining'  =&gt; max(0, $this-&gt;capacity - $this-&gt;participants_count),
+            'category'   =&gt; $this-&gt;category === null ? null
+                            : ['id' =&gt; $this-&gt;category-&gt;id, 'name' =&gt; $this-&gt;category-&gt;name],
+        ];
+    }
+}
+<span class="y">// routes/api.php → GET /api/events</span>
+Route::get('/events', function (Request $request) {
+    $perPage = min((int) $request-&gt;query('per_page', 10), 50);   <span class="y">// sınırı sunucu koyar</span>
+    $events = Event::with('category')-&gt;withCount('participants')-&gt;paginate($perPage);
+    return EventResource::collection($events);       <span class="y">// tek kayıt: new EventResource($event)</span>
+});</pre>
+<p>Sayfalı yanıt bir <b>zarftır</b>: <code>{ "data": [...], "links": {...}, "meta": { "current_page", "total", ... } }</code>.</p>
+<table>
+<tr><th>Durum</th><th>Kod</th></tr>
+<tr><td>Başarılı okuma · oluşturma · gövdesiz silme</td><td>200 · <b>201</b> · 204</td></tr>
+<tr><td>Doğrulama hatası (gövdede <code>message</code> + <code>errors</code>)</td><td><b>422</b></td></tr>
+<tr><td>Kimlik yok · yetki yok · kayıt yok · kontenjan dolu</td><td>401 · 403 · 404 · 409</td></tr>
+</table>
+<ul>
+<li><b>Accept:</b> <code>application/json</code> gönderen hataları JSON alır (422, 401); göndermeyen HTML/yönlendirme alabilir.</li>
+<li><b>CORS:</b> tarayıcının <b>okuma izni</b>dir (başka origin yanıtı okuyabilir mi?); <b>kimlik/yetki değildir</b>.</li>
+</ul>
+<div class="kutu ipucu">API = programa JSON. Alanları <b>JsonResource::toArray</b> seçer. <code>/api</code> öneki, oturumsuz. Sayfalı yanıt: data + links + meta. Oluşturma 201, doğrulama 422. CORS ≠ güvenlik.</div>
+</section>
+
+<!-- ============================ HAFTA 10 ============================ -->
+<section class="hafta" id="h10">
+<div class="hafta-ust"><span>Hafta 10 · Final 3. hafta · 04.12.2026 (derste “12. hafta”)</span><span><span class="etiket final">FİNAL ★★★</span></span></div>
+<h2>JavaScript temelleri</h2>
+<div class="kutu tanim"><b>JavaScript nerede çalışır?</b> Tarayıcının çalıştırdığı programlama dilidir; <b>sayfa tarayıcıya ulaştıktan sonra, kullanıcının bilgisayarında</b> çalışır. Kaynak kodu herkes görebilir (Ctrl+U / geliştirici araçları). Deneyler <b>konsolda</b> (F12 → Console) yapılır.</div>
+<div class="kutu duzelt">“Java Script” → <b>JavaScript</b> (tek kelime); <b>Java ile ilgisi yoktur</b>. “Const: yeniden tanımlanamaz” → daha doğrusu <b>yeniden atanamaz</b>; const <b>adı</b> sabitler, gösterdiği dizinin/nesnenin <b>içi değişebilir</b>.</div>
+<h3>10.1 Değişkenler ve türler</h3>
+<table>
+<tr><th></th><th><code>let</code></th><th><code>const</code></th><th><code>var</code> (eski)</th></tr>
+<tr><td>Yeniden atama</td><td>Olur</td><td><b>Olmaz</b> (TypeError)</td><td>Olur</td></tr>
+<tr><td>Kapsam</td><td>Blok <code>{ }</code></td><td>Blok <code>{ }</code></td><td>Fonksiyon (kullanılmaz)</td></tr>
+<tr><td>Ne zaman?</td><td>Değeri değişecek değişken (sayaç)</td><td><b>Varsayılan seçim</b></td><td>—</td></tr>
+</table>
+<pre>const kapasite = 30;
+kapasite = 40;                    <span class="y">// TypeError: Assignment to constant variable</span>
+const liste = [1, 2];
+liste.push(3);                    <span class="y">// OLUR → [1, 2, 3] (içerik değişti, ad aynı)</span>
+let sayac = 0; sayac++;
+
+typeof 42        <span class="y">// "number"</span>        typeof 'Web'   <span class="y">// "string"</span>     typeof true <span class="y">// "boolean"</span>
+typeof undefined <span class="y">// "undefined"</span>     typeof null    <span class="y">// "object" (tarihsel hata)</span>
+typeof [1, 2]    <span class="y">// "object" → Array.isArray([1,2]) true</span></pre>
+<ul>
+<li><b>undefined</b> = değer hiç verilmemiş · <b>null</b> = bilerek “yok”.</li>
+<li>Nesne: <code>const e = { title: 'Web', capacity: 30 }; e.title</code> · dizi: <code>e.tags[0]</code>, <code>liste.length</code>.</li>
+</ul>
+<h3>10.2 Tür dönüşümü tuzakları ve === </h3>
+<table>
+<tr><th>İfade</th><th>Sonuç</th><th>Neden?</th></tr>
+<tr><td><code>'5' + 1</code></td><td><code>'51'</code></td><td><b>+</b>'nın bir yanı metinse <b>birleştirir</b></td></tr>
+<tr><td><code>'5' - 1</code></td><td><code>4</code></td><td><b>−</b> metni sessizce sayıya çevirir</td></tr>
+<tr><td><code>'5' == 5</code> / <code>'5' === 5</code></td><td><code>true</code> / <code>false</code></td><td><b>===</b> türü de karşılaştırır → <b>hep === kullan</b></td></tr>
+<tr><td><code>Number('')</code> · <code>Number('abc')</code></td><td><code>0</code> · <code>NaN</code></td><td>Boş metin 0'a çevrilir (tuzak)</td></tr>
+<tr><td><code>NaN === NaN</code></td><td><code>false</code></td><td>NaN kendine bile eşit değil → <code>Number.isNaN(x)</code></td></tr>
+<tr><td><code>0 || 10</code> / <code>0 ?? 10</code></td><td><code>10</code> / <code>0</code></td><td><b>??</b> yalnız null/undefined'da sağdakini verir; sıfırı yoklukla karıştırmaz</td></tr>
+</table>
+<pre>const adet = Number(input.value);                 <span class="y">// formdan gelen değer HEP metin</span>
+if (!Number.isInteger(adet) || adet &lt; 1) { console.log('Geçersiz adet'); }
+const mesaj = `${e.title}: ${e.capacity - kayitli} yer kaldı`;   <span class="y">// şablon dizgisi (ters tırnak)</span></pre>
+<h3>10.3 Karar ve döngü kontrol ifadeleri (ödev konusu)</h3>
+<pre>if (kalan === 0) { durum = 'Dolu'; }
+else if (kalan &lt; 5) { durum = 'Az kaldı'; }
+else { durum = 'Açık'; }
+const etiket = kalan &gt; 0 ? 'Kayıt açık' : 'Dolu';           <span class="y">// koşul işleci</span>
+switch (rol) {
+    case 'admin': yetki = 3; break;
+    case 'user':  yetki = 1; break;
+    default:      yetki = 0;
+}
+
+for (let i = 0; i &lt; events.length; i++) { … }              <span class="y">// sayaçlı</span>
+for (const e of events) { … }                               <span class="y">// for…of: dizinin DEĞERLERİ</span>
+for (const anahtar in nesne) { … }                          <span class="y">// for…in: nesnenin ANAHTARLARI</span>
+while (kosul) { … }    do { … } while (kosul);
+for (const e of events) {
+    if (e.capacity === 0) continue;                         <span class="y">// bu turu atla</span>
+    if (e.id === aranan) break;                             <span class="y">// döngüden çık</span>
+}</pre>
+<h3>10.4 Fonksiyonlar ve modüller</h3>
+<pre>function kalanYer(e) { return e.capacity - e.registered; }   <span class="y">// bildirim</span>
+const kalanYer2 = (e) =&gt; e.capacity - e.registered;          <span class="y">// ok fonksiyonu</span>
+
+<span class="y">// format.js</span>                              <span class="y">// main.js</span>
+export function formatDate(iso) { … }       import { formatDate } from './format.js';
+<span class="y">&lt;!-- HTML: modül olarak yükle --&gt;</span>
+&lt;script type="module" src="main.js"&gt;&lt;/script&gt;</pre>
+<p class="kucuk"><b>Modülün kendi kapsamı</b> vardır; adlar dosyalar arasında yalnız <code>export</code> / <code>import</code> ile geçer.</p>
+<h3>10.5 Dizi metotları</h3>
+<table>
+<tr><th>Metot</th><th>İş</th><th>Örnek</th></tr>
+<tr><td><code>map</code></td><td>Her öğeyi <b>dönüştür</b> → aynı uzunlukta yeni dizi</td><td><code>events.map(e => e.title)</code></td></tr>
+<tr><td><code>filter</code></td><td>Koşula uyanları <b>süz</b></td><td><code>events.filter(e => e.remaining > 0)</code></td></tr>
+<tr><td><code>reduce</code></td><td>Tek sonuca <b>indir</b>; <b>başlangıç değeri hep verilir</b></td><td><code>events.reduce((t, e) => t + e.remaining, 0)</code></td></tr>
+<tr><td><code>find</code> · <code>some</code></td><td>İlk eşleşen · en az biri uyuyor mu?</td><td><code>events.find(e => e.id === 3)</code></td></tr>
+<tr><td><code>sort</code></td><td><b>Kaynağı değiştirir!</b> → önce kopya</td><td><code>[...events].sort((a, b) => a.capacity - b.capacity)</code></td></tr>
+</table>
+<p class="kucuk">Türkçe metin sıralama: <code>a.title.localeCompare(b.title, 'tr')</code>. Tarih gösterimi: <code>new Intl.DateTimeFormat('tr-TR', { timeZone: 'Europe/Istanbul', dateStyle: 'medium', timeStyle: 'short' }).format(new Date(iso))</code>; geçersiz tarih: <code>Number.isNaN(d.getTime())</code>.</p>
+<h3>10.6 Ödev: JS ile Chrome eklentisi</h3>
+<div class="iki">
+<pre style="margin:0"><span class="y">// manifest.json (Manifest V3)</span>
+{
+  "manifest_version": 3,
+  "name": "ÇOMÜ Yardımcı",
+  "version": "1.0",
+  "action": {"default_popup": "popup.html"},
+  "content_scripts": [{
+    "matches": ["https://*.comu.edu.tr/*"],
+    "js": ["content.js"]
+  }]
+}</pre>
+<div>
+<pre style="margin:0"><span class="y">// content.js: eşleşen sayfada çalışır</span>
+const hs = document.querySelectorAll('h2');
+for (const h of hs) {
+    h.style.borderLeft = '4px solid gold';
+}</pre>
+<p class="kucuk">Yükleme: <code>chrome://extensions</code> → Geliştirici modu → <b>Paketlenmemiş öğe yükle</b> → klasörü seç. <b>popup.html</b> simgeye tıklayınca açılan küçük sayfa; içindeki JS <code>&lt;script src="popup.js"&gt;</code> ile ayrı dosyada olmalı (satır içi betik çalışmaz).</p>
+</div>
+</div>
+<div class="kutu ipucu">JS tarayıcıda, sayfa geldikten sonra çalışır. <b>const varsayılan, let değişecekse</b>; const içerik değil ad sabitler. Karşılaştırma <b>===</b>. Formdan gelen her değer metin → <code>Number()</code>. <b>??</b> sıfırı korur. reduce'a başlangıç değeri, sort'tan önce <code>[...kopya]</code>.</div>
+</section>
+
+<!-- ============================ HAFTA 11 ============================ -->
+<section class="hafta" id="h11">
+<div class="hafta-ust"><span>Hafta 11 · kitap konusu</span><span><span class="etiket final">FİNAL ★★</span></span></div>
+<h2>DOM ve olaylar</h2>
+<div class="kutu tanim"><b>DOM (Document Object Model):</b> tarayıcının gelen HTML'den kurduğu, JS'in değiştirebildiği <b>canlı düğüm ağacı</b>. JS <b>ekranı</b> değiştirir; <b>sunucudaki dosyaya ve veriye dokunmaz</b>.</div>
+<table>
+<tr><th>Kod</th><th>İş / tuzak</th></tr>
+<tr><td><code>document.querySelector('#liste')</code></td><td>İlk eşleşen öğe; <b>yoksa null</b></td></tr>
+<tr><td><code>document.querySelectorAll('.kart')</code></td><td><b>NodeList</b>: dizi değil (map yok → <code>[...liste]</code>), statik</td></tr>
+<tr><td><code>el.textContent = veri</code></td><td>Metin olarak yazar → <b>güvenli</b> (veri hep böyle)</td></tr>
+<tr><td><code>el.innerHTML = veri</code></td><td>HTML olarak yorumlar → <b>XSS</b> (<code>&lt;img onerror=…&gt;</code>)</td></tr>
+<tr><td><code>document.createElement('li')</code> · <code>append</code> · <code>replaceChildren(...)</code></td><td>Öğe kur · ekle · içeriği toptan değiştir</td></tr>
+<tr><td><code>el.classList.add/remove/toggle('dolu')</code></td><td>Görünümü sınıfla değiştir</td></tr>
+<tr><td><code>data-id="5"</code> → <code>el.dataset.id</code></td><td>Kimliği öznitelikte taşı (metin: "5")</td></tr>
+<tr><td><code>e.category?.name ?? 'Kategorisiz'</code></td><td><b>?.</b> isteğe bağlı zincir: null'da hata yerine undefined</td></tr>
+</table>
+<h3>11.1 Olaylar</h3>
+<pre>const arama = document.querySelector('#arama');
+arama.addEventListener('input', () =&gt; {                       <span class="y">// yazdıkça</span>
+    const q = arama.value.toLocaleLowerCase('tr');             <span class="y">// İ/ı doğru küçülsün</span>
+    ciz(events.filter(e =&gt; e.title.toLocaleLowerCase('tr').includes(q)));
+});
+form.addEventListener('submit', (olay) =&gt; olay.preventDefault());   <span class="y">// sayfa yenilenmesin</span>
+<span class="y">// olay yetkilendirme (delegation): yeniden çizilen kartlar için TEK dinleyici</span>
+liste.addEventListener('click', (olay) =&gt; {
+    const dugme = olay.target.closest('button[data-id]');      <span class="y">// tıklanan yerden yukarı ara</span>
+    if (!dugme) return;
+    const secilen = events.find(e =&gt; e.id === Number(dugme.dataset.id));
+});</pre>
+<ul>
+<li><b>Olay akışı:</b> aşağı iner (yakalama) → hedef → <b>yukarı kabarır</b> (bubbling); üst öğe alt öğelerin olaylarını duyar.</li>
+<li><b><code>target</code></b> olayın doğduğu öğe · <b><code>currentTarget</code></b> dinleyicinin bağlı olduğu öğe.</li>
+<li><code>setCustomValidity('mesaj')</code> kendi uyarını ekler; ama kararı yine <b>sunucu</b> verir.</li>
+</ul>
+<div class="kutu ipucu">DOM = canlı ağaç; JS ekranı değiştirir, sunucuyu değil. Veri → <b>textContent</b>. submit'te <b>preventDefault</b>. Çok kart → tek dinleyici + <b>closest</b>.</div>
+</section>
+
+<!-- ============================ HAFTA 12 ============================ -->
+<section class="hafta" id="h12">
+<div class="hafta-ust"><span>Hafta 12 · kitap konusu</span><span><span class="etiket final">FİNAL ★★</span></span></div>
+<h2>Eşzamansız JavaScript ve fetch</h2>
+<ul>
+<li><b>Eşzamansız (asynchronous):</b> tarayıcı yanıtı beklerken kod ve kullanıcı çalışmaya devam eder; sonuçla yapılacak iş, <b>olay döngüsünün</b> kuralıyla, şu an çalışan kod bittikten sonra çalışır.</li>
+<li><b>Promise:</b> henüz gelmemiş bir sonucu temsil eden nesne; durumları <b>bekliyor → yerine getirildi / reddedildi</b>. <code>then</code> / <code>catch</code> ile geri çağırım bağlanır; <b>async/await</b> aynı işi düz yazdırır.</li>
+</ul>
+<div class="akis"><span>fetch(url)</span><i>→ Promise →</i><span>Response (status, ok, headers)</span><i>→ await response.json() →</i><span>veri</span></div>
+<pre>export class HttpError extends Error {                      <span class="y">// JS'te de sınıf + kalıtım</span>
+    constructor(status, message) { super(message); this.name='HttpError'; this.status=status; }
+}
+export async function requestJson(url, options = {}) {
+    const response = await fetch(url, { ...options, headers: { Accept: 'application/json' } });
+    if (!response.ok) {   <span class="y">// fetch 404/500'de REDDEDİLMEZ → ok'u hep sor</span>
+        const body = await response.json().catch(() =&gt; ({}));
+        throw new HttpError(response.status, body.message ?? 'İstek başarısız');
+    }
+    return response.json();
+}
+async function yukle() {
+    durum = 'yukleniyor';
+    try {
+        const sonuc = await requestJson('/api/events?' + new URLSearchParams({ q: arama.value }));
+        durum = sonuc.data.length === 0 ? 'bos' : 'veri';
+    } catch (hata) {
+        durum = 'hata';   <span class="y">// ağ hatası (TypeError) ya da HttpError</span>
+        if (hata instanceof HttpError &amp;&amp; hata.status === 422) { … }
+    } finally {
+        dugme.disabled = false;
+    }
+}</pre>
+<div class="kutu dikkat"><ul>
+<li><b>await unutulursa</b> elinde veri değil <b>Promise</b> kalır.</li>
+<li><b>fetch yalnız ağ hatasında reddedilir</b>; HTTP 404/422/500'de <code>response.ok === false</code> olur. CORS engeli kodda ağ hatası gibi görünür ama istek <b>sunucuya yine ulaşmıştır</b>.</li>
+<li>Liste ekranının 4 durumu: <b>yükleniyor, veri, boş, hata</b>.</li>
+<li><b>Yarış:</b> geç dönen eski yanıt yeni sonucu ezer → <code>AbortController</code> ile eski isteği iptal et (<code>fetch(url, { signal: kontrol.signal })</code>, <code>kontrol.abort()</code>). İptal sunucudaki işi <b>geri almaz</b>.</li>
+<li>Form fetch ile: <code>body: new FormData(form)</code> (içinde <code>_token</code> var, oturum çerezi de gider). <b>Accept başlığı olmadan</b> 200 kodlu HTML sayfası dönebilir. Yanıtı kaybolan <b>yazma isteği körlemesine yinelenmez</b> (çift kayıt).</li>
+</ul></div>
+</section>
+
+<!-- ============================ HAFTA 13 ============================ -->
+<section class="hafta" id="h13">
+<div class="hafta-ust"><span>Hafta 13 · kitap konusu</span><span><span class="etiket final">FİNAL ★</span></span></div>
+<h2>Vue 3 ile bildirimsel arayüz</h2>
+<table>
+<tr><th>Buyurgan (imperative) — 11–12. hafta</th><th>Bildirimsel (declarative) — Vue</th></tr>
+<tr><td>Ekranı adım adım güncellersin; hâlini <b>çalışan satırlar</b> belirler</td><td>Ekranı <b>bir kez tarif edersin</b>; ekran <b>durumdan (state)</b> kurulur</td></tr>
+</table>
+<pre>import { createApp, ref, computed, onMounted }
+    from 'https://cdn.jsdelivr.net/npm/vue@3.5.42/dist/vue.esm-browser.prod.js';
+
+createApp({
+    setup() {
+        const events = ref([]);   <span class="y">// durum; JS'te events.value ile okunur</span>
+        const q = ref('');
+        const durum = ref('yukleniyor');
+        const kalanToplam = computed(() =&gt;   <span class="y">// liste değişince kendiliğinden</span>
+            events.value.reduce((t, e) =&gt; t + e.remaining, 0));
+        onMounted(async () =&gt; {                       <span class="y">// ilk veri isteği</span>
+            events.value = (await requestJson('/api/events')).data;
+            durum.value = events.value.length ? 'veri' : 'bos';
+        });
+        return { events, q, durum, kalanToplam };
+    },
+    template: `
+      &lt;form @submit.prevent="ara"&gt;&lt;input v-model="q"&gt;&lt;/form&gt;   &lt;!-- iki yönlü bağ --&gt;
+      &lt;p v-if="durum === 'yukleniyor'"&gt;Yükleniyor…&lt;/p&gt;
+      &lt;p v-else-if="durum === 'bos'"&gt;Etkinlik yok.&lt;/p&gt;
+      &lt;ul v-else&gt;
+        &lt;li v-for="e in events" :key="e.id" :class="{ dolu: !e.remaining }"&gt;{{ e.title }}&lt;/li&gt;
+      &lt;/ul&gt;
+      &lt;p&gt;Toplam {{ kalanToplam }} yer kaldı.&lt;/p&gt;`,
+}).mount('#vue-app');                                 <span class="y">// sayfadaki köke bağla</span></pre>
+<table>
+<tr><th style="width:19%">Yazım</th><th style="width:28%">Anlam</th><th style="width:20%">Yazım</th><th>Anlam</th></tr>
+<tr><td><code>{{ x }}</code> · <code>v-html</code></td><td>Metin · ham HTML (veride <b>kullanılmaz</b>, XSS)</td><td><code>v-model</code></td><td>Form alanı ↔ durum <b>iki yönlü</b></td></tr>
+<tr><td><code>v-if / v-else</code></td><td>Koşullu gösterim</td><td><code>@submit.prevent</code></td><td>Olay dinle (<code>v-on</code>, <code>@click</code>); .prevent = preventDefault</td></tr>
+<tr><td><code>v-for</code> + <code>:key</code></td><td>Liste; key öğenin kimliği</td><td><code>:href="url"</code></td><td>Özniteliği durumdan al (<code>v-bind</code>); <b>: unutulursa düz metin</b></td></tr>
+<tr><td><code>computed</code></td><td>Türetilmiş değer</td><td><b>props</b> ↓ · <b><code>$emit</code></b> ↑</td><td>Veri props ile <b>iner</b>, istek olayla <b>çıkar</b></td></tr>
+</table>
+<div class="kutu dikkat"><b>Blade ile Vue çakışması:</b> ikisi de <code>{{ }}</code> kullanır; Blade dosyasına yazılan Vue şablonunu Blade PHP sanıp çalıştırır → <b>500</b>. Kural: Vue şablonu <b>.js dosyasında</b> tutulur (Blade'de gerekirse <code>@{{ x }}</code> ya da <code>@verbatim</code>).</div>
+</section>
+
+<!-- ============================ HAFTA 14 ============================ -->
+<section class="hafta" id="h14">
+<div class="hafta-ust"><span>Hafta 14 · kitap konusu</span><span><span class="etiket final">FİNAL ★</span></span></div>
+<h2>Vite, derleme ve yayına alma</h2>
+<table>
+<tr><th><code>computed</code></th><th><code>watch</code></th></tr>
+<tr><td><b>Değer türetir</b> (kalan toplamı)</td><td>Değişim üzerine <b>bir iş yapar</b> (arama kutusu değişince sunucuya sor)</td></tr>
+</table>
+<ul>
+<li>watch'lı aramada 12. haftanın yarışı yine doğar: Vue <b>yanıt sırasını düzeltmez</b> → AbortController.</li>
+<li><code>setup(props)</code> bileşen başına <b>bir kez</b> çalışır; <code>:key</code> değişince bileşen yeniden kurulur; <code>onUnmounted</code>'da süren isteği iptal et.</li>
+<li><code>meta.total</code> <b>bütün sonuçların</b> sayısı; data'dan hesaplanan yalnız <b>o sayfanınki</b>.</li>
+</ul>
+<h3>14.1 npm ve Vite</h3>
+<table>
+<tr><th>PHP dünyası</th><th>JavaScript dünyası</th></tr>
+<tr><td>Composer · composer.json · composer.lock · vendor/</td><td><b>npm</b> · package.json · package-lock.json · node_modules/</td></tr>
+</table>
+<ul>
+<li><b>Vite:</b> <code>npm run dev</code> geliştirme sunucusu (kaydedince anında günceller) · <code>npm run build</code> yayın için <b>derler</b> → <code>public/build</code>.</li>
+<li><b>SFC</b> <code>EventCard.vue</code>: <code>&lt;script setup&gt;</code> + <code>defineProps/defineEmits</code> + <code>&lt;template&gt;</code>. Blade'de <code>@vite(['resources/js/app.js'])</code>.</li>
+</ul>
+<h3>14.2 Dağıtım (deployment)</h3>
+<div class="kutu dikkat"><b>Derleme dağıtım değildir.</b> Belge kökü <b>public/</b> olmalı; yanlış kökte <code>/.env</code> indirilebilir (şifreler sızar).</div>
+<table>
+<tr><th>Üretim .env</th><th>Neden?</th></tr>
+<tr><td><code>APP_ENV=production</code></td><td>Ortam adı; migrate onay ister</td></tr>
+<tr><td><code>APP_DEBUG=false</code></td><td>Ziyaretçi yığın izini ve ayarları görmesin</td></tr>
+<tr><td><code>APP_KEY</code> sabit</td><td>Oturum çerezleri bununla şifrelenir; değişirse herkesin oturumu düşer. Yalnız ilk kurulumda <code>key:generate</code></td></tr>
+<tr><td>.env sunucuda yazılır</td><td>Yerel .env kopyalanmaz, depoya girmez</td></tr>
+</table>
+<pre>composer install --no-dev --optimize-autoloader   <span class="y">// 1. PHP paketleri (dev hariç)</span>
+npm ci &amp;&amp; npm run build                           <span class="y">// 2. ön yüz derlemesi</span>
+<span class="y">// 3. sunucunun .env'i (+ yalnız ilk kurulumda php artisan key:generate)</span>
+php artisan migrate --force                       <span class="y">// 4. önce yedek! --force onayı verir</span>
+php artisan storage:link                          <span class="y">// 5. yüklenen dosyalar</span>
+php artisan optimize                              <span class="y">// 6. önbellek; .env değişince optimize:clear</span></pre>
+<div class="kutu ipucu">Dönemin cümlesi: <b>arayüzün kurulma biçimi değişti</b> (Blade → DOM → Vue), <b>iş kuralının yeri hiç değişmedi</b> (sunucu). Her denetimde sor: <b>bu denetim hangi katmanda?</b></div>
+</section>
+
+<!-- ============================ SON ============================ -->
+<section class="hafta" id="son">
+<div class="hafta-ust"><span>Sınavdan önceki son 15 dakika</span><span></span></div>
+<h2>Komut ezber tablosu ve son tekrar</h2>
+<table>
+<tr><th>Komut</th><th>İş</th><th>Komut</th><th>İş</th></tr>
+<tr><td><code>composer create-project laravel/laravel ad</code></td><td>Laravel kur</td><td><code>php artisan serve</code></td><td>Geliştirme sunucusu</td></tr>
+<tr><td><code>composer require / install / update</code></td><td>Ekle / lock'tan kur / yükselt</td><td><code>php artisan route:list</code></td><td>Rotaları listele</td></tr>
+<tr><td><code>make:controller X (-r)</code></td><td>Controller (resource)</td><td><code>make:model X -m / -mfs</code></td><td>Model + migration (+factory+seeder)</td></tr>
+<tr><td><code>make:migration create_xs_table</code></td><td>Migration</td><td><code>migrate</code> · <code>migrate:rollback</code></td><td>Tablo kur · son batch geri</td></tr>
+<tr><td><code>migrate:fresh --seed</code></td><td>Sil + kur + doldur</td><td><code>tinker</code></td><td>Eloquent kabuğu</td></tr>
+<tr><td><code>make:request X</code></td><td>Form request</td><td><code>storage:link</code></td><td>public/storage bağlantısı</td></tr>
+<tr><td><code>make:policy XPolicy --model=X</code></td><td>Politika</td><td><code>make:resource XResource</code></td><td>API resource</td></tr>
+<tr><td><code>install:api</code></td><td>routes/api.php</td><td><code>config:clear</code> · <code>optimize</code></td><td>Önbellek temizle · üret</td></tr>
+<tr><td><code>npm run dev</code></td><td>Vite geliştirme</td><td><code>npm run build</code></td><td>Yayın derlemesi</td></tr>
+</table>
+<ul class="kontrol">
+<li>URL parçaları, origin · DNS → TCP → TLS → HTTP · istek/yanıt yapısı</li>
+<li><b>GET vs POST</b> · PUT/PATCH/DELETE · <b>durum kodları</b> (200, 201, 302/303, 401, 403, 404, 405, 409, 419, 422, 500) · PRG</li>
+<li>Oturum vs çerez · <b>süper küreseller</b> ($_GET, $_POST, $_SESSION, $_SERVER, $_FILES, $_COOKIE)</li>
+<li>Sınıf, <code>__construct</code>, <code>strict_types</code>, <b>static ve ::</b>, <b>PSR-4</b> · <b>Composer</b> json/lock/vendor · <b>MVC</b></li>
+<li><b>Kurulum adımları</b> · <b>klasör yapısı</b> · CSS/JS neden resources'ta · .env · rotalar, 404 vs 405</li>
+<li><b>resource 7 action</b>, <b>compact</b>, <b>dd()</b> · Blade <code>{{ }}</code> vs <code>{!! !!}</code>, <b>@extends/@section/@yield</b></li>
+<li><b>Migration up/down, make:model -m, migrate, rollback</b> · Eloquent all/find/create · fillable</li>
+<li><b>@csrf (419)</b>, @method, <b>validate kuralları</b>, @error, old(), authorize() tuzağı, dosya yükleme</li>
+<li><b>belongsTo / hasOne / hasMany / belongsToMany</b> (+ through, morph) · foreignId()->constrained() · <b>N+1 → with()</b></li>
+<li><b>Authentication vs authorization · hash · Auth::attempt + regenerate · logout 3 adım · auth/guest/throttle · policy + Gate::authorize (403) · transaction + lockForUpdate</b></li>
+<li><b>api.php (/api) · JsonResource::toArray · data/links/meta · 201, 422 · Accept başlığı · CORS</b></li>
+<li><b>JS nerede çalışır · let/const · typeof · === · Number/NaN · ?? · döngü ve kontrol ifadeleri · map/filter/reduce · modüller</b></li>
+<li>DOM: textContent vs innerHTML, addEventListener, preventDefault, closest · fetch + response.ok, async/await · Vue: ref, v-for :key, v-model, props/emit</li>
+</ul>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Veri Tabanı I · Final Ana Notu</title>
+<style>
+@page { size: A4; margin: 14mm 13mm 15mm 13mm;
+  @bottom-center { content: "Veri Tabanı I · Final Ana Notu · " counter(page); font: 8pt "Segoe UI", sans-serif; color: #8a8f98; } }
+:root { --ana:#1f4e8c; --ana-a:#eaf1fb; --sari:#fff5d1; --sari-k:#c99700; --kir:#b3261e; --kir-a:#fdecea; --yes:#1e7a46; --yes-a:#e7f5ec; --mor:#6a3d9a; --mor-a:#f3edf9; --gri:#5f6670; --cizgi:#d5d9e0; }
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: "Segoe UI", Calibri, Arial, sans-serif; font-size: 10.8pt; line-height: 1.5; color: #1d2330; max-width: 186mm; margin: 0 auto; padding: 0 2mm; }
+h1 { font-size: 26pt; color: var(--ana); margin: 0 0 4px; letter-spacing: -0.5px; }
+h2 { font-size: 17pt; color: #fff; background: var(--ana); padding: 7px 12px; border-radius: 6px; margin: 4px 0 10px; }
+h3 { font-size: 13pt; color: var(--ana); border-bottom: 2px solid var(--ana-a); padding-bottom: 2px; margin: 16px 0 6px; break-after: avoid; }
+h4 { font-size: 11pt; margin: 10px 0 3px; color: #2b3445; break-after: avoid; }
+p { margin: 4px 0 6px; }
+ul, ol { margin: 3px 0 7px; padding-left: 20px; }
+li { margin: 1px 0; }
+b, strong { color: #0f2747; }
+.hafta { break-before: page; }
+.hafta-ust { display: flex; justify-content: space-between; align-items: baseline; font-size: 9pt; color: var(--gri); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 2px; }
+.etiket { display: inline-block; font-size: 8pt; font-weight: 700; padding: 1px 7px; border-radius: 10px; margin-left: 4px; vertical-align: middle; letter-spacing: .3px; text-transform: none; }
+.final { background: var(--kir); color: #fff; }
+.vize { background: #dfe4ea; color: #3a4250; }
+.ilk { background: var(--yes); color: #fff; }
+.kutu { border-radius: 6px; padding: 7px 11px 7px 11px; margin: 9px 0; break-inside: avoid; }
+.kutu::before { display: block; font-size: 8.5pt; font-weight: 700; text-transform: uppercase; letter-spacing: .6px; margin-bottom: 2px; }
+.tanim { background: var(--ana-a); border-left: 4px solid var(--ana); }
+.tanim::before { content: "Tanım"; color: var(--ana); }
+.ipucu { background: var(--sari); border-left: 4px solid var(--sari-k); }
+.ipucu::before { content: "★ Kısaca / Sınav İpucu"; color: #8a6700; }
+.dikkat { background: var(--kir-a); border-left: 4px solid var(--kir); }
+.dikkat::before { content: "⚠ Dikkat / Tuzak"; color: var(--kir); }
+.duzelt { background: var(--mor-a); border-left: 4px solid var(--mor); }
+.duzelt::before { content: "✎ Ders notundaki düzeltme"; color: var(--mor); }
+.ornek { background: var(--yes-a); border-left: 4px solid var(--yes); }
+.ornek::before { content: "Örnek"; color: var(--yes); }
+.kutu p:first-of-type { margin-top: 0; }
+.kutu ul, .kutu ol { margin-bottom: 2px; }
+table { border-collapse: collapse; width: 100%; margin: 6px 0 10px; font-size: 9.8pt; break-inside: avoid; }
+th, td { border: 1px solid var(--cizgi); padding: 4px 7px; text-align: left; vertical-align: top; }
+th { background: #eef1f6; color: #24324a; font-weight: 700; }
+td.c, th.c { text-align: center; }
+code { font-family: Consolas, "Cascadia Mono", monospace; font-size: 9.4pt; background: #f1f3f7; padding: 0 3px; border-radius: 3px; }
+pre { font-family: Consolas, "Cascadia Mono", monospace; font-size: 9.2pt; line-height: 1.4; background: #f5f7fa; border: 1px solid #e3e7ee; border-left: 4px solid #9aa7bb; border-radius: 5px; padding: 7px 10px; margin: 6px 0 10px; white-space: pre-wrap; break-inside: avoid; }
+pre .y { color: #7a8494; }
+.iki { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.iki > div { min-width: 0; }
+.akis { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin: 6px 0 10px; font-size: 9.6pt; break-inside: avoid; }
+.akis span { background: var(--ana-a); border: 1px solid #c4d5ee; border-radius: 5px; padding: 3px 8px; font-weight: 600; color: #163a6b; }
+.akis i { font-style: normal; color: var(--gri); }
+.sekil { text-align: center; margin: 6px 0 10px; break-inside: avoid; }
+.sekil img { max-width: 100%; border: 1px solid var(--cizgi); border-radius: 4px; }
+.sekil .alt { font-size: 9pt; color: var(--gri); margin-top: 3px; }
+svg text { font-family: "Segoe UI", sans-serif; }
+.kapak { min-height: 255mm; display: flex; flex-direction: column; }
+.kapak .ust { border-bottom: 3px solid var(--ana); padding-bottom: 10px; margin-bottom: 14px; }
+.kapak .alt-bilgi { color: var(--gri); font-size: 10pt; }
+.lejant { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; }
+.lejant .kutu { margin: 0; font-size: 9.6pt; }
+.harita td:first-child { white-space: nowrap; font-weight: 700; color: var(--ana); }
+.yildiz { color: var(--kir); font-weight: 700; white-space: nowrap; }
+.kontrol li { list-style: none; margin-left: -16px; }
+.kontrol li::before { content: "☐ "; color: var(--ana); font-weight: 700; }
+.kucuk { font-size: 9.2pt; color: var(--gri); }
+a { color: inherit; text-decoration: none; }
+@media screen { body { padding: 10px 14px 40px; } .hafta { border-top: 2px dashed #ccd3de; padding-top: 18px; margin-top: 26px; } }
+
+/* --- web yayını eki (yayinla.py) --- */
+.ust-cubuk { display: none; }
+@media screen {
+  .ust-cubuk { display: flex; gap: 8px; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 5;
+    background: rgba(255,255,255,.95); backdrop-filter: blur(6px); border-bottom: 1px solid #d5d9e0;
+    margin: -10px -14px 16px; padding: 9px 14px; font-size: 10pt; }
+  .ust-cubuk a { font-weight: 600; color: #1f4e8c; }
+  .ust-cubuk a.pdf { background: #1f4e8c; color: #fff; border-radius: 6px; padding: 4px 11px; }
+  .kapak { min-height: 0; }
+  svg { max-width: 100%; height: auto; }
+}
+@media screen and (max-width: 720px) {
+  body { font-size: 15px; padding: 10px 10px 40px; }
+  h1 { font-size: 25px; } h2 { font-size: 19px; }
+  .iki, .lejant { grid-template-columns: 1fr !important; }
+  table { display: block; overflow-x: auto; }
+  .ust-cubuk { margin: -10px -10px 14px; }
+}
+</style>
+</head>
+<body>
+<nav class="ust-cubuk"><a href="../">← Tüm notlar</a><a class="pdf" href="../pdf/Veri-Tabani-I-Final-Notu.pdf" download>PDF indir</a></nav>
+
+<!-- ============================ KAPAK ============================ -->
+<section class="kapak">
+  <div class="ust">
+    <div class="kucuk">ÇOMÜ Çanakkale Teknik Bilimler MYO · Öğr. Gör. Murat Sarı · 2026–2027 Güz</div>
+    <h1>Veri Tabanı I</h1>
+    <div style="font-size:14pt;color:#3a4250;">Final Ana Notu · 14 hafta tek dosyada</div>
+    <div class="alt-bilgi">Kaynak: hocanın ders kitabı + sunumları, haftalık ders notları (1–7. hafta, Final 1 ve Final 3), üniversite EER diyagramı · Son güncelleme: 16 Aralık 2026</div>
+  </div>
+
+  <h3 style="margin-top:4px">Kutuların anlamı</h3>
+  <div class="lejant">
+    <div class="kutu tanim">Ezberlenecek resmî tanım (hocanın cümlesine yakın).</div>
+    <div class="kutu ipucu">Bölüm sonu hap bilgi; sınavdan önce yalnız bunları oku.</div>
+    <div class="kutu dikkat">Şaşırtmalı soru, sık yapılan hata.</div>
+    <div class="kutu duzelt">Ders notunda yanlış/eksik olup burada düzeltilen yer.</div>
+  </div>
+  <p class="kucuk" style="margin-top:8px"><span class="etiket final">FİNAL ★</span> = ders notlarında “sınavda kesin / çıkabilir” diye işaretli ya da final haftalarında işlenen konu. <span class="etiket vize">VİZE</span> = vizede çıkmış konu; final genelde bütün dönemi kapsar, bu yüzden hepsi burada.</p>
+
+  <h3>Konu haritası ve öncelik</h3>
+  <table class="harita">
+    <tr><th>Hafta</th><th>Konu</th><th>Öncelik</th></tr>
+    <tr><td><a href="#h1">1</a></td><td>Veri, bilgi, VTYS, dosya yaklaşımı, üç şema mimarisi, veri bağımsızlığı</td><td class="yildiz">★★</td></tr>
+    <tr><td><a href="#h2">2</a></td><td>ER modeli I · Chen notasyonu, nitelik türleri, kardinalite, katılım</td><td class="yildiz">★★★</td></tr>
+    <tr><td><a href="#h3">3</a></td><td>Zayıf varlık, üçlü ilişki, tasarım kararları, kaz ayağı</td><td class="yildiz">★★★</td></tr>
+    <tr><td><a href="#h4">4</a></td><td>EER · üst tür/alt tür, özelleşme–genelleme, d/o ve tamlık</td><td class="yildiz">★★★</td></tr>
+    <tr><td><a href="#h5">5</a></td><td>İlişkisel model, anahtarlar, bütünlük kuralları, ER → tablo (8 adım)</td><td class="yildiz">★★</td></tr>
+    <tr><td><a href="#h6">6–7</a></td><td>Artıklık, anomaliler, işlevsel bağımlılık, 1NF–2NF–3NF–BCNF</td><td class="yildiz">★★★ kesin</td></tr>
+    <tr><td><a href="#h8">8</a></td><td>SQL'e giriş: USE, SHOW TABLES, DESCRIBE, SELECT, WHERE, LIKE, ORDER BY</td><td class="yildiz">★★</td></tr>
+    <tr><td><a href="#h9">9</a></td><td>İfadeler, fonksiyonlar, CASE, NULL, DISTINCT, LIMIT, yürütme sırası</td><td class="yildiz">★★</td></tr>
+    <tr><td><a href="#h10">10</a></td><td>DML: INSERT, UPDATE, DELETE, kısıt hataları</td><td class="yildiz">★★</td></tr>
+    <tr><td><a href="#h11">11</a></td><td>DDL: CREATE DATABASE/TABLE, veri türleri, kısıtlar, ALTER, DROP</td><td class="yildiz">★★★</td></tr>
+    <tr><td><a href="#h12">12</a></td><td>Birleştirmeler: INNER, LEFT/RIGHT, öz birleştirme</td><td class="yildiz">★★</td></tr>
+    <tr><td><a href="#h13">13</a></td><td>Gruplama: COUNT/SUM/AVG, GROUP BY, HAVING</td><td class="yildiz">★★</td></tr>
+    <tr><td><a href="#h14">14</a></td><td>Alt sorgular, UNION, görünüm (VIEW), indeks</td><td class="yildiz">★</td></tr>
+    <tr><td><a href="#son">Son</a></td><td>Tek sayfalık son tekrar listesi</td><td></td></tr>
+  </table>
+
+  <div class="kutu ipucu">Dersin tek sorusu: <b>“Bir bilgiyi nerede ve hangi kuralla saklarsak onu güvenilir biçimde kullanabiliriz?”</b> Bütün dönem aynı hayali üniversite (bölüm, öğrenci, ders, dönem, ders açılışı, kayıt, ön koşul) üzerinde ilerler: önce kâğıtta tasarım (1–7), sonra MySQL'de sorgu ve şema (8–14).</div>
+</section>
+
+<!-- ============================ HAFTA 1 ============================ -->
+<section class="hafta" id="h1">
+<div class="hafta-ust"><span>Hafta 1</span><span><span class="etiket vize">VİZE</span><span class="etiket final">FİNAL ★</span></span></div>
+<h2>Veri tabanı kavramları ve VTYS mimarisi</h2>
+
+<h3>1.1 Veriden bilgiye</h3>
+<div class="kutu tanim"><b>Veri (data):</b> kaydedilmiş, henüz yorumlanmamış değer.<br><b>Bilgi (information):</b> bağlam ve ilişki kazanmış veri. → <b>Bilgi = değer + bağlam + ilişki</b></div>
+<div class="iki">
+<div class="kutu ornek" style="margin:0"><code>101</code> → bağlam yok, yalnızca bir değer = <b>veri</b></div>
+<div class="kutu ornek" style="margin:0">“101 numaralı öğrenci, VT1 dersinin 2026 güz dönemi 1. şubesine kayıtlıdır.” = <b>bilgi</b></div>
+</div>
+
+<h3>1.2 Temel terimler</h3>
+<table>
+<tr><th style="width:28%">Terim</th><th>Anlamı</th></tr>
+<tr><td><b>Veri tabanı</b></td><td>Birbiriyle ilişkili verilerin belirli kurallarla düzenlenmiş, <b>paylaşılan</b> bütünü (ör. üniversitenin öğrenci ve ders kayıt verisi).</td></tr>
+<tr><td><b>VTYS (DBMS)</b></td><td>Veri tabanını <b>tanımlayan, saklayan, sorgulayan ve erişimi denetleyen</b> yazılım. Örn. <b>MySQL, MariaDB</b>, PostgreSQL. (MongoDB ilişkisel olmayan, belge tabanlı bir VTYS'dir.)</td></tr>
+<tr><td><b>Veri tabanı sistemi</b></td><td>Veri tabanı + VTYS (+ onu kullanan uygulamalar) bütünü.</td></tr>
+<tr><td><b>İstemci (client)</b></td><td>Kullanıcıyla sunucu arasındaki arayüz (derste DataGrip). Grafik istemciyi kapatmak sunucuyu durdurmaz; veri istemcide değil <b>sunucuda</b> durur.</td></tr>
+</table>
+
+<h3>1.3 Dosya yaklaşımının sorunları</h3>
+<p>Her birim kendi listesini tutar → aynı öğrenci üç listede. E-posta değişirse üç yer düzeltilmeli.</p>
+<table>
+<tr><th>Dosyalardaki durum</th><th>Sonuç</th><th>Gereken olanak</th></tr>
+<tr><td>Aynı bölüm adı birçok satırda</td><td>Bir kısmı eski adla kalır (<b>tekrar → tutarsızlık</b>)</td><td>Tek esas kayıt ve ilişkiler</td></tr>
+<tr><td>Her program kendi doğrulamasını yapar</td><td>Bir program geçersiz not kabul eder (<b>dağınık kurallar</b>)</td><td>Ortak bütünlük kuralları</td></tr>
+<tr><td>Dosya herkese kopyalanır</td><td>Gereksiz kişisel veri görünür</td><td>Kontrollü erişim</td></tr>
+<tr><td>Yarım yazma / cihaz arızası</td><td>Eksik kayıtlar oluşur</td><td>Kurtarma ve yedekleme</td></tr>
+<tr><td>İki kişi aynı anda yazar</td><td>Bir değişiklik sessizce kaybolur (<b>eşzamanlı erişim</b>)</td><td>Eşzamanlılık denetimi</td></tr>
+</table>
+<p>Sorunların listesi: <b>tekrar · tutarsızlık · dağınık kurallar · program–veri bağımlılığı · eşzamanlı erişim · erişim denetimi eksikliği · kurtarma eksikliği.</b></p>
+
+<h3>1.4 Veri tabanı yaklaşımının 4 özelliği</h3>
+<table>
+<tr><th>Özellik</th><th>Ne demek?</th></tr>
+<tr><td><b>1. Kendini tanımlama</b> (self-describing)</td><td>Veriyle birlikte yapı ve kurallar da saklanır → <b>katalog = veri sözlüğü</b>; içindeki “veri hakkındaki veri” = <b>metaveri</b>.</td></tr>
+<tr><td><b>2. Program–veri bağımsızlığı</b></td><td>Yapı programda değil katalogda tanımlı; öğrenciye doğum yeri eklenince ücret programı değişmez.</td></tr>
+<tr><td><b>3. Çoklu görünüm</b> (multiple views)</td><td>Herkes kendine seçilmiş parçayı görür (öğrenci transkripti, sekreter listesi). Görünüm kopya değildir.</td></tr>
+<tr><td><b>4. Veri paylaşımı, çok kullanıcılı işlem</b></td><td>Birçok kullanıcı aynı anda erişir; VTYS değişikliklerin birbirini bozmasını engeller.</td></tr>
+</table>
+<p><b>Tek esas kayıt (single source of truth):</b> her bilgi tek yerde yazılır, öteki listeler onu kopyalamaz, <b>tanımlayıcı değerle</b> (ör. 101) başvurur.</p>
+<div class="kutu dikkat">“VTYS varsa kötü veri giremez.” → <b>YANLIŞ.</b> VTYS yalnızca <b>tanımlanmış ve etkin</b> kuralları denetler. Kontenjan kuralı yazılmadıysa VTYS onu bilemez.</div>
+<p><b>VTYS her zaman gerekmez:</b> veri tek kişilikse, küçük ve kısa ömürlüyse, kuralları basitse ya da çok sıkı zamanlı gömülü sistemse maliyeti kazancından büyük olabilir.</p>
+
+<h3>1.5 Şema, örnek, iş kuralı</h3>
+<table>
+<tr><th></th><th>Şema (schema)</th><th>Örnek (instance)</th></tr>
+<tr><td><b>Ne?</b></td><td>Tablolar, sütunlar, kurallar (yapı)</td><td>O anki veri (satırlar)</td></tr>
+<tr><td><b>Ne sıklıkla değişir?</b></td><td>Seyrek</td><td>Her kayıtla</td></tr>
+</table>
+<p><b>İş kuralı / kısıt:</b> ölçülebilir kuraldır; onu çiğneyen bir örnek (ret örneği) yazılabilir. Yazım biçimi: <b>kural + kabul örneği + ret örneği</b>. “Bugünkü veride görülen sayı kural değildir.”</p>
+
+<h3>1.6 Veri modeli ve tasarımın 4 aşaması</h3>
+<p><b>Veri modeli = yapı + işlem + kısıt.</b> Derste kullanılan: <b>ilişkisel model</b> (tablolar).</p>
+<div class="akis"><span>1 Gereksinim çözümlemesi</span><i>→</i><span>2 Kavramsal tasarım (ER)</span><i>→</i><span>3 Mantıksal tasarım (tablolar)</span><i>→</i><span>4 Fiziksel tasarım (dosya, indeks)</span></div>
+<p class="kucuk">Her aşama bir öncekinin ürününü kullanır.</p>
+
+<h3>1.7 VTYS'nin bileşenleri (6 sorumluluk)</h3>
+<table>
+<tr><th>Sorumluluk</th><th>Görevi</th></tr>
+<tr><td><b>Sorgu işleme</b> (sorgu işlemcisi)</td><td>İsteği çözümler, en iyi yürütme yolunu belirler.</td></tr>
+<tr><td><b>Depolama</b> (depolama yöneticisi)</td><td>Sayfaları, dosyaları, bellek <b>tamponunu (buffer)</b> yönetir. Sık kullanılan sayfalar bellekte → aynı sorgu 2. kez daha hızlı döner.</td></tr>
+<tr><td><b>İşlem / eşzamanlılık</b></td><td>Birlikte çalışan oturumların etkilerini düzenler.</td></tr>
+<tr><td><b>Kurtarma</b></td><td>Kesintiden sonra tutarlı duruma döndürür. (Silinen veriyi / bozuk diski getirmez → <b>yedek</b> gerekir.)</td></tr>
+<tr><td><b>Yetki denetimi</b></td><td>Hangi hesap hangi işlemi yapabilir?</td></tr>
+<tr><td><b>Veri sözlüğü (katalog)</b></td><td>Tablo, sütun, tür, kısıt tanımları = <b>metaveri</b>.</td></tr>
+</table>
+<p class="kucuk">! Bunlar ayrı programlar değil, tek VTYS'nin sorumluluklarıdır.</p>
+<div class="akis"><span>İstemci (grafik program)</span><i>→ localhost:3306 →</i><span>Sunucu · sorgu işleme</span><i>→</i><span>Tampon + sayfalar</span><i>→</i><span>Veri dosyaları (disk)</span></div>
+
+<h3>1.8 Roller ve SQL'in iki yüzü</h3>
+<table>
+<tr><th>Rol</th><th>Ne yapar?</th></tr>
+<tr><td>Son kullanıcı</td><td>Hazır ekranlardan veri girer/okur</td></tr>
+<tr><td>Uygulama geliştirici</td><td>VT'yi kullanan programları yazar</td></tr>
+<tr><td>VT tasarımcısı</td><td>Verileri, ilişkileri ve kuralları belirler</td></tr>
+<tr><td>VT yöneticisi (DBA)</td><td>Sunucuyu kurar, yetki verir, yedek alır, başarımı izler</td></tr>
+</table>
+<p><b>SQL bildirimseldir</b> (ne istediğini söylersin, nasıl yapılacağına VTYS karar verir). <b>DDL</b> (data definition) şemayı, <b>DML</b> (data manipulation) veriyi işler.</p>
+
+<h3>1.9 Üç şema mimarisi ve veri bağımsızlığı</h3>
+<table>
+<tr><th>Düzey</th><th>Ne anlatır?</th><th>Örnek</th></tr>
+<tr><td><b>Dış şema</b> (görünüm)</td><td>Belirli bir kullanıcı grubuna sunulan görünüm. Birden çok olabilir.</td><td>Öğrencinin transkripti, sekreterin listesi</td></tr>
+<tr><td><b>Kavramsal şema</b></td><td>Kurumun ortak varlıkları, ilişkileri, kuralları (anlam).</td><td>Öğrenci, ders, kayıt tabloları ve kuralları</td></tr>
+<tr><td><b>İç şema</b></td><td>Verinin fiziksel saklama ve erişim düzeni.</td><td>Dosyalar, sayfalar, indeksler</td></tr>
+</table>
+<p><b>Eşleme (mapping):</b> düzeyleri birbirine bağlar. Üç şema = tek veri tabanının üç ayrı tarifi.</p>
+<div class="iki">
+<div class="kutu tanim" style="margin:0"><b>Fiziksel veri bağımsızlığı:</b> <u>iç şema</u> değişir (indeks eklemek, dosyayı başka diske taşımak) → kavramsal ve dış şemalar aynı kalır.</div>
+<div class="kutu tanim" style="margin:0"><b>Mantıksal veri bağımsızlığı:</b> <u>kavramsal şema</u> değişir (yeni sütun/tablo) → dış şemalar ve uygulamalar aynı kalır.</div>
+</div>
+<div class="kutu ipucu">Bir değişikliği sınıflandırmak için sor: <b>değişen anlam mı (kavramsal), sunum mu (dış), saklama mı (iç)?</b> Anlam değişirse ona bağlı görünümler de değişir.<br>Klasik soru: <b>“VTYS kullanmanın avantajlarını yazıp açıklayınız.”</b> → tekrarı ve tutarsızlığı önler, ortak bütünlük kuralları, kontrollü erişim (yetki), eşzamanlı erişim denetimi, kurtarma/yedekleme, program–veri bağımsızlığı, çoklu görünüm.</div>
+</section>
+
+<!-- ============================ HAFTA 2 ============================ -->
+<section class="hafta" id="h2">
+<div class="hafta-ust"><span>Hafta 2</span><span><span class="etiket vize">VİZE</span><span class="etiket final">FİNAL ★ Chen sorusu</span></span></div>
+<h2>ER modeli I · Chen notasyonu</h2>
+
+<h3>2.1 Kavramsal tasarım ve ER</h3>
+<ul>
+<li><b>Kavramsal tasarım:</b> VTYS'den bağımsız · tablo, sütun türü, SQL yok · kullanıcıyla tartışılabilir.</li>
+<li><b>ER modelinin 3 yapı taşı (Chen, 1976):</b> <b>varlık</b> (entity) · <b>nitelik</b> (attribute) · <b>ilişki</b> (relationship).</li>
+<li><b>Varlık türü / örnek / küme:</b> tür = kategori (ÖĞRENCİ, dikdörtgen, <b>tekil ve büyük harf</b>) · örnek = tek üye (101) · küme = o anki bütün örnekler. Tür şemaya, örnek ve küme veriye aittir.</li>
+</ul>
+<div class="kutu tanim"><b>Varlık seçmenin 3 sorusu:</b> (1) Örnekleri tek tek ayırt etmek gerekiyor mu? (2) Kendine ait, türetilemeyen bilgisi var mı? (3) Kapsamın içinde mi? → <i>İsim olmak yalnız adaylıktır.</i></div>
+
+<h3>2.2 Chen şekilleri (defterine bu tabloyu çiz)</h3>
+<table>
+<tr><th style="width:120px" class="c">Şekil</th><th>Kavram</th><th>Anlamı · örnek</th></tr>
+<tr><td class="c"><svg width="96" height="34" viewBox="0 0 96 34"><rect x="4" y="5" width="88" height="24" fill="#fff" stroke="#1d2330" stroke-width="1.6"/><text x="48" y="21" font-size="10" text-anchor="middle">ÖĞRENCİ</text></svg></td><td><b>Varlık türü</b></td><td>Hakkında bilgi tutulan şeylerin türü · ÖĞRENCİ</td></tr>
+<tr><td class="c"><svg width="96" height="38" viewBox="0 0 96 38"><rect x="3" y="4" width="90" height="30" fill="#fff" stroke="#1d2330" stroke-width="1.6"/><rect x="7" y="8" width="82" height="22" fill="none" stroke="#1d2330" stroke-width="1.3"/><text x="48" y="23" font-size="8.5" text-anchor="middle">DEĞERLENDİRME</text></svg></td><td><b>Zayıf varlık</b></td><td>Kimliği sahibine bağlı tür · DEĞERLENDİRME (çift dikdörtgen)</td></tr>
+<tr><td class="c"><svg width="96" height="40" viewBox="0 0 96 40"><polygon points="48,3 92,20 48,37 4,20" fill="#fff" stroke="#1d2330" stroke-width="1.6"/><text x="48" y="24" font-size="9" text-anchor="middle">BAĞLIDIR</text></svg></td><td><b>İlişki</b></td><td>Varlıklar arasındaki bağ; <b>adı fiil</b> · BAĞLIDIR (eşkenar dörtgen)</td></tr>
+<tr><td class="c"><svg width="96" height="44" viewBox="0 0 96 44"><polygon points="48,2 94,22 48,42 2,22" fill="#fff" stroke="#1d2330" stroke-width="1.6"/><polygon points="48,8 81,22 48,36 15,22" fill="none" stroke="#1d2330" stroke-width="1.3"/><text x="48" y="25.5" font-size="8.5" text-anchor="middle">İÇERİR</text></svg></td><td><b>Tanımlayıcı ilişki</b></td><td>Zayıf varlığı sahibine bağlar · İÇERİR (çift eşkenar dörtgen)</td></tr>
+<tr><td class="c"><svg width="96" height="32" viewBox="0 0 96 32"><ellipse cx="48" cy="16" rx="40" ry="13" fill="#fff" stroke="#1d2330" stroke-width="1.5"/><text x="48" y="20" font-size="10" text-anchor="middle">eposta</text></svg></td><td><b>Nitelik</b></td><td>Her örnek için tutulan bilgi · eposta (elips)</td></tr>
+<tr><td class="c"><svg width="96" height="32" viewBox="0 0 96 32"><ellipse cx="48" cy="16" rx="42" ry="13" fill="#fff" stroke="#1d2330" stroke-width="1.5"/><text x="48" y="19" font-size="9.5" text-anchor="middle">ogrenci_no</text><line x1="22" y1="22" x2="74" y2="22" stroke="#1d2330" stroke-width="1.2"/></svg></td><td><b>Anahtar nitelik</b></td><td>Örnekleri ayırır; <b>altı düz çizili</b> · ogrenci_no</td></tr>
+<tr><td class="c"><svg width="96" height="32" viewBox="0 0 96 32"><ellipse cx="48" cy="16" rx="40" ry="13" fill="#fff" stroke="#1d2330" stroke-width="1.5"/><text x="48" y="19" font-size="10" text-anchor="middle">sira_no</text><line x1="27" y1="22" x2="69" y2="22" stroke="#1d2330" stroke-width="1.2" stroke-dasharray="3,2"/></svg></td><td><b>Kısmi anahtar</b></td><td>Zayıf varlığı yalnız sahibi içinde ayırır; <b>altı kesik çizili</b> · sira_no</td></tr>
+<tr><td class="c"><svg width="96" height="34" viewBox="0 0 96 34"><ellipse cx="48" cy="17" rx="42" ry="14" fill="#fff" stroke="#1d2330" stroke-width="1.5"/><ellipse cx="48" cy="17" rx="36" ry="9.5" fill="none" stroke="#1d2330" stroke-width="1.2"/><text x="48" y="20.5" font-size="10" text-anchor="middle">telefon</text></svg></td><td><b>Çok değerli nitelik</b></td><td>Bir örnek için birden çok değer · telefon (<b>çift elips</b>)</td></tr>
+<tr><td class="c"><svg width="96" height="32" viewBox="0 0 96 32"><ellipse cx="48" cy="16" rx="40" ry="13" fill="#fff" stroke="#1d2330" stroke-width="1.5" stroke-dasharray="5,3"/><text x="48" y="20" font-size="10" text-anchor="middle">yas</text></svg></td><td><b>Türetilmiş nitelik</b></td><td>Başka bilgiden hesaplanır · yas ← dogum_tarihi (<b>kesikli elips</b>)</td></tr>
+<tr><td class="c"><svg width="110" height="56" viewBox="0 0 110 56"><line x1="55" y1="20" x2="25" y2="40" stroke="#1d2330"/><line x1="55" y1="20" x2="85" y2="40" stroke="#1d2330"/><ellipse cx="55" cy="14" rx="30" ry="11" fill="#fff" stroke="#1d2330" stroke-width="1.4"/><text x="55" y="17.5" font-size="9" text-anchor="middle">ad_soyad</text><ellipse cx="25" cy="43" rx="20" ry="10" fill="#fff" stroke="#1d2330" stroke-width="1.3"/><text x="25" y="46.5" font-size="9" text-anchor="middle">ad</text><ellipse cx="85" cy="43" rx="22" ry="10" fill="#fff" stroke="#1d2330" stroke-width="1.3"/><text x="85" y="46.5" font-size="9" text-anchor="middle">soyad</text></svg></td><td><b>Birleşik nitelik</b></td><td>Parçalara ayrılır; parçalar varlığa değil <b>üst niteliğe</b> bağlanır · ad_soyad → ad, soyad</td></tr>
+<tr><td class="c"><svg width="96" height="26" viewBox="0 0 96 26"><line x1="6" y1="9" x2="90" y2="9" stroke="#1d2330" stroke-width="1.4"/><line x1="6" y1="14" x2="90" y2="14" stroke="#1d2330" stroke-width="1.4"/></svg></td><td><b>Tam katılım</b></td><td>Her örnek ilişkiye katılmak <b>zorunda</b> (çift çizgi)</td></tr>
+<tr><td class="c"><svg width="96" height="20" viewBox="0 0 96 20"><line x1="6" y1="10" x2="90" y2="10" stroke="#1d2330" stroke-width="1.4"/></svg></td><td><b>Kısmi katılım</b></td><td>Katılmayabilir (tek çizgi)</td></tr>
+</table>
+<div class="kutu ipucu">Nitelik çizgisi <b>varlığa ya da ilişkiye</b> bağlanır; ilişki çizgisi <b>yalnız varlıklara</b> (dikdörtgenlere) bağlanır. ER'nin tek bir gösterimi yoktur → diyagramın altına <b>gösterimin adı</b> yazılır (Chen / kaz ayağı).</div>
+
+<h3>2.3 Nitelik türleri (karşılaştırma)</h3>
+<table>
+<tr><th>Çift</th><th>Birinci</th><th>İkinci</th></tr>
+<tr><td>Basit / Bileşik</td><td>Bölünmez: <code>eposta</code></td><td>Anlamlı parçalara ayrılır: <code>ad_soyad → ad, soyad</code></td></tr>
+<tr><td>Tek / Çok değerli</td><td>Bir değer: <code>dogum_tarihi</code></td><td>Birden çok değer: <code>telefon</code> (çift elips)</td></tr>
+<tr><td>Saklanan / Türetilmiş</td><td>Kaydedilir: <code>dogum_tarihi</code></td><td>Hesaplanır: <code>yas</code>, <code>GNO</code> (kesikli elips)</td></tr>
+</table>
+<div class="kutu dikkat">Kavramsal modelde yalnız <b>doğal anahtar</b> yer alır (kurumun numarası: 2026001). Başka bir listeye başvuran sütun (<code>bolum_id</code> gibi) <b>nitelik değildir</b> → o bağ ER'de <b>ilişki</b> olarak çizilir. Yabancı anahtar tablolara geçince (5. hafta) ortaya çıkar.</div>
+
+<h3>2.4 İlişkiler</h3>
+<ul>
+<li><b>İlişki türü / örneği / derecesi:</b> tür = şemadaki bağ tanımı · örnek = tek bir bağ (101–VT1) · <b>derece</b> = katılan varlık türü sayısı (tekli, ikili, üçlü).</li>
+<li><b>İlişki niteliği:</b> ne bir varlığa ne ötekine ait; <b>iki taraf birlikte sabitlenince tek değere iner</b>. Elips eşkenar dörtgene bağlanır. Örn. KAYIT → <code>basari_notu</code>, <code>kayit_tarihi</code>.</li>
+<li><b>Tekli (özyinelemeli) ilişki ve rol:</b> bir varlık türünün kendisiyle ilişkisi. Rol (türün ilişkideki görevi) çizgiye yazılır ve <b>zorunludur</b>. Örn. DERS – ÖN KOŞUL – DERS (roller: “ön koşul”, “sonraki”).</li>
+<li>Bir nitelik <b>hangi şey sabitlenince tek kalıyorsa</b> ona aittir: not ne öğrenciye ne derse aittir → KAYIT ilişkisine aittir.</li>
+</ul>
+
+<h3>2.5 Yapısal kısıtlar: kardinalite ve katılım</h3>
+<div class="kutu tanim"><b>Kardinalite oranı:</b> karşı taraftaki <u>bir</u> örnek için bu taraftan <b>en çok</b> kaç örnek bulunabileceği. Değerler <b>1:1, 1:N, M:N</b>. Çizgiye yazılır ve <b>karşı taraftan okunur</b>. Veriden değil <b>kuraldan</b> çıkar.<br><b>Katılım:</b> tam (çift çizgi, zorunlu) / kısmi (tek çizgi). <b>Kendi tarafında okunur.</b></div>
+<div class="sekil">
+<svg width="520" height="92" viewBox="0 0 520 92">
+<rect x="10" y="30" width="110" height="34" fill="#fff" stroke="#1d2330" stroke-width="1.6"/><text x="65" y="52" font-size="12" text-anchor="middle">BÖLÜM</text>
+<line x1="120" y1="47" x2="205" y2="47" stroke="#1d2330" stroke-width="1.5"/>
+<polygon points="260,20 315,47 260,74 205,47" fill="#fff" stroke="#1d2330" stroke-width="1.6"/><text x="260" y="51" font-size="11" text-anchor="middle">BAĞLIDIR</text>
+<line x1="315" y1="44.5" x2="400" y2="44.5" stroke="#1d2330" stroke-width="1.5"/><line x1="315" y1="49.5" x2="400" y2="49.5" stroke="#1d2330" stroke-width="1.5"/>
+<rect x="400" y="30" width="110" height="34" fill="#fff" stroke="#1d2330" stroke-width="1.6"/><text x="455" y="52" font-size="12" text-anchor="middle">ÖĞRENCİ</text>
+<text x="160" y="40" font-size="13" font-weight="700" text-anchor="middle" fill="#b3261e">1</text>
+<text x="360" y="38" font-size="13" font-weight="700" text-anchor="middle" fill="#b3261e">N</text>
+<text x="160" y="70" font-size="10" text-anchor="middle" fill="#1f4e8c">(0,N)</text>
+<text x="360" y="70" font-size="10" text-anchor="middle" fill="#1f4e8c">(1,1)</text>
+<text x="260" y="88" font-size="9.5" text-anchor="middle" fill="#5f6670">Kırmızı = oran (karşı taraftan oku) · Mavi = (en az, en çok) (kendi tarafında oku)</text>
+</svg>
+</div>
+<ul>
+<li><b>Oran:</b> “1 bölüme N öğrenci bağlıdır; 1 öğrenci 1 bölüme bağlıdır” → <b>1:N</b>.</li>
+<li><b>Katılım:</b> her öğrenci bir bölüme bağlı olmak <b>zorunda</b> (ÖĞRENCİ tarafı çift çizgi) · bir bölümün öğrencisi olmayabilir (BÖLÜM tarafı tek çizgi).</li>
+<li><b>(en az, en çok):</b> kendi tarafında okunur. ÖĞRENCİ (1,1) = her öğrenci en az 1, en çok 1 bölüme · BÖLÜM (0,N).</li>
+<li><b>Çoka çok (M:N):</b> her iki taraftaki bir örnek karşı taraftan birden çok örnekle ilişkilenebilir. Örn. ÖĞRENCİ – KAYIT – DERS_AÇILIŞI.</li>
+</ul>
+<div class="kutu dikkat">Aynı kural iki gösterimde <b>karşıt uçlara</b> yazılır: oranın “1”i BÖLÜM ucunda durur, ama “öğrenci en çok 1 bölüme” bilgisi (1,1) olarak ÖĞRENCİ ucundadır. Önce cümleyi yaz, sonra şekli çiz, altına gösterimin adını yaz.</div>
+<p><b>Diyagramın ifade edemediği kural:</b> şekille gösterilemeyen kural (ör. “kontenjan dolunca kayıt alınmaz”) diyagramın altına <b>cümleyle</b> yazılır. <b>Kavramsal model = diyagram + yazılı kurallar.</b></p>
+
+<h3>2.6 Metinden Chen diyagramına: 5 adımlı yöntem</h3>
+<ol>
+<li><b>İsimleri işaretle</b> → her isim bir varlık ya da nitelik adayıdır.</li>
+<li><b>Fiilleri işaretle</b> → “bağlıdır, sunar, kaydolur” gibi fiiller ilişki adayıdır.</li>
+<li><b>Nitelikleri yerleştir</b> → “ne sabitlenince tek kalıyor?” diye sorup doğru varlığa/ilişkiye bağla, anahtarı belirle.</li>
+<li><b>Kısıtları yaz</b> → “her, en az, en fazla, birden çok, olmayabilir” ifadeleri oranı ve katılımı verir.</li>
+<li><b>Diyagramın ifade edemediği kuralları ayrıca listele.</b></li>
+</ol>
+<div class="kutu ornek"><b>Kütüphane metni:</b> “Kütüphanenin üyeleri vardır; her üyenin numarası, adı soyadı ve bir ya da daha fazla telefonu kayıtlıdır. Her kitabın ISBN'i, başlığı ve yayın yılı bilinir; her kitabı tek bir yayınevi yayınlar. Üyeler kitap ödünç alır; her ödünç işleminin alış ve iade tarihi tutulur.”
+<ul>
+<li>Varlıklar: <b>ÜYE</b> (<u>uye_no</u>, ad_soyad→ad, soyad, <b>telefon</b> çift elips) · <b>KİTAP</b> (<u>isbn</u>, baslik, yayin_yili) · <b>YAYINEVİ</b></li>
+<li>İlişkiler: YAYINEVİ <b>1 — YAYINLAR — N</b> KİTAP (her kitap tam katılım) · ÜYE <b>M — ÖDÜNÇ ALIR — N</b> KİTAP, nitelikler <code>alis_tarihi</code>, <code>iade_tarihi</code> ilişkide.</li>
+<li>Açık soru → aynı üye aynı kitabı ikinci kez alırsa? İlişki örneği çiftle tanındığından ikinci ödünç ayrı tutulamaz → 3. haftada ÖDÜNÇ <b>varlığa</b> çevrilir.</li>
+</ul></div>
+<div class="kutu ornek"><b>UBYS (ders notundan):</b> Bölüm dersleri sunar (1:N), öğrenci bölüme bağlı (1:N), ders her dönem yeniden açılır (DERS 1:N DERS_AÇILIŞI, DÖNEM 1:N DERS_AÇILIŞI). ÖĞRENCİ – KAYIT – DERS_AÇILIŞI <b>M:N</b>; kayıt tarihi ve not <b>KAYIT ilişkisinin</b> niteliğidir çünkü öğrenciye değil o kayıt işlemine aittir.</div>
+<div class="kutu ipucu">Sınavda olası soru: <b>“Bir sosyal medya uygulaması (Instagram/Facebook) için ER diyagramı çizip tabloya dönüştürünüz.”</b> → KULLANICI, GÖNDERİ, YORUM; TAKİP EDER (KULLANICI–KULLANICI, özyinelemeli M:N, roller: takipçi/takip edilen); BEĞENİR (M:N, tarih ilişkide); PAYLAŞIR (1:N). Kardinaliteyi her zaman <b>cümleyle</b> gerekçelendir.</div>
+</section>
+
+<!-- ============================ HAFTA 3 ============================ -->
+<section class="hafta" id="h3">
+<div class="hafta-ust"><span>Hafta 3</span><span><span class="etiket vize">VİZE</span><span class="etiket final">FİNAL ★</span></span></div>
+<h2>ER modeli II · zayıf varlık, üçlü ilişki, kaz ayağı</h2>
+
+<h3>3.1 Zayıf varlık — 4 kavram</h3>
+<div class="kutu tanim"><b>Zayıf varlık (weak entity):</b> kendi nitelikleriyle tek başına tanımlanamayan, <b>kimliği başka bir varlık türüne bağlı</b> varlık. Çift dikdörtgen.</div>
+<table>
+<tr><th>Kavram</th><th>Anlamı</th><th>Chen</th></tr>
+<tr><td><b>Sahip varlık</b> (owner)</td><td>Zayıf varlığa kimliğini veren tür</td><td>Dikdörtgen</td></tr>
+<tr><td><b>Tanımlayıcı ilişki</b></td><td>Zayıfı sahibine bağlayan ilişki</td><td>Çift eşkenar dörtgen</td></tr>
+<tr><td><b>Kısmi anahtar</b> (partial key)</td><td>Zayıfın örneklerini yalnız <b>aynı sahip içinde</b> ayırır</td><td>Altı kesik çizgili</td></tr>
+<tr><td><b>Tam kimlik</b></td><td><b>Sahibin anahtarı + kısmi anahtar</b></td><td>—</td></tr>
+</table>
+<ul>
+<li>Zayıf tarafın tanımlayıcı ilişkiye katılımı <b>her zaman tamdır</b> (çift çizgi).</li>
+<li><b>Zayıflığın ölçütü kimliktir, bağlılık değil.</b> Her zayıf varlık <b>varoluş</b> bakımından bağlıdır; ama varoluşça bağlı her varlık zayıf değildir (kendi anahtarı varsa güçlüdür).</li>
+<li>Bir zayıf varlığın <b>birden çok sahibi</b> olabilir; sahibi de zayıf olabilir:<br>
+<b>DERS_AÇILIŞI</b> = DERS + DÖNEM + <u style="text-decoration-style:dashed">şube_no</u> · <b>DEĞERLENDİRME</b> = DERS_AÇILIŞI + <u style="text-decoration-style:dashed">sıra</u>.</li>
+</ul>
+
+<h3>3.2 Üçlü ilişki</h3>
+<div class="kutu tanim"><b>Üçlü ilişki (ternary):</b> üç varlık türünü <b>aynı anda</b> bağlayan, her örneğinde bu türlerden birer varlığı bir araya getiren ilişki. Üçlü ilişkiye de nitelik eklenebilir.</div>
+<ul>
+<li><b>Oran okuma:</b> her koldaki oran = <b>öteki iki taraf sabitlenince</b> bu taraftan en çok kaç örnek olabileceği.</li>
+<li>Örnek: DOKTOR – <b>REÇETE EDER</b> – HASTA – İLAÇ; nitelikler <code>tarih</code>, <code>doz</code>.</li>
+</ul>
+<div class="kutu dikkat"><b>Bağlantı tuzağı (connection trap):</b> üç ikili ilişkiden, gerçekte olmayan bir üçlü birliktelik çıkarmak. D1–H1, D1–İ2, H1–İ2 çiftlerinin üçü de varken “D1, H1'e İ2 yazdı” <b>sanılır</b>, oysa böyle bir reçete yoktur. → “Üçlü ilişki = üç ikili ilişki” <b>yanlıştır</b>.</div>
+
+<h3>3.3 Tasarım kararları</h3>
+<table>
+<tr><th>Karar</th><th>Kural</th><th>Örnek</th></tr>
+<tr><td><b>Nitelik mi, varlık mı?</b></td><td>Bilginin kendi nitelikleri ya da başka ilişkileri varsa <b>varlık</b>, yoksa <b>nitelik</b></td><td>Sadece numara → nitelik; numara + tür (ev/iş/cep) + aranabilir saat → TELEFON varlığı</td></tr>
+<tr><td><b>İlişki mi, varlık mı?</b></td><td>Aynı katılımcılar arasında <b>tekrarlanabilen</b> olay, <b>kendi kimliği olan</b> işlem ya da başka ilişkilere katılan olgu → <b>varlık</b></td><td>Aynı üye aynı kitabı tekrar alır → ÖDÜNÇ varlığı</td></tr>
+<tr><td><b>İkili mi, üçlü mü?</b></td><td>Üç parça <b>yalnız birlikte</b> anlam taşıyan tek olgu ise üçlü; bağımsız olgularsa ayrı ikili ilişkiler</td><td>Reçete = üçlü</td></tr>
+<tr><td><b>Zayıf mı, güçlü mü?</b></td><td>Sahibinden bağımsız, tek başına tanımlayan bir anahtar varsa <b>güçlü</b>, yoksa <b>zayıf</b></td><td>DEĞERLENDİRME zayıf</td></tr>
+</table>
+<p class="kucuk">İlişki bir örneği katılanlarla tanınır; aynı çift/üçlü yalnız bir kez bulunabilir. Varlığa çevrilen ilişki, her katılana <b>1:N</b> bağlanır. Kararlar <b>gerekçesiyle</b> yazılır.</p>
+
+<h3>3.4 Kaz ayağı (crow's foot) notasyonu</h3>
+<p>Veri tabanı araçlarında yaygın ER gösterimi. <b>Varlık = kutu</b> (üstte ad, altta nitelikler, anahtar <b>PK</b>) · <b>ilişki = çizgi</b> (üzerine fiil).</p>
+<div class="iki">
+<div>
+<table>
+<tr><th class="c">İşaret</th><th>Anlam</th></tr>
+<tr><td class="c"><b>○</b> daire</td><td>0</td></tr>
+<tr><td class="c"><b>|</b> tek çizgi</td><td>1</td></tr>
+<tr><td class="c"><b>&lt;</b> kaz ayağı</td><td>çok</td></tr>
+</table>
+<p class="kucuk">Her uçta iki işaret: <b>kutudan uzak = en az, kutuya yakın = en çok.</b> İşaret <b>karşı taraftan</b> okunur. “En çok 3” gibi belirli sayılar işaretle gösterilemez → not yazılır.</p>
+</div>
+<div>
+<svg width="330" height="150" viewBox="0 0 330 150">
+<g font-size="10.5">
+<g transform="translate(0,6)"><line x1="10" y1="12" x2="120" y2="12" stroke="#1d2330" stroke-width="1.5"/><line x1="100" y1="4" x2="100" y2="20" stroke="#1d2330" stroke-width="1.5"/><line x1="108" y1="4" x2="108" y2="20" stroke="#1d2330" stroke-width="1.5"/><rect x="120" y="2" width="26" height="20" fill="#eaf1fb" stroke="#1d2330"/><text x="156" y="16">||  tam olarak bir (1,1)</text></g>
+<g transform="translate(0,42)"><line x1="10" y1="12" x2="120" y2="12" stroke="#1d2330" stroke-width="1.5"/><circle cx="96" cy="12" r="5" fill="#fff" stroke="#1d2330" stroke-width="1.5"/><line x1="110" y1="4" x2="110" y2="20" stroke="#1d2330" stroke-width="1.5"/><rect x="120" y="2" width="26" height="20" fill="#eaf1fb" stroke="#1d2330"/><text x="156" y="16">o|  sıfır ya da bir (0,1)</text></g>
+<g transform="translate(0,78)"><line x1="10" y1="12" x2="120" y2="12" stroke="#1d2330" stroke-width="1.5"/><line x1="96" y1="4" x2="96" y2="20" stroke="#1d2330" stroke-width="1.5"/><line x1="104" y1="12" x2="120" y2="3" stroke="#1d2330" stroke-width="1.5"/><line x1="104" y1="12" x2="120" y2="21" stroke="#1d2330" stroke-width="1.5"/><rect x="120" y="2" width="26" height="20" fill="#eaf1fb" stroke="#1d2330"/><text x="156" y="16">|&lt;  bir ya da çok (1,N)</text></g>
+<g transform="translate(0,114)"><line x1="10" y1="12" x2="120" y2="12" stroke="#1d2330" stroke-width="1.5"/><circle cx="94" cy="12" r="5" fill="#fff" stroke="#1d2330" stroke-width="1.5"/><line x1="104" y1="12" x2="120" y2="3" stroke="#1d2330" stroke-width="1.5"/><line x1="104" y1="12" x2="120" y2="21" stroke="#1d2330" stroke-width="1.5"/><rect x="120" y="2" width="26" height="20" fill="#eaf1fb" stroke="#1d2330"/><text x="156" y="16">o&lt;  sıfır ya da çok (0,N)</text></g>
+</g></svg>
+</div>
+</div>
+
+<h4>Chen ↔ Kaz ayağı karşılaştırma</h4>
+<table>
+<tr><th>Konu</th><th>Chen</th><th>Kaz ayağı</th></tr>
+<tr><td>Varlık</td><td>Dikdörtgen</td><td>Kutu (ad + nitelik listesi, PK)</td></tr>
+<tr><td>Nitelik</td><td>Elips</td><td>Kutunun içinde satır</td></tr>
+<tr><td>İlişki</td><td>Eşkenar dörtgen</td><td>Çizgi (+ fiil)</td></tr>
+<tr><td>Oran / katılım</td><td>Sayı (1, N) + tek/çift çizgi</td><td>Uç işaretleri (○, |, &lt;)</td></tr>
+<tr><td>Okuma yeri</td><td>Oran karşı taraftan, katılım ve (en az, en çok) kendi tarafında</td><td>Uç işareti karşı taraftan</td></tr>
+<tr><td>Çok değerli nitelik</td><td>Çift elips</td><td>Ayrı kutu</td></tr>
+<tr><td>Bileşik nitelik</td><td>Parçalı elips</td><td>Yalnız parçalar yazılır</td></tr>
+<tr><td>M:N + nitelik, üçlü ilişki</td><td>Eşkenar dörtgen</td><td><b>İlişki varlığı</b> (ortada kutu, her katılana 1:N; iki kaz ayağı kutuya bakar)</td></tr>
+<tr><td>Tanımlayıcı ilişki</td><td>Çift eşkenar dörtgen</td><td><b>Düz</b> çizgi · tanımlayıcı olmayan <b>kesikli</b> çizgi</td></tr>
+</table>
+<div class="kutu ipucu"><b>Aktarma kuralı (Chen → kaz ayağı):</b> X'in yanındaki (en az, en çok) çifti, Y'nin yanına işaret olarak taşınır. Yalnız oran varsa: <b>en çok aynı uçtaki orandan, en az karşı uçtaki katılımdan</b> gelir. Örn. ÖĞRENCİ (1,1) → BÖLÜM kutusunun yanına <b>||</b>; BÖLÜM (0,N) → ÖĞRENCİ kutusunun yanına <b>o&lt;</b>.</div>
+</section>
+
+<!-- ============================ HAFTA 4 ============================ -->
+<section class="hafta" id="h4">
+<div class="hafta-ust"><span>Hafta 4</span><span><span class="etiket final">FİNAL ★ diyagram</span></span></div>
+<h2>EER modeli · genelleme ve özelleşme</h2>
+
+<h3>4.1 Üst tür, alt tür, kalıtım</h3>
+<div class="kutu tanim"><b>Alt tür (subtype/subclass):</b> bir varlık türünün örneklerinden oluşan, <b>kendine özgü nitelikleri ve ilişkileri</b> olan alt küme. <b>Üst tür (supertype/superclass):</b> bu örnekleri içinde barındıran tür. Ör. ÖĞRENCİ, KİŞİ'nin alt türüdür.<br>
+<b>“Türüdür” ilişkisi (IS-A):</b> “her X bir Y'dir” diye okunur, <b>tek yönlüdür</b>. Alt türün her örneği aynı zamanda üst türün örneğidir (iki ayrı varlık değil, aynı varlığın iki düzeyden görünüşü).<br>
+<b>Kalıtım:</b> alt tür, üst türün <b>bütün niteliklerini, anahtarını ve ilişkilerini</b> edinir; bunlar alt türde yeniden çizilmez.</div>
+<ul>
+<li>Chen'de alt küme işareti <b>⊂</b>, <b>açık yüzü üst türe dönük</b>. Ortak nitelikler yalnız üst türe, özgü nitelikler doğrudan alt türe bağlanır.</li>
+<li>Öğrencinin kimliği artık <code>kisi_no</code>'dur; <code>ogrenci_no</code> benzersiz bir nitelik olarak kalır.</li>
+<li>Bütün kişilerin katıldığı ilişki üst türe, yalnız bir alt türün katıldığı ilişki o alt türe çizilir.</li>
+</ul>
+<div class="kutu ipucu"><b>IS-A testi:</b> aday ancak “her X bir Y'dir” cümlesi doğruysa <b>ve</b> kendine özgü bir bilgisi/ilişkisi varsa alt tür olur. Yoksa bir niteliğin değeri (ör. <code>cinsiyet</code>) ya da bir ilişkide rol olur.</div>
+
+<h3>4.2 Özelleşme ve genelleme</h3>
+<table>
+<tr><th></th><th>Özelleşme (specialization)</th><th>Genelleme (generalization)</th></tr>
+<tr><td><b>Başlangıç</b></td><td>Bir varlık türü</td><td>Ortak nitelikli birkaç varlık türü</td></tr>
+<tr><td><b>Yön</b></td><td><b>Yukarıdan aşağıya</b> (top-down)</td><td><b>Aşağıdan yukarıya</b> (bottom-up)</td></tr>
+<tr><td><b>Ne yapılır?</b></td><td>Kendine özgü bilgisi olan alt kümeleri belirlemek</td><td>Ortak noktaları yeni bir üst türde toplamak</td></tr>
+<tr><td><b>Örnek</b></td><td>KİŞİ → ÖĞRENCİ, ÖĞRETİM_ELEMANI</td><td>OTOMOBİL + KAMYON → TAŞIT</td></tr>
+</table>
+<p class="kucuk">İkisi de aynı diyagramı üretir; fark yalnız düşünme yönündedir.</p>
+
+<h3>4.3 Kısıtlar: ayrıklık ve tamlık</h3>
+<div class="iki">
+<div class="kutu tanim" style="margin:0"><b>Ayrıklık kısıtı (disjointness):</b> bir örnek en çok bir alt türde mi?<br><b>d = ayrık (disjoint):</b> en çok bir alt türde.<br><b>o = örtüşen (overlapping):</b> aynı anda birden çok alt türde olabilir.<br>→ <b>Dairenin içindeki harf</b>.</div>
+<div class="kutu tanim" style="margin:0"><b>Tamlık kısıtı (completeness):</b> her örnek en az bir alt türde olmak zorunda mı?<br><b>Tam (total):</b> evet → üst türden daireye <b>çift çizgi</b>.<br><b>Kısmi (partial):</b> bazıları hiçbir alt türde olmayabilir → <b>tek çizgi</b>.</div>
+</div>
+<table style="margin-top:8px">
+<tr><th></th><th>Ayrık (d)</th><th>Örtüşen (o)</th></tr>
+<tr><td><b>Tam</b> (çift çizgi)</td><td>ÖĞRENCİ → LİSANS / LİSANSÜSTÜ</td><td>KİŞİ → ÖĞRENCİ / PERSONEL (herkes en az birinde, ikisinde de olabilir)</td></tr>
+<tr><td><b>Kısmi</b> (tek çizgi)</td><td>TAŞIT → OTOMOBİL / KAMYON (motosiklet hiçbirinde değil)</td><td>KİŞİ → ÖĞRENCİ / ÖĞRETİM_ELEMANI (diyagramdaki)</td></tr>
+</table>
+<p class="kucuk">Dört birleşimin dördü de mümkündür; her karar bir iş kuralına dayanır. <b>Silme</b> alt türlere yayılır; tam özelleşmede <b>ekleme</b> en az bir alt türe yapılmalıdır.</p>
+<ul>
+<li><b>Yüklem tanımlı (predicate-defined) özelleşme:</b> alt türü üst türdeki bir niteliğin değeri belirler; o niteliğe <b>ayırt edici nitelik (defining attribute)</b> denir (ör. <code>tur = 'L'</code> → LİSANS). Tek bir ayırt edici nitelikle tanımlanan özelleşme doğal olarak <b>ayrıktır</b>.</li>
+<li><b>Kullanıcı tanımlı (user-defined):</b> alt türü kaydı yapan kişinin kararı belirler (derste KİŞİ özelleşmesi böyledir).</li>
+<li><b>Hiyerarşi:</b> her alt türün tek üst türü var. <b>Kafes (lattice):</b> bir alt türün birden çok üst türü var (paylaşılan alt tür) → diyagramda ARAŞTIRMA_GÖREVLİSİ hem ÖĞRETİM_ELEMANI hem LİSANSÜSTÜ'nün alt türü.</li>
+<li><b>Kaz ayağında EER:</b> her alt tür PK'siz ayrı kutu, üst türe düz birebir çizgiyle bağlanır (üst tür yanında <b>||</b>, alt tür yanında <b>o|</b>). d/o, tamlık ve ayırt edici nitelik <b>not</b> olarak yazılır.</li>
+</ul>
+
+<h3>4.4 Üniversite EER diyagramı — okuma rehberi</h3>
+<div class="sekil"><img src="../41c61bd8-a749-4d73-87a3-bffc9f745184.png" alt="Üniversite EER diyagramı"><div class="alt">Dönem boyunca kurulan üniversite modeli (Chen + EER). Finalde benzeri bir diyagram yorumlatılabilir.</div></div>
+<table>
+<tr><th>Diyagramda gördüğün</th><th>Ne anlama geliyor?</th></tr>
+<tr><td>KİŞİ → <b>o</b> → ÖĞRENCİ, ÖĞRETİM_ELEMANI (tek çizgi)</td><td><b>Örtüşen + kısmi</b> özelleşme: bir kişi hem öğrenci hem öğretim elemanı olabilir; ikisi de olmayabilir.</td></tr>
+<tr><td>ÖĞRENCİ ⇒ <b>d</b> → LİSANS, LİSANSÜSTÜ (çift çizgi)</td><td><b>Ayrık + tam</b>: her öğrenci ya lisans ya lisansüstü, mutlaka birinde.</td></tr>
+<tr><td>ARAŞTIRMA_GÖREVLİSİ iki üst türe bağlı</td><td><b>Kafes</b> (paylaşılan alt tür): hem öğretim elemanı hem lisansüstü öğrenci.</td></tr>
+<tr><td>Telefon çift elips, Yaş ve GNO kesikli, Ad Soyad → Ad, Soyad</td><td>Çok değerli · türetilmiş · bileşik nitelik.</td></tr>
+<tr><td>DERS_AÇILIŞI çift dikdörtgen; AÇILIR ve DÖNEMİNDE çift eşkenar dörtgen; Şube No kesik altı çizili</td><td>İki sahipli <b>zayıf varlık</b>: kimlik = ders + dönem + şube.</td></tr>
+<tr><td>DEĞERLENDİRME – SAHİPTİR – DERS_AÇILIŞI, Sıra kesik altı çizili</td><td>Sahibi de zayıf olan zayıf varlık: kimlik = açılış + sıra.</td></tr>
+<tr><td>KAYIT (M:N) + Kayıt Tarihi, Başarı Notu</td><td>Çoka çok ilişki ve <b>ilişki nitelikleri</b>.</td></tr>
+<tr><td>ÖN KOŞUL (M:N, roller “ön koşul”, “sonraki”)</td><td><b>Özyinelemeli</b> ilişki; roller zorunlu.</td></tr>
+<tr><td>DANIŞMANLIK 1:N (danışman / danışılan)</td><td>Bir öğretim elemanı N öğrenciye danışman; her öğrencinin en çok 1 danışmanı.</td></tr>
+<tr><td>ÇALIŞIR ve SUNAR'da çift çizgi</td><td>Her öğretim elemanı bir bölümde çalışmak, her ders bir bölümce sunulmak <b>zorunda</b> (tam katılım).</td></tr>
+</table>
+</section>
+
+<!-- ============================ HAFTA 5 ============================ -->
+<section class="hafta" id="h5">
+<div class="hafta-ust"><span>Hafta 5</span><span><span class="etiket final">FİNAL ★</span></span></div>
+<h2>İlişkisel model ve ER'den tabloya dönüşüm</h2>
+
+<h3>5.1 İlişkisel modelin dili</h3>
+<table>
+<tr><th>Resmî terim</th><th>Günlük karşılığı</th><th>Açıklama</th></tr>
+<tr><td><b>İlişki (relation)</b></td><td>Tablo</td><td>Aynı nitelikleri taşıyan satırların kümesi; ilişkisel modelin <b>tek yapısı</b></td></tr>
+<tr><td><b>Demet (tuple)</b></td><td>Satır</td><td>Bir kayıt</td></tr>
+<tr><td><b>Nitelik (attribute)</b></td><td>Sütun</td><td>Bir özellik</td></tr>
+<tr><td><b>Değer alanı (domain)</b></td><td>—</td><td>Bir niteliğin anlamlı değerlerinin kümesi (veri türünden dardır)</td></tr>
+<tr><td><b>İlişki şeması</b></td><td>Tablo tanımı</td><td><code>Ogrenci(ogrenci_id, ogrenci_no, kayit_yili, bolum_id)</code></td></tr>
+<tr><td><b>İlişki örneği</b></td><td>O anki satırlar</td><td>Her kayıtla değişir</td></tr>
+<tr><td><b>Derece (degree)</b></td><td>Sütun sayısı</td><td><b>Şemaya</b> aittir</td></tr>
+<tr><td><b>Kardinalite</b></td><td>Satır sayısı</td><td><b>Örneğe</b> aittir</td></tr>
+</table>
+<div class="kutu dikkat">Tablonun <b>kardinalitesi</b> (satır sayısı) ile ER'deki <b>kardinalite oranı</b> (1:N) farklı şeylerdir. ER'deki “ilişki” (relationship) ile ilişkisel modeldeki “ilişki” (relation = tablo) de farklıdır.</div>
+<h4>Bir ilişkinin 4 özelliği</h4>
+<ol>
+<li>Satırların <b>sırası yoktur</b>.</li>
+<li>Sütunlar <b>adlarıyla</b> tanınır; sıraları anlam taşımaz.</li>
+<li>Her hücrede <b>tek (atomik) değer</b> bulunur.</li>
+<li>Aynı satır <b>iki kez bulunmaz</b>.</li>
+</ol>
+<div class="kutu tanim"><b>NULL:</b> bir değer <b>değildir</b>; değerin <b>bilinmediğini</b>, <b>henüz girilmediğini</b> ya da o satır için <b>anlamsız</b> olduğunu gösteren <b>işarettir</b>. 0 (sıfır) da '' (boş metin) de değildir. Bu yüzden <code>= NULL</code> ile aranmaz, <code>IS NULL</code> ile aranır; NULL ile yapılan her karşılaştırmanın sonucu <b>UNKNOWN</b>'dır.</div>
+
+<h3>5.2 Anahtarlar</h3>
+<table>
+<tr><th>Anahtar</th><th>Tanım</th><th>Örnek</th></tr>
+<tr><td><b>Süper anahtar</b></td><td>Satırları benzersiz ayıran herhangi bir nitelik kümesi (fazlalık olabilir)</td><td>{ogrenci_no, ad}</td></tr>
+<tr><td><b>Aday anahtar</b></td><td><b>Benzersiz + minimal</b> (bir parçası atılırsa benzersizlik bozulur)</td><td>ogrenci_id, ogrenci_no</td></tr>
+<tr><td><b>Birincil anahtar (PK)</b></td><td>Adaylardan seçilen; ötekiler <b>UQ</b> (UNIQUE) ile korunur</td><td>ogrenci_id</td></tr>
+<tr><td><b>Bileşik anahtar</b></td><td>Birden çok sütundan oluşur; parçaların tek başına benzersiz olması gerekmez, benzersizlik <b>birleşime</b> aittir</td><td>(ders_id, donem_id, sube_no)</td></tr>
+<tr><td><b>Doğal / yapay anahtar</b></td><td>Doğal: kurumun anlamlı değeri · Yapay: sistemin verdiği numara (yapay konunca doğal aday UQ olarak kalır)</td><td>ogrenci_no / ogrenci_id</td></tr>
+<tr><td><b>Yabancı anahtar (FK)</b></td><td>Bir sütunun (ya da sütun birleşiminin) başka bir tablonun <b>aday anahtarına başvurması</b>. Değerleri tekrar edebilir; bağı <b>“çok” taraf</b> taşır</td><td>ogrenci.bolum_id → bolum</td></tr>
+</table>
+<p><b>Asal nitelik:</b> en az bir aday anahtarda bulunan nitelik (normalizasyonda önemli). Anahtar <b>veriye değil kurala</b> bakılarak seçilir.</p>
+
+<h3>5.3 Dört bütünlük kuralı</h3>
+<table>
+<tr><th>Kural</th><th>Ne ister?</th><th>Reddedilen örnek</th></tr>
+<tr><td><b>Değer alanı bütünlüğü</b></td><td>Her değer sütunun değer alanından (izin varsa NULL)</td><td>Kontenjanı 0 olan açılış</td></tr>
+<tr><td><b>Anahtar kısıtı</b></td><td>Hiçbir aday anahtar değeri iki satırda tekrar etmez</td><td>Kodu VT1 olan ikinci ders</td></tr>
+<tr><td><b>Varlık bütünlüğü</b></td><td><b>PK'nin hiçbir parçası NULL olamaz</b></td><td>Kimliği boş açılış</td></tr>
+<tr><td><b>Başvuru bütünlüğü</b></td><td>FK ya NULL'dır ya da ana tabloda <b>var olan</b> bir anahtara eşittir</td><td>Var olmayan bölüm 9'a bağlanan ders</td></tr>
+</table>
+<p class="kucuk">Ayrıca: <b>alan kuralları (A1–A7)</b> tek satıra bakılarak denetlenir (ör. AKTS &gt; 0) · <b>genel kısıtlar (İ1–İ4)</b> şemanın denetleyemediği iş kurallarıdır (kontenjan, ön koşul).</p>
+
+<h3>5.4 ER/EER → tablo: 8 adım</h3>
+<table>
+<tr><th class="c">Adım</th><th>ER öğesi</th><th>Tabloya nasıl iner?</th></tr>
+<tr><td class="c">1</td><td><b>Güçlü varlık</b></td><td>Kendi tablosu. Basit nitelik → sütun; bileşik → <b>yalnız parçaları</b>; türetilmiş → <b>saklanmaz</b>. Bir aday PK, ötekiler UQ.</td></tr>
+<tr><td class="c">2</td><td><b>Zayıf varlık</b></td><td>Kendi tablosu + sahiplerin PK'leri FK olarak. <b>PK = sahiplerin anahtarları + kısmi anahtar.</b></td></tr>
+<tr><td class="c">3</td><td><b>1:1 ilişki</b></td><td>3 yol: <b>yabancı anahtar</b> (FK tam katılımlı tarafa gider ve <b>UQ</b> alır) · <b>birleştirme</b> (iki taraf da tamsa tek tablo) · <b>ilişki tablosu</b>.</td></tr>
+<tr><td class="c">4</td><td><b>1:N ilişki</b></td><td>“Bir” tarafın PK'si <b>“çok” tarafa FK</b> olur; ilişki nitelikleri de oraya. Çok taraf tam katılımlıysa FK <b>NOT NULL</b>.</td></tr>
+<tr><td class="c">5</td><td><b>M:N ilişki</b></td><td>Yeni <b>ara tablo</b> (junction): iki tarafın PK'leri FK; <b>PK = ikisinin birleşimi</b>; ilişki nitelikleri burada (ör. kayit: ogrenci_id, acma_id, basari_notu).</td></tr>
+<tr><td class="c">6</td><td><b>Çok değerli nitelik</b></td><td>Yeni tablo: sahibin PK'si (FK) + değer; <b>PK = ikisinin birleşimi</b> (uye_telefon(uye_no, telefon)).</td></tr>
+<tr><td class="c">7</td><td><b>n-li (üçlü) ilişki</b></td><td>Yeni ilişki tablosu: bütün katılanların PK'leri FK + ilişki nitelikleri; PK genelde FK'lerin birleşimi.</td></tr>
+<tr><td class="c">8</td><td><b>Özelleşme</b></td><td>4 seçenek (aşağıda).</td></tr>
+</table>
+<table>
+<tr><th>Seçenek</th><th>Yapı</th><th>Ne zaman?</th></tr>
+<tr><td><b>8A</b></td><td>Üst tür tablosu + her alt tür için tablo (alt tablonun PK'si = üst PK, aynı zamanda FK)</td><td>Her durumda çalışır (derste KİŞİ–ÖĞRENCİ–ÖĞRETİM_ELEMANI)</td></tr>
+<tr><td><b>8B</b></td><td>Yalnız alt tür tabloları; üst niteliklerin kopyası her birinde</td><td>Yalnız <b>tam</b> özelleşmede</td></tr>
+<tr><td><b>8C</b></td><td>Tek tablo + <b>tür sütunu</b></td><td><b>Ayrık</b> özelleşme (NULL bedeli var)</td></tr>
+<tr><td><b>8D</b></td><td>Tek tablo + her alt tür için <b>bayrak</b> sütunu</td><td><b>Örtüşen</b> özelleşme</td></tr>
+</table>
+<div class="kutu ipucu">Özet: <b>varlık → tablo · 1:N → FK “çok” tarafa · M:N → ara tablo · çok değerli → kendi tablosu · üçlü → ilişki tablosu · zayıf → sahip PK + kısmi anahtar.</b> Seçimi özelleşmenin kısıtları, NULL bedeli ve alt türe özgü ilişkiler belirler.</div>
+</section>
+
+<!-- ============================ HAFTA 6-7 ============================ -->
+<section class="hafta" id="h6">
+<div class="hafta-ust"><span>Hafta 6–7 (Final 1. hafta)</span><span><span class="etiket final">FİNAL ★★★ KESİN ÇIKACAK</span></span></div>
+<h2>İşlevsel bağımlılık ve normalizasyon</h2>
+
+<h3>6.1 Artıklık ve anomaliler</h3>
+<div class="kutu tanim"><b>Artıklık (redundancy):</b> aynı olgunun veri tabanında birden çok yerde saklanması. (Olgu = tek bilgi: “U0001'in adı Elif Arslan.”)<br><b>Anomali:</b> tablonun yapısı yüzünden bir güncelleme, ekleme ya da silmenin istenmeyen sonuç doğurması.</div>
+<p>Aşağıdaki <b>tek tablolu kayıt dökümü</b> üzerinden düşün:</p>
+<table>
+<tr><th>ogrenci_no</th><th>ad</th><th>bolum_kodu</th><th>bolum_adi</th><th>ders_kodu</th><th>ders_adi</th><th>akts</th><th>not</th></tr>
+<tr><td>2026001</td><td>Elif</td><td>BLS</td><td>Bilişim</td><td>VT1</td><td>Veri Tabanı I</td><td>5</td><td>85</td></tr>
+<tr><td>2026001</td><td>Elif</td><td>BLS</td><td>Bilişim</td><td>NTP1</td><td>Nesne Tab. Prog.</td><td>5</td><td>70</td></tr>
+<tr><td>2026002</td><td>Can</td><td>BLS</td><td>Bilişim</td><td>VT1</td><td>Veri Tabanı I</td><td>5</td><td>60</td></tr>
+<tr><td>2026004</td><td>Ece</td><td>MAT</td><td>Matematik</td><td>AN1</td><td>Analiz I</td><td>6</td><td>90</td></tr>
+</table>
+<table>
+<tr><th>Anomali</th><th>Tanım</th><th>Tablodaki örnek</th></tr>
+<tr><td><b>Güncelleme</b></td><td>Aynı olgunun kopyalarından yalnız bir kısmı değişince tablonun kendisiyle çelişmesi</td><td>Bilişim'in adı 3 satırda; biri değişirse bölümün iki adı olur (kitabın rafı A0 mı, B0 mı?)</td></tr>
+<tr><td><b>Ekleme</b></td><td>Bir olguyu kaydetmek için başka bir olgunun beklenmesi ya da uydurulması</td><td>Hiç öğrencisi olmayan yeni bölüm eklenemez</td></tr>
+<tr><td><b>Silme</b></td><td>Bir olgu silinirken saklanması gereken başka bir olgunun da kaybolması</td><td>Ece'nin tek kaydı silinirse “AN1 = Analiz I, 6 AKTS” bilgisi de gider</td></tr>
+</table>
+<div class="kutu ipucu"><b>Ortak neden:</b> tek bir tablonun <b>birden çok olguya</b> ait bilgi taşıması. Başvuru değerlerinin (FK) tekrarı zararsızdır; sorun <b>açıklayıcı bilginin</b> (bolum_adi) çoğaltılmasıdır.</div>
+
+<h3>6.2 İşlevsel bağımlılık (FD)</h3>
+<div class="kutu tanim"><b>X → Y:</b> X'te aynı değeri taşıyan her iki satırın Y'de de aynı değeri taşıması kuralı. “<b>X, Y'yi belirler</b>” diye okunur. X = <b>belirleyen (determinant)</b>, Y = <b>bağımlı (dependent)</b>. Kural yalnız bugünkü satırlar için değil, yazılabilecek <b>her geçerli satır</b> için geçerli olmalı.</div>
+<ul>
+<li>Bağımlılık <b>verinin değil kurumun kuralına</b> bakılarak yazılır. Veri bir bağımlılığı yalnız <b>çürütebilir</b>, kanıtlayamaz.</li>
+<li><b>Önemsiz (trivial) bağımlılık:</b> sağ taraf sol tarafın içinde: {ogrenci_no, ders_kodu} → ogrenci_no.</li>
+<li>Örnekteki FD'ler: <code>ogrenci_no → ad, bolum_kodu</code> · <code>bolum_kodu → bolum_adi</code> · <code>ders_kodu → ders_adi, akts</code> · <code>{ogrenci_no, ders_kodu} → not</code></li>
+</ul>
+<h4>Armstrong'un 3 kuralı (yeni FD türetmek için)</h4>
+<table>
+<tr><th>Kural</th><th>İfade</th></tr>
+<tr><td><b>Yansıma</b> (reflexivity)</td><td>Y ⊆ X ise X → Y (önemsiz bağımlılıkların kaynağı)</td></tr>
+<tr><td><b>Artırma</b> (augmentation)</td><td>X → Y ise XZ → YZ</td></tr>
+<tr><td><b>Geçişlilik</b> (transitivity)</td><td>X → Y ve Y → Z ise X → Z</td></tr>
+</table>
+<p><b>Kapanış (X⁺):</b> X'ten kurallarla ulaşılabilen bütün nitelikler. X⁺ bütün sütunları kapsıyorsa X bir <b>süper anahtardır</b>.<br>
+<b>Aday anahtar bulma:</b> yalnız solda görülen ve hiçbir tarafta görülmeyen nitelikler <b>her</b> aday anahtarda bulunur; yalnız sağda görülenler <b>hiçbirinde</b> bulunmaz. Adayları bu ayrımla kur, kapanışla sına.</p>
+
+<h3>6.3 Normal formlar</h3>
+<div class="akis"><span>Döküm (tek tablo)</span><i>→</i><span>1NF · hücreler atomik</span><i>→</i><span>2NF · kısmi bağımlılık yok</span><i>→</i><span>3NF · geçişli bağımlılık yok</span><i>→</i><span>BCNF · her belirleyen süper anahtar</span></div>
+<table>
+<tr><th>Form</th><th>Koşul</th><th>Neyi giderir?</th></tr>
+<tr><td><b>1NF</b></td><td>Her hücre <b>tek ve bölünmez (atomik)</b>; tekrarlanan sütun grubu yok (yazar1, yazar2 …)</td><td>Hücre düzenini düzeltir, <b>tekrarı azaltmaz</b></td></tr>
+<tr><td><b>2NF</b></td><td>1NF + <b>kısmi bağımlılık yok</b> (bütün aday anahtarlara göre)</td><td>Anahtarın bir parçasına bağlı bilgi</td></tr>
+<tr><td><b>3NF</b></td><td>2NF + <b>geçişli bağımlılık yok</b>. Genel tanım: her X → A için X süper anahtar <b>ya da</b> A asal</td><td>Anahtar olmayan nitelik üzerinden bağlı bilgi</td></tr>
+<tr><td><b>BCNF</b></td><td>Her önemsiz olmayan X → A için X <b>süper anahtar</b> (3NF'in “A asal” istisnası yok)</td><td>Kalan son anomaliler</td></tr>
+</table>
+<div class="iki">
+<div class="kutu tanim" style="margin:0"><b>Kısmi bağımlılık (partial):</b> anahtar birden çok sütunluyken, asal olmayan bir sütunun anahtarın <b>yalnız bir parçasına</b> bağlı olması.<br><code>{ogrenci_no, ders_kodu}</code> anahtar; <code>ders_kodu → ders_adi</code> ⇒ kısmi.</div>
+<div class="kutu tanim" style="margin:0"><b>Geçişli bağımlılık (transitive):</b> anahtar olmayan Z'nin anahtara, anahtar olmayan Y <b>üzerinden</b> bağlı olması: <b>ANAHTAR → Y → Z</b>.<br><code>ogrenci_no → bolum_kodu → bolum_adi</code></div>
+</div>
+<div class="kutu dikkat">Tek sütunlu anahtarı olan tablo <b>kendiliğinden 2NF'tedir</b> (kısmi bağımlılık için anahtarın parçası gerekir) ama yine de <b>3NF'te olmayabilir</b>: öğrenci tablosunda Bilişim'in adı hâlâ tekrar ediyorsa sebep geçişli bağımlılıktır.</div>
+
+<h3>6.4 Adım adım çözümlü örnek (sınav formatı)</h3>
+<p><b>Başlangıç:</b> <code>DOKUM(ogrenci_no, ad, bolum_kodu, bolum_adi, ders_kodu, ders_adi, akts, not)</code> · Anahtar: <b>{ogrenci_no, ders_kodu}</b></p>
+<p><b>1NF:</b> Bir hücrede “VT1, NTP1” gibi liste olsaydı her ders ayrı satıra bölünürdü. Yukarıdaki tablo zaten 1NF.</p>
+<p><b>2NF — kısmi bağımlılıkları ayır:</b> her kısmi belirleyen için bir tablo kurulur; belirleyen o tablonun anahtarı olur, ona bağlı sütunlar onunla taşınır; belirleyen eski tabloda da kalır (FK); eski tabloda anahtar ve anahtarın <b>tamamına</b> bağlı sütunlar kalır.</p>
+<pre>OGRENCI(<u>ogrenci_no</u>, ad, bolum_kodu, bolum_adi)     <span class="y">← ogrenci_no → ...</span>
+DERS(<u>ders_kodu</u>, ders_adi, akts)                     <span class="y">← ders_kodu → ...</span>
+KAYIT(<u>ogrenci_no, ders_kodu</u>, not)                     <span class="y">← tam anahtara bağlı</span></pre>
+<p><b>3NF — geçişli bağımlılığı ayır:</b> OGRENCI'de <code>ogrenci_no → bolum_kodu → bolum_adi</code> var. Belirleyen (bolum_kodu) yeni tablonun anahtarı olur ve özgün tabloda kalır.</p>
+<pre>OGRENCI(<u>ogrenci_no</u>, ad, bolum_kodu)    BOLUM(<u>bolum_kodu</u>, bolum_adi)
+DERS(<u>ders_kodu</u>, ders_adi, akts)         KAYIT(<u>ogrenci_no, ders_kodu</u>, not)</pre>
+<p>Sonuç: 4 tablo, her olgu tek yerde. Bilişim'in adı artık <b>bir</b> satırda.</p>
+<div class="kutu ipucu">Hap kural (“anahtar, bütün anahtar, anahtardan başka hiçbir şey”): her sütun <b>anahtara</b> bağlı olmalı (1NF), <b>anahtarın tamamına</b> bağlı olmalı (2NF), <b>anahtardan başka hiçbir şeye</b> bağlı olmamalı (3NF).</div>
+
+<h3>6.5 Kayıpsız ayrıştırma, BCNF, kesinleşme (7. hafta)</h3>
+<ul>
+<li><b>Doğal birleştirme:</b> ortak sütunlarda aynı değeri taşıyan satırları tek satırda birleştirir.</li>
+<li><b>Kayıpsız ayrıştırma:</b> parçaların doğal birleştirmesi özgün satırları <b>eksiksiz ve fazlasız</b> veriyorsa. İkili ayrıştırma, <b>ortak nitelik parçalardan birinin süper anahtarıysa</b> kayıpsızdır → belirleyeni iki parçada da bırakan 2NF/3NF ayrıştırmaları bu yüzden kayıpsızdır. Gerekçesiz bölme <b>sahte satır</b> üretir.</li>
+<li><b>Bağımlılık koruma:</b> her FD tek bir parçada denetlenebiliyor mu?</li>
+</ul>
+<table>
+<tr><th></th><th>3NF</th><th>BCNF</th></tr>
+<tr><td>Koşul</td><td>Belirleyen süper anahtar <b>ya da</b> bağımlı asal</td><td>Belirleyen <b>her zaman</b> süper anahtar</td></tr>
+<tr><td>Kayıpsız ayrıştırma</td><td>Her zaman mümkün</td><td>Her zaman mümkün</td></tr>
+<tr><td>Bağımlılık koruma</td><td><b>Her zaman</b> mümkün</td><td>Bazen <b>korunamaz</b></td></tr>
+</table>
+<p>Hedef <b>BCNF</b>; bağımlılık kaybolacaksa 3NF'te durulur ve belgelenir. <b>Denormalizasyon</b> ölçülmüş, bilinçli ve belgelenmiş olmalı (tarihsel değerler, ör. o günkü ücret, çoğaltma sayılmaz). Şema bir <b>veri sözlüğüyle</b> kesinleşir: satır anlamları, anahtarlar, alan kuralları (A1–A7), genel kısıtlar (İ1–İ4).</p>
+</section>
+
+<!-- ============================ HAFTA 8 ============================ -->
+<section class="hafta" id="h8">
+<div class="hafta-ust"><span>Hafta 8</span><span><span class="etiket vize">VİZE</span><span class="etiket final">FİNAL ★</span></span></div>
+<h2>SQL'e giriş ve ilk sorgular</h2>
+<p><b>SQL bildirimseldir:</b> ne istediğini söylersin, yolu VTYS seçer. Komut istemcide (DataGrip) yazılır, bağlantı üzerinden sunucuya (MySQL 8.4) gider; veri sunucuda durur.</p>
+<h3>8.1 Yazım kuralları ve keşif komutları</h3>
+<ul>
+<li>Her komut <b><code>;</code></b> ile biter. SQL sözcükleri BÜYÜK, kendi adlarımız küçük yazılır (gelenek).</li>
+<li>Metin ve tarih <b>tek tırnakla</b>: <code>'VT1'</code>, <code>'2026-09-15'</code> (tarih biçimi <b>'YYYY-AA-GG'</b>). Tırnaksız metin <b>sütun adı</b> sanılır.</li>
+</ul>
+<table>
+<tr><th>Komut</th><th>Ne yapar?</th></tr>
+<tr><td><code>USE vt1;</code></td><td>Çalışılacak veri tabanını seçer</td></tr>
+<tr><td><code>SHOW TABLES;</code></td><td>Veri tabanındaki tabloları listeler</td></tr>
+<tr><td><code>DESCRIBE ogrenci;</code></td><td>Tablonun sütunlarını gösterir: ad, tür, boş kalabilir mi (Null), anahtar (<b>PRI</b> birincil, <b>UNI</b> benzersiz, <b>MUL</b> FK/indeks)</td></tr>
+</table>
+<div class="kutu ipucu">USE, SHOW TABLES ve DESCRIBE notta “sınavda sorulabilir” diye işaretli. Üçünü ve çıktılarını ezberle.</div>
+<h3>8.2 Temel veri türleri</h3>
+<table>
+<tr><th>Tür</th><th>Ne için?</th><th>Örnek</th></tr>
+<tr><td><code>INT</code>, <code>SMALLINT</code>, <code>TINYINT</code></td><td>Tam sayı</td><td>ogrenci_id, kayit_yili, akts</td></tr>
+<tr><td><code>CHAR(n)</code></td><td>Sabit uzunluk metin</td><td>ogrenci_no CHAR(7)</td></tr>
+<tr><td><code>VARCHAR(n)</code></td><td>Değişken uzunluk metin</td><td>ders_adi VARCHAR(80)</td></tr>
+<tr><td><code>DATE</code></td><td>Tarih</td><td>'2026-09-15'</td></tr>
+<tr><td><code>DECIMAL(p,s)</code></td><td>Kesin ondalık (para, not)</td><td>DECIMAL(8,2): 8 basamak, 2'si kesir</td></tr>
+</table>
+<h3>8.3 SELECT · WHERE · ORDER BY</h3>
+<pre>SELECT ders_kodu, ders_adi AS ad      <span class="y">-- AS: takma ad (sütuna kısa/okunur ad)</span>
+FROM   ders
+WHERE  akts &gt;= 5 AND bolum_id = 1
+ORDER  BY akts DESC, ders_adi;       <span class="y">-- ASC varsayılan</span></pre>
+<ul>
+<li><code>SELECT *</code> = bütün sütunlar. Sorgu veriyi <b>değiştirmez</b>; sonucu da bir <b>tablodur</b>.</li>
+<li>Yazılış sırası: <b>SELECT → FROM → WHERE → ORDER BY</b>.</li>
+</ul>
+<table>
+<tr><th>İşleç</th><th>Anlam</th><th>Örnek</th></tr>
+<tr><td><code>= &lt;&gt; &lt; &lt;= &gt; &gt;=</code></td><td>Karşılaştırma (<code>&lt;&gt;</code> = eşit değil)</td><td><code>WHERE basari_notu &lt;&gt; 50</code></td></tr>
+<tr><td><code>AND / OR / NOT</code></td><td>Mantıksal; <b>AND, OR'dan önce</b> değerlendirilir → parantez kullan</td><td><code>WHERE (a OR b) AND c</code></td></tr>
+<tr><td><code>BETWEEN a AND b</code></td><td>Aralık, <b>uçlar dahil</b></td><td><code>basari_notu BETWEEN 50 AND 70</code></td></tr>
+<tr><td><code>IN (x, y)</code> / <code>NOT IN</code></td><td>Listeden biri / listede olmayan</td><td><code>bolum_id IN (1, 2)</code></td></tr>
+<tr><td><code>LIKE 'kalıp'</code></td><td><b>%</b> = sıfır ya da çok karakter · <b>_</b> = tam bir karakter</td><td><code>ad LIKE 'E%'</code>, <code>kod LIKE 'VT_'</code></td></tr>
+<tr><td><code>IS NULL / IS NOT NULL</code></td><td>Boşluğu sormak</td><td><code>eposta IS NULL</code></td></tr>
+<tr><td><code>ORDER BY … ASC|DESC</code></td><td>Artan (varsayılan) / azalan</td><td><code>ORDER BY basari_notu DESC</code></td></tr>
+</table>
+<div class="kutu dikkat">
+<ul>
+<li><code>WHERE eposta = NULL</code> → hiçbir satır gelmez (sonuç UNKNOWN). Doğrusu <code>IS NULL</code>.</li>
+<li>Kalıpsız LIKE eşitlik gibidir: <code>LIKE 'VT1'</code> = <code>= 'VT1'</code>.</li>
+<li><code>ORDER BY</code> yazılmazsa satır sırası <b>güvence altında değildir</b>.</li>
+<li>Noktalı virgül unutulursa iki komut tek komut sanılır ve hata verir.</li>
+</ul></div>
+<div class="kutu duzelt">Azalan sıralama <b><code>DESC</code></b>'tir (notta “DES” yazıyor). “Artsan” → <b>artan</b> (ASC).</div>
+</section>
+
+<!-- ============================ HAFTA 9 ============================ -->
+<section class="hafta" id="h9">
+<div class="hafta-ust"><span>Hafta 9</span><span><span class="etiket vize">VİZE</span><span class="etiket final">FİNAL ★</span></span></div>
+<h2>SELECT derinleştirme</h2>
+<h3>9.1 İfade ve hesaplanan sütun</h3>
+<div class="kutu tanim"><b>İfade (expression):</b> sütunlardan, sabitlerden ve işleçlerden kurulan, <b>her satır için bir değer</b> üreten yazı. SELECT'e yazılınca <b>hesaplanan sütun</b> olur; tabloda saklanmaz.</div>
+<pre>SELECT ders_kodu, akts * 25 AS en_az_saat FROM ders;</pre>
+<table>
+<tr><th>Fonksiyon</th><th>İş</th></tr>
+<tr><td><code>CONCAT(a, b, …)</code></td><td>Metinleri birleştirir: <code>CONCAT(ad, ' ', soyad)</code></td></tr>
+<tr><td><code>UPPER / LOWER</code></td><td>Büyük / küçük harfe çevirir</td></tr>
+<tr><td><code>CHAR_LENGTH(x)</code></td><td>Karakter sayısı</td></tr>
+<tr><td><code>YEAR(t) / MONTH(t)</code></td><td>Tarihin yılı / ayı</td></tr>
+<tr><td><code>DATEDIFF(son, ilk)</code></td><td><b>Gün farkı</b> (son − ilk) ← sınav işaretli</td></tr>
+<tr><td><code>ROUND(x, n)</code></td><td>n basamağa yuvarlar</td></tr>
+<tr><td><code>COALESCE(a, b)</code></td><td>İlk NULL olmayan değeri verir</td></tr>
+</table>
+<pre>SELECT donem_kodu, DATEDIFF(bitis, baslangic) AS gun_sayisi FROM donem;</pre>
+
+<h3>9.2 Mantıksal yürütme sırası</h3>
+<p>Sorgu <b>yazıldığı sırayla değil</b> şu sırayla çalışır:</p>
+<div class="akis"><span>FROM</span><i>→</i><span>WHERE</span><i>→</i><span>SELECT (+ AS)</span><i>→</i><span>DISTINCT</span><i>→</i><span>ORDER BY</span><i>→</i><span>LIMIT</span></div>
+<ol>
+<li><b>FROM:</b> hangi tablodan okunacağı.</li>
+<li><b>WHERE:</b> satırları tek tek sınar, koşulu sağlayanları ayırır.</li>
+<li><b>SELECT:</b> kalan satırlar için sütunları/ifadeleri hesaplar, takma adları verir.</li>
+<li><b>ORDER BY:</b> hazır sonucu sıralar; <b>LIMIT</b> keser.</li>
+</ol>
+<div class="kutu dikkat"><b>Takma ad koşulda (WHERE) neden yok?</b> Çünkü WHERE, SELECT'ten <b>önce</b> çalışır; takma ad henüz yoktur → <b>hata 1054</b> (Unknown column). ORDER BY ise SELECT'ten <b>sonra</b> çalıştığı için takma adı kullanabilir.</div>
+
+<h3>9.3 CASE ifadesi</h3>
+<pre>SELECT ogrenci_id, basari_notu,
+  CASE
+    WHEN basari_notu &gt;= 85 THEN 'Pekiyi'
+    WHEN basari_notu &gt;= 50 THEN 'Geçti'
+    ELSE 'Kaldı'
+  END AS durum
+FROM kayit;</pre>
+<p>Dallar <b>yukarıdan aşağı</b> sınanır, koşulu doğru olan <b>ilk dalın</b> değeri seçilir. Hiçbiri doğru değilse ELSE; <b>ELSE yazılmamışsa NULL</b>. (Not NULL ise hiçbir WHEN doğru olmaz → ELSE'e düşer: “Kaldı” yanlış olur! NULL'ı ayrı dalda sor: <code>WHEN basari_notu IS NULL THEN 'Girilmedi'</code>.)</p>
+
+<h3>9.4 NULL, üç değerli mantık, DISTINCT, LIMIT</h3>
+<ul>
+<li>İfadede NULL varsa sonuç <b>NULL</b>: <code>basari_notu + 5</code> → NULL.</li>
+<li><b>Üç değerli mantık:</b> TRUE / FALSE / <b>UNKNOWN</b>. NULL ile karşılaştırma UNKNOWN'dır; <code>NOT UNKNOWN</code> yine UNKNOWN. WHERE ve CASE yalnız TRUE'yu kabul eder → bilinmeyen satırlar <b>sessizce düşer</b>.</li>
+<li><b>DISTINCT:</b> aynı satırlar bir kez (bir öğrenci birkaç kez kayıtlıysa bir kez gösterilir). <b>Seçilen bütün sütunlara</b> bakar; NULL'lar tek değer sayılır.</li>
+<li><b>LIMIT n:</b> ilk n satır. Ancak belirleyici bir ORDER BY ile anlamlıdır (eşitlikte biri atılabilir).</li>
+<li><b>Karşılaştırma düzeni:</b> <code>utf8mb4_turkish_ci</code> → <i>ci</i> = büyük/küçük harf fark etmez; <b>i–İ ve ı–I ayrı</b> harflerdir.</li>
+<li><b>DECIMAL</b> tam saklar · <b>FLOAT/DOUBLE</b> yaklaşık saklar, eşitlik şaşabilir → para DECIMAL.</li>
+</ul>
+<div class="kutu ipucu">Hesaplanabilen bilgiyi (nottan “Geçti/Kaldı”) saklamak yerine sorguda hesapla → 6. haftanın anomalilerinden korur. Her sorgudan önce beklenen sonucu veriden çıkar, sonra karşılaştır.</div>
+</section>
+
+<!-- ============================ HAFTA 10 ============================ -->
+<section class="hafta" id="h10">
+<div class="hafta-ust"><span>Hafta 10</span><span><span class="etiket vize">VİZE</span><span class="etiket final">FİNAL ★</span></span></div>
+<h2>DML ve kısıtlarla yüzleşme</h2>
+<p><b>DML (veri işleme dili)</b> satırları değiştirir; tablonun <b>yapısı değişmez</b>.</p>
+<table>
+<tr><th>Komut</th><th>Yazılış</th><th>Ne yapar?</th></tr>
+<tr><td><b>INSERT</b></td><td><code>INSERT INTO bolum (bolum_id, bolum_kodu, bolum_adi) VALUES (3, 'ELK', 'Elektrik'), (4, 'MAK', 'Makine');</code></td><td>Yeni satır ekler; değerler sütun listesindeki <b>sırayla</b> eşleşir</td></tr>
+<tr><td><b>UPDATE</b></td><td><code>UPDATE kayit SET basari_notu = 75 WHERE ogrenci_id = 101 AND acma_id = 1001;</code></td><td>WHERE'in seçtiği satırlarda SET'teki sütunları değiştirir</td></tr>
+<tr><td><b>DELETE</b></td><td><code>DELETE FROM kayit WHERE ogrenci_id = 106;</code></td><td>WHERE'in seçtiği satırları siler; tablo ve öteki satırlar kalır</td></tr>
+</table>
+<div class="kutu dikkat"><b>WHERE'siz UPDATE/DELETE bütün tabloyu</b> etkiler ve komut biter bitmez <b>kalıcıdır</b>. Alışkanlık: (1) önce aynı WHERE ile <code>SELECT</code> → hedefi oku; (2) değiştir, sunucunun bildirdiği satır sayısını beklenenle karşılaştır; (3) sonucu yeniden oku. Tek satır için koşulda <b>anahtarın tamamını</b> yaz.</div>
+<p><b>Bağımlılık sırası:</b> ekleme → önce <b>ana</b> (başvurulan) tablo, sonra çocuk · silme → önce <b>çocuk</b>, sonra ana. Sırayı yabancı anahtarlar belirler.</p>
+<h3>10.1 Kısıt ihlalleri (hata kodları)</h3>
+<table>
+<tr><th>Kod</th><th>Neden</th><th>Düzeltme</th></tr>
+<tr><td><b>1062</b></td><td>Yinelenen değer (duplicate entry): PK ya da UNIQUE sütunda var olan değer</td><td>Farklı değer kullan</td></tr>
+<tr><td><b>1048</b></td><td>NOT NULL sütuna NULL yazıldı</td><td>Değeri ver</td></tr>
+<tr><td><b>1364</b></td><td>NOT NULL sütun hiç yazılmadı, varsayılanı yok</td><td>Sütunu listeye ekle</td></tr>
+<tr><td><b>3819</b></td><td>CHECK kuralı çiğnendi (mesaj kısıtın adını verir)</td><td>Kurala uyan değer</td></tr>
+<tr><td><b>1452</b></td><td>Çocuk satır <b>olmayan</b> bir ana satıra başvuruyor (INSERT/UPDATE)</td><td>Önce ana satırı ekle</td></tr>
+<tr><td><b>1451</b></td><td>Ana satır silinemez / anahtarı değişemez, çocuk satırlar ona başvuruyor</td><td>Önce çocukları sil/taşı</td></tr>
+</table>
+<ul>
+<li>Reddedilen komut <b>hiçbir satırı</b> değiştirmez. Çok satırlı komut <b>ya bütünüyle uygulanır ya hiç</b> (komutun bütünlüğü).</li>
+<li>Sunucu yalnız şemadaki kısıtları bilir. <b>Kontenjan, ön koşul</b> gibi tek satıra bakarak denetlenemeyen kurallar şemada yoktur → değişikliği yapan, önce gerekli satırları okuyarak uygular.</li>
+</ul>
+<div class="kutu ipucu">Hata mesajı okuma sırası: <b>kod → kısıtın adı → satır → karar</b>. 1452 = “ana yok”, 1451 = “çocuk var”.</div>
+</section>
+
+<!-- ============================ HAFTA 11 ============================ -->
+<section class="hafta" id="h11">
+<div class="hafta-ust"><span>Hafta 11 (Final 3. hafta)</span><span><span class="etiket final">FİNAL ★★★</span></span></div>
+<h2>DDL ile kendi şemasını kurmak</h2>
+<div class="kutu tanim"><b>DDL (veri tanımlama dili):</b> yapıyı kurar ve değiştirir: <b>CREATE</b> kurar · <b>ALTER</b> değiştirir · <b>DROP</b> kaldırır. (DML ise satırları işler.)</div>
+<h3>11.1 CREATE DATABASE</h3>
+<pre>CREATE DATABASE vt1 CHARACTER SET utf8mb4 COLLATE utf8mb4_turkish_ci;
+USE vt1;
+SET NAMES utf8mb4 COLLATE utf8mb4_turkish_ci;   <span class="y">-- bağlantının düzeni, her oturumda</span></pre>
+<p>Sunucuda yeni ve boş bir veri tabanı kurar. Adından sonra <b>karakter kümesi</b> (utf8mb4) ve <b>karşılaştırma düzeni</b> (collation: turkish_ci) gelir; tablolar ve sütunlar bu ayarı alır.</p>
+
+<h3>11.2 Veri türü seçimi</h3>
+<p>Tür <b>anlamdan</b> seçilir: hesap yapılmayan numara → <b>metin</b> (ogrenci_no CHAR(7)) · para → <b>DECIMAL</b> · tarih → <b>DATE</b>. Türün sınırı iş kuralı değildir; kuralı <b>CHECK</b> korur.</p>
+<table>
+<tr><th>Tam sayı türü</th><th>Boyut</th><th>İşaretli aralık</th><th>UNSIGNED aralık</th></tr>
+<tr><td><code>TINYINT</code></td><td>1 bayt</td><td>−128 … 127</td><td>0 … 255</td></tr>
+<tr><td><code>SMALLINT</code></td><td>2 bayt</td><td>−32 768 … 32 767</td><td>0 … 65 535</td></tr>
+<tr><td><code>INT</code></td><td>4 bayt</td><td>≈ −2,1 milyar … 2,1 milyar</td><td>0 … ≈ 4,29 milyar</td></tr>
+<tr><td><code>BIGINT</code></td><td>8 bayt</td><td>≈ ±9,2 × 10¹⁸</td><td>0 … ≈ 1,8 × 10¹⁹</td></tr>
+</table>
+<div class="kutu duzelt">“uint = unsigned tinyint” değil: <b>UNSIGNED</b> her tam sayı türüne eklenebilen bir <b>niteleyicidir</b> (eksi değerleri kaldırır, üst sınırı ikiye katlar): <code>TINYINT UNSIGNED</code> = 0…255, <code>INT UNSIGNED</code> = 0…4,29 milyar.</div>
+<div class="iki">
+<div>
+<table>
+<tr><th></th><th>DECIMAL(p,s)</th><th>FLOAT/DOUBLE</th></tr>
+<tr><td>Saklama</td><td><b>Tam</b>, yazıldığı gibi</td><td><b>Yaklaşık</b> (ikili kesir; 0,1'i tam tutamaz)</td></tr>
+<tr><td>Kullanım</td><td>Para, ücret, ceza, not</td><td>Ölçüm gibi zaten yaklaşık değerler</td></tr>
+<tr><td>Örnek</td><td>DECIMAL(5,2) en çok <b>999.99</b></td><td>sicaklik FLOAT</td></tr>
+</table>
+</div>
+<div>
+<table>
+<tr><th></th><th>CHAR(n)</th><th>VARCHAR(n)</th></tr>
+<tr><td>Uzunluk</td><td><b>Sabit</b>; kısa değeri boşlukla doldurur, okurken atar</td><td><b>Değişken</b>; olduğu uzunlukta saklar</td></tr>
+<tr><td>Kullanım</td><td>Hep aynı uzunlukta etiket: isbn CHAR(13), uye_no CHAR(5)</td><td>Uzunluğu değişen metin: baslik VARCHAR(100), eposta</td></tr>
+</table>
+</div>
+</div>
+<div class="kutu duzelt">“Hep VARCHAR kullanıyoruz çünkü daha performanslı” tam doğru değil: VARCHAR uzunluğu değişen metinde <b>yer kazandırır</b>; uzunluğu <b>her zaman aynı</b> olan değerde (TC No, ISBN) <b>CHAR</b> doğru seçimdir.</div>
+
+<h3>11.3 CREATE TABLE ve adlı kısıtlar</h3>
+<p>Parantez içinde önce <b>sütunlar</b> (ad, tür, NULL/NOT NULL), sonra <b>kısıtlar</b>; aralarına virgül.</p>
+<pre>CREATE TABLE ders (
+  ders_id    INT          NOT NULL,
+  ders_kodu  VARCHAR(10)  NOT NULL,
+  ders_adi   VARCHAR(80)  NOT NULL,
+  akts       TINYINT      NOT NULL,
+  bolum_id   INT          NOT NULL,
+  CONSTRAINT pk_ders       PRIMARY KEY (ders_id),
+  CONSTRAINT uq_ders_kodu  UNIQUE (ders_kodu),
+  CONSTRAINT ck_ders_akts  CHECK (akts &gt; 0),
+  CONSTRAINT fk_ders_bolum FOREIGN KEY (bolum_id) REFERENCES bolum (bolum_id)
+) ENGINE=InnoDB;</pre>
+<ul>
+<li><b>Adlı kısıt:</b> <code>CONSTRAINT ad …</code>; ön ekler <b>pk_ · uq_ · ck_ · fk_</b>. Ad, hata mesajında görünür (ad verilmezse sunucu kendisi uydurur).</li>
+<li><b>CHECK</b> yalnız <b>aynı satırın</b> sütunlarına bakar; koşulu <b>UNKNOWN</b> (NULL) olan satırı <b>reddetmez</b>. Başka satırları sayan kural (kontenjan) CHECK'e yazılamaz.</li>
+<li><b>DEFAULT</b> yazılmayan sütuna değer koyar · <b>AUTO_INCREMENT</b> sıradaki numarayı verir, silinen numarayı <b>yeniden kullanmaz</b>. İkisi de tekrarı engellemez.</li>
+</ul>
+<h3>11.4 Yabancı anahtar ve başvuru davranışı</h3>
+<pre>CONSTRAINT fk_kayit_ogrenci FOREIGN KEY (ogrenci_id)
+    REFERENCES ogrenci (ogrenci_id)
+    ON DELETE CASCADE ON UPDATE RESTRICT</pre>
+<table>
+<tr><th>Seçenek</th><th>Ana satır silinince/değişince</th></tr>
+<tr><td><i>yazılmazsa</i> (RESTRICT / NO ACTION)</td><td><b>Engelleme</b> → hata 1451</td></tr>
+<tr><td><code>CASCADE</code></td><td>Çocuk satırlar da silinir / güncellenir (zincirleme)</td></tr>
+<tr><td><code>SET NULL</code></td><td>Çocuktaki FK NULL olur (sütun NULL kabul etmeli)</td></tr>
+</table>
+<p>Başvurulan tablo <b>önce</b> kurulur, FK sütunu başvurduğu sütunla <b>aynı türde</b> olur. Tablolar bağımlılık sırasıyla kurulur, <b>tersine</b> kaldırılır.</p>
+<h3>11.5 ALTER, DROP, kontrol</h3>
+<pre>ALTER TABLE ogrenci ADD COLUMN telefon VARCHAR(15) NULL;
+ALTER TABLE ogrenci DROP COLUMN telefon;
+ALTER TABLE ders ADD CONSTRAINT ck_ders_akts2 CHECK (akts &lt;= 30);
+DROP TABLE degerlendirme;      <span class="y">-- geri alınamaz!</span>
+DROP DATABASE vt1_kendi;
+SHOW CREATE TABLE ders;       <span class="y">-- sunucunun sakladığı tam tanım</span></pre>
+<div class="kutu ipucu">“Query OK” yetmez: tanımı <b>SHOW CREATE TABLE</b> ve katalogdan oku, veri sözlüğüyle karşılaştır. Sınavda büyük olasılıkla: bir veri sözlüğünden <b>CREATE TABLE</b> yazdırmak (tür seçimi + PK/UQ/CHECK/FK adlarıyla).</div>
+</section>
+
+<!-- ============================ HAFTA 12 ============================ -->
+<section class="hafta" id="h12">
+<div class="hafta-ust"><span>Hafta 12</span><span><span class="etiket final">FİNAL ★</span></span></div>
+<h2>Birleştirmeler (JOIN)</h2>
+<div class="kutu tanim"><b>Birleştirme:</b> iki tablonun satırlarını bir koşulla eşleştirip tek sonuç satırında yan yana getirir; tablolar değişmez. Koşul <b>ON</b>'dan sonra yazılır, çoğunlukla <b>FK = başvurduğu PK</b>.</div>
+<pre>SELECT o.ogrenci_no, d.ders_adi, k.basari_notu
+FROM kayit AS k
+JOIN ders_acma AS a ON a.acma_id  = k.acma_id     <span class="y">-- ara tablo atlanamaz</span>
+JOIN ders      AS d ON d.ders_id  = a.ders_id
+JOIN ogrenci   AS o ON o.ogrenci_id = k.ogrenci_id;</pre>
+<table>
+<tr><th>Tür</th><th>Sonuç</th></tr>
+<tr><td><b>INNER JOIN</b> (= JOIN)</td><td>Yalnız <b>eşleşen</b> çiftler; eşi olmayan satır <b>sessizce düşer</b></td></tr>
+<tr><td><b>LEFT JOIN</b></td><td>Soldakinin <b>bütün</b> satırları; eşi yoksa sağ taraf NULL</td></tr>
+<tr><td><b>RIGHT JOIN</b></td><td>Sağdakinin bütün satırları (tablolar yer değiştirince LEFT ile aynı)</td></tr>
+<tr><td><b>Öz birleştirme</b> (self-join)</td><td>Aynı tablo iki takma adla, iki rolde: <code>ders AS d JOIN on_kosul … JOIN ders AS p</code></td></tr>
+<tr><td><b>Kartezyen çarpım</b></td><td>Koşul unutulursa her satır her satırla eşleşir (MySQL hata vermez!)</td></tr>
+</table>
+<ul>
+<li><b>Tablo takma adı</b>: <code>FROM kayit AS k</code>, sütun <code>k.acma_id</code>. İki tabloda da olan sütun önek ister, yoksa <b>hata 1052</b> (ambiguous).</li>
+<li><b>Birleştirme yolu:</b> FK zinciri izlenir; kayıttan ders adına <b>açılıştan geçerek</b> ulaşılır.</li>
+<li><b>Satır sayısı:</b> bir satır birden çok satırla eşleşirse sonuçta o kadar kez görünür → raporun <b>birimini</b> yaz; birim öğrenciyse <b>DISTINCT</b>.</li>
+</ul>
+<h4>Eşleşmeyeni bulmak (anti-join)</h4>
+<pre>SELECT o.ogrenci_no
+FROM ogrenci AS o
+LEFT JOIN kayit AS k ON k.ogrenci_id = o.ogrenci_id
+WHERE k.ogrenci_id IS NULL;      <span class="y">-- hiç kaydı olmayan öğrenciler</span></pre>
+<div class="kutu dikkat">Anti-join'de NULL'ı sağ tablonun <b>asla boş olamayacak</b> (zorunlu) bir sütununda sor; <code>basari_notu</code> gibi boş olabilen sütun yanlış sonuç verir. <b>ON</b> eşleşmeyi tanımlar (korunan satır kalır); <b>WHERE</b> birleştirmeden sonra süzer → sağ tablonun sütununa WHERE'de koşul koymak LEFT JOIN'i fiilen INNER'a çevirir.</div>
+</section>
+
+<!-- ============================ HAFTA 13 ============================ -->
+<section class="hafta" id="h13">
+<div class="hafta-ust"><span>Hafta 13</span><span><span class="etiket final">FİNAL ★</span></span></div>
+<h2>Gruplama ve toplama</h2>
+<table>
+<tr><th>Toplama fonksiyonu</th><th>Sonuç</th><th>NULL?</th></tr>
+<tr><td><code>COUNT(*)</code></td><td>Satır sayısı</td><td>NULL'lu satırı da sayar</td></tr>
+<tr><td><code>COUNT(sütun)</code></td><td>Dolu değer sayısı</td><td>NULL'u atlar</td></tr>
+<tr><td><code>COUNT(DISTINCT sütun)</code></td><td>Farklı dolu değer sayısı</td><td>NULL'u atlar</td></tr>
+<tr><td><code>SUM / AVG</code></td><td>Toplam / ortalama</td><td>NULL'u atlar: AVG = toplam / <b>dolu</b> değer sayısı (360 / 5 = 72)</td></tr>
+<tr><td><code>MIN / MAX</code></td><td>En küçük / en büyük</td><td>NULL'u atlar</td></tr>
+</table>
+<p>Hiç satır seçilmezse <b>COUNT 0</b>, ötekiler <b>NULL</b> döndürür. NULL'u 0 saymak (<code>COALESCE(basari_notu, 0)</code>) bilinçli seçilen <b>başka bir sorudur</b>.</p>
+<h3>13.1 GROUP BY ve HAVING</h3>
+<pre>SELECT a.acma_id, a.kontenjan, COUNT(k.ogrenci_id) AS kayitli
+FROM ders_acma AS a
+LEFT JOIN kayit AS k ON k.acma_id = a.acma_id      <span class="y">-- kaydı olmayan açılış da görünsün</span>
+WHERE a.donem_id = 1
+GROUP BY a.acma_id, a.kontenjan
+HAVING COUNT(k.ogrenci_id) = a.kontenjan;          <span class="y">-- dolu açılışlar</span></pre>
+<table>
+<tr><th></th><th>WHERE</th><th>HAVING</th></tr>
+<tr><td>Neyi süzer?</td><td><b>Satırları</b></td><td><b>Grupları</b></td></tr>
+<tr><td>Ne zaman?</td><td>Gruplamadan <b>önce</b></td><td>Gruplamadan <b>sonra</b></td></tr>
+<tr><td>Toplama fonksiyonu?</td><td><b>Yazılamaz</b></td><td>Yazılır (<code>HAVING AVG(basari_notu) &gt; 70</code>)</td></tr>
+</table>
+<div class="akis"><span>FROM</span><i>→</i><span>WHERE</span><i>→</i><span>GROUP BY</span><i>→</i><span>HAVING</span><i>→</i><span>SELECT</span><i>→</i><span>DISTINCT</span><i>→</i><span>ORDER BY</span><i>→</i><span>LIMIT</span></div>
+<div class="kutu dikkat">
+<ul>
+<li>Gruplanmış sorguda gösterilen her sütun ya <b>GROUP BY'da</b>, ya bir <b>toplama fonksiyonunda</b>, ya da gruplanan anahtara işlevsel olarak bağlı olmalı; yoksa <b>hata 1055</b> (ONLY_FULL_GROUP_BY).</li>
+<li>Dış birleştirmeyle sayarken <code>COUNT(*)</code> değil, sağ tablonun <b>zorunlu sütununu</b> say: <code>COUNT(k.ogrenci_id)</code> → boş açılış 0 çıkar (COUNT(*) 1 sayardı).</li>
+<li>Ortalamanın <b>birimi</b>: kayıt notlarının ortalaması ≠ öğrenci ortalamalarının ortalaması.</li>
+</ul></div>
+</section>
+
+<!-- ============================ HAFTA 14 ============================ -->
+<section class="hafta" id="h14">
+<div class="hafta-ust"><span>Hafta 14</span><span><span class="etiket final">FİNAL</span></span></div>
+<h2>Alt sorgular, küme işlemleri, görünüm ve indeks</h2>
+<table>
+<tr><th>Alt sorgu türü</th><th>Döndürdüğü</th><th>Örnek</th></tr>
+<tr><td><b>Skaler</b></td><td>Tek değer (sayı gibi kullanılır). Çok satır → <b>1242</b>; satır yok → NULL</td><td><code>WHERE basari_notu &lt; (SELECT AVG(basari_notu) FROM kayit)</code></td></tr>
+<tr><td><b>IN</b></td><td>Tek sütunluk liste (üyelik)</td><td><code>WHERE ogrenci_id IN (SELECT ogrenci_id FROM kayit)</code></td></tr>
+<tr><td><b>EXISTS</b> (korelasyonlu)</td><td>Satır var mı? (dış sorgunun satırına başvurur)</td><td><code>WHERE EXISTS (SELECT 1 FROM kayit k WHERE k.ogrenci_id = o.ogrenci_id)</code></td></tr>
+<tr><td><b>Türetilmiş tablo</b></td><td>FROM içinde tablo; <b>takma ad zorunlu</b> (yoksa 1248)</td><td><code>FROM (SELECT …) AS ort</code></td></tr>
+</table>
+<div class="kutu dikkat"><b>NOT IN ve NULL:</b> alt sorgunun listesinde tek bir NULL varsa NOT IN <b>bütün sonucu sessizce boşaltır</b>. Yokluk soruluyorsa <b>NOT EXISTS</b> yaz. Elle yazılmış liste (<code>NOT IN (101, 102…)</code>) veri değişince eskir; alt sorgu her çalışmada yeniden hesaplanır.</div>
+<h3>14.1 Küme işlemleri</h3>
+<table>
+<tr><th>İşlem</th><th>Sonuç</th></tr>
+<tr><td><code>UNION</code></td><td>Sonuçları alt alta ekler, tekrarları <b>bir kez</b> bırakır</td></tr>
+<tr><td><code>UNION ALL</code></td><td>Tekrarları <b>korur</b></td></tr>
+<tr><td><code>INTERSECT</code></td><td>İki sonuçta da olanlar</td></tr>
+<tr><td><code>EXCEPT</code></td><td>Birincide olup ikincide olmayanlar</td></tr>
+</table>
+<p class="kucuk">Sütun sayısı ve sırası aynı olmalı (yoksa <b>1222</b>); sütun adları ilk sorgudan gelir; ORDER BY en sona bir kez yazılır.</p>
+<h3>14.2 Görünüm ve indeks</h3>
+<pre>CREATE VIEW v_transkript AS
+  SELECT o.ogrenci_no, d.ders_adi, k.basari_notu
+  FROM kayit k JOIN ders_acma a ON a.acma_id = k.acma_id
+               JOIN ders d ON d.ders_id = a.ders_id
+               JOIN ogrenci o ON o.ogrenci_id = k.ogrenci_id;
+CREATE INDEX ix_kayit_not ON kayit (basari_notu);
+EXPLAIN SELECT * FROM kayit WHERE basari_notu &gt; 80;</pre>
+<ul>
+<li><b>Görünüm (VIEW):</b> sık kullanılan sorguyu adıyla saklar; <b>verinin kopyasını tutmaz</b>, her okunuşta güncel sonucu verir (dış şemanın SQL karşılığı).</li>
+<li><b>İndeks:</b> satıra bütün tabloyu okumadan ulaşmayı sağlar. PK, UNIQUE ve FK için sunucu <b>kendisi kurar</b>. Okumayı hızlandırır, ama <b>yer kaplar</b> ve her yazmaya bedel ekler.</li>
+<li><b>EXPLAIN:</b> sunucunun seçtiği yürütme yolunu gösterir.</li>
+</ul>
+</section>
+
+<!-- ============================ SON TEKRAR ============================ -->
+<section class="hafta" id="son">
+<div class="hafta-ust"><span>Sınavdan önceki son 15 dakika</span><span></span></div>
+<h2>Son tekrar listesi</h2>
+<ul class="kontrol">
+<li>Veri ≠ bilgi · VT, VTYS, VT sistemi · dosya yaklaşımının 7 sorunu · VT yaklaşımının <b>4 özelliği</b></li>
+<li>Tasarımın 4 aşaması · VTYS'nin 6 sorumluluğu · 4 rol · DDL/DML</li>
+<li>Üç şema (dış / kavramsal / iç) · fiziksel vs mantıksal veri bağımsızlığı</li>
+<li>Chen şekilleri (11 satırlık tablo) · nitelik türleri · oran karşı taraftan, katılım kendi tarafında</li>
+<li>Metinden Chen'e 5 adım · ilişki niteliği nereye? (“ne sabitlenince tek kalıyor?”)</li>
+<li>Zayıf varlık 4 kavramı · tam kimlik = sahip anahtarı + kısmi anahtar · bağlantı tuzağı</li>
+<li>Kaz ayağı: ○ | &lt; · dışta en az, içte en çok · Chen'den aktarma kuralı</li>
+<li>EER: IS-A testi · özelleşme ↓ / genelleme ↑ · <b>d/o</b> = ayrıklık, <b>tek/çift çizgi</b> = tamlık · kafes</li>
+<li>Derece vs kardinalite · ilişkinin 4 özelliği · NULL · süper/aday/birincil/yabancı anahtar · 4 bütünlük kuralı</li>
+<li>ER → tablo 8 adım (1:N → FK çok tarafa, M:N → ara tablo, çok değerli → kendi tablosu, 8A–8D)</li>
+<li><b>Anomaliler (güncelleme/ekleme/silme) · FD · 1NF–2NF–3NF–BCNF · kısmi vs geçişli · adım adım ayrıştırma</b></li>
+<li>USE / SHOW TABLES / DESCRIBE · WHERE işleçleri · LIKE % ve _ · IS NULL · ORDER BY DESC</li>
+<li>Yürütme sırası FROM→WHERE→GROUP BY→HAVING→SELECT→DISTINCT→ORDER BY→LIMIT · takma ad WHERE'de yok</li>
+<li>CASE · COALESCE · DATEDIFF · DISTINCT · LIMIT</li>
+<li>INSERT/UPDATE/DELETE · WHERE'siz tehlike · 1062 / 1048 / 3819 / 1452 / 1451</li>
+<li><b>CREATE DATABASE … utf8mb4_turkish_ci · tam sayı türleri ve baytları · DECIMAL vs FLOAT · CHAR vs VARCHAR · pk_/uq_/ck_/fk_ · ON DELETE</b></li>
+<li>INNER vs LEFT JOIN · anti-join · COUNT'ın 3 biçimi · WHERE vs HAVING · NOT IN + NULL tuzağı · VIEW · INDEX</li>
+</ul>
+</section>
+
+</body>
+</html>

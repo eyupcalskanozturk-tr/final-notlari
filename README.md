@@ -1,0 +1,32 @@
+# Final notları
+
+ÇOMÜ Çanakkale Teknik Bilimler MYO, Öğr. Gör. Murat Sarı'nın dersleri için final çalışma notları (2026–2027 güz). Her dersin 14 haftası tek dosyada.
+
+**Siteden oku:** https://eyupcalskanozturk-tr.github.io/final-notlari/
+
+| Ders | Tarayıcıda oku | PDF |
+|---|---|---|
+| Veri Tabanı I | [Oku](https://eyupcalskanozturk-tr.github.io/final-notlari/notlar/veri-tabani-1.html) | [İndir](pdf/Veri-Tabani-I-Final-Notu.pdf) |
+| Nesne Tabanlı Programlama I (Java) | [Oku](https://eyupcalskanozturk-tr.github.io/final-notlari/notlar/nesne-tabanli-programlama-1.html) | [İndir](pdf/NTP-I-Java-Final-Notu.pdf) |
+| İnternet Programcılığı II (Laravel, JS, Vue) | [Oku](https://eyupcalskanozturk-tr.github.io/final-notlari/notlar/internet-programciligi-2.html) | [İndir](pdf/Internet-Programciligi-II-Final-Notu.pdf) |
+
+## Notlar nasıl okunur?
+
+- İlk sayfadaki konu haritasında yıldızlar finaldeki ağırlığı gösterir: ★★★ önce çalış, ★ göz gezdir.
+- Mavi kutu tanım, sarı kutu bölüm özeti, kırmızı kutu tuzak soru, mor kutu ders notundaki düzeltmedir.
+- Sınava az kaldıysa yalnız sarı kutuları oku. Son sayfa son tekrar listesidir.
+
+Bir hata gördüysen [buradan bildir](https://github.com/eyupcalskanozturk-tr/final-notlari/issues/new).
+
+## Güncelleme (depo sahibi için)
+
+Ana notlar OneDrive'daki ders klasörlerinde durur. Değiştikten sonra:
+
+```powershell
+python yayinla.py
+git add -A
+git commit -m "Notlar güncellendi"
+git push
+```
+
+`yayinla.py` notları kopyalar, telefona uygun hâle getirir, PDF'leri yeniden üretir ve ana sayfadaki sayfa sayılarını yeniler.

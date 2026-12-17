@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Final notları · ÇOMÜ Teknik Bilimler MYO</title>
+<meta name="description" content="Veri Tabanı I, Nesne Tabanlı Programlama I (Java) ve İnternet Programcılığı II final notları. Tarayıcıda oku ya da PDF indir.">
+<meta property="og:title" content="Final notları: Veri Tabanı I, Java, İnternet Programcılığı II">
+<meta property="og:description" content="Üç dersin 14 haftası, her biri tek dosyada. Tarayıcıda oku ya da PDF indir.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#1f4e8c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='3' width='22' height='26' rx='2' fill='%23fff' stroke='%231f4e8c' stroke-width='2'/%3E%3Crect x='5' y='3' width='22' height='7' fill='%231f4e8c'/%3E%3Cpath d='M10 15h12M10 19h12M10 23h8' stroke='%231f4e8c' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --murekkep: #1f4e8c;
+  --murekkep-koyu: #163a6b;
+  --masa: #dfe5ee;
+  --kagit: #ffffff;
+  --metin: #1d2330;
+  --gri: #5a6270;
+  --sari: #fff5d1;
+  --sari-k: #c99700;
+  --kirmizi: #b3261e;
+  --cizgi: #c9d2df;
+  --baslik: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --govde: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html { background: var(--masa); }
+body { margin: 0; font-family: var(--govde); color: var(--metin); font-size: 17px; line-height: 1.55; }
+a { color: var(--murekkep); }
+.kap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+/* ---------- üst kısım ---------- */
+header { padding: 56px 0 40px; }
+.okul { margin: 0 0 18px; color: var(--gri); font-size: 15px; }
+h1 {
+  font-family: var(--baslik); font-variation-settings: "wdth" 78; font-weight: 800;
+  font-size: clamp(56px, 11vw, 132px); line-height: .9; letter-spacing: -2px;
+  color: var(--murekkep); margin: 0;
+}
+.giris { max-width: 34em; margin: 20px 0 0; font-size: 19px; }
+
+/* ---------- kâğıtlar ---------- */
+.dersler { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px 32px; padding: 8px 0 24px; list-style: none; margin: 0; }
+.ders { display: flex; flex-direction: column; }
+.yigin { position: relative; margin: 0 10px 22px 0; }
+.yigin::before, .yigin::after {             /* alttaki sayfalar: not çok sayfalı */
+  content: ""; position: absolute; inset: 0; background: var(--kagit);
+  border: 1px solid var(--cizgi); border-radius: 2px;
+}
+.yigin::before { transform: translate(10px, 10px); }
+.yigin::after { transform: translate(5px, 5px); }
+.kapak {
+  position: relative; z-index: 1; display: block; aspect-ratio: 210 / 297;
+  background: var(--kagit); border: 1px solid var(--cizgi); border-radius: 2px;
+  padding: 9% 9% 7%; text-decoration: none; color: var(--metin);
+  box-shadow: 0 1px 1px rgba(22, 40, 70, .08), 0 14px 28px -18px rgba(22, 40, 70, .45);
+  display: flex; flex-direction: column;
+}
+.kapak:focus-visible { outline: 3px solid var(--sari-k); outline-offset: 4px; }
+.kapak .tur { font-size: 12px; color: var(--gri); }
+.kapak h2 {
+  font-family: var(--baslik); font-variation-settings: "wdth" 85; font-weight: 750;
+  font-size: clamp(26px, 2.6vw, 34px); line-height: 1.02; color: var(--murekkep);
+  margin: 0; padding-bottom: 12px; border-bottom: 3px solid var(--murekkep);
+}
+.kapak .alt { font-size: 13px; color: var(--gri); margin: 8px 0 14px; }
+.konular { list-style: none; margin: 0; padding: 0; font-size: 13.5px; }
+.konular li { display: flex; justify-content: space-between; gap: 10px; padding: 5px 0; border-bottom: 1px solid #e6eaf0; }
+.konular li span:last-child { color: var(--kirmizi); white-space: nowrap; font-weight: 700; letter-spacing: 1px; }
+.kapak .ipucu {
+  margin-top: auto; background: var(--sari); border-left: 4px solid var(--sari-k);
+  border-radius: 4px; padding: 8px 10px; font-size: 12.5px; line-height: 1.4;
+}
+
+.bilgi { color: var(--gri); font-size: 15px; margin: 0 0 12px; }
+.dugmeler { display: flex; gap: 10px; flex-wrap: wrap; }
+.dugme {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 20px;
+  border-radius: 8px; font-weight: 650; font-size: 16px; text-decoration: none;
+  border: 2px solid var(--murekkep);
+}
+.dugme.oku { background: var(--murekkep); color: #fff; }
+.dugme.oku:hover { background: var(--murekkep-koyu); border-color: var(--murekkep-koyu); }
+.dugme.indir { background: transparent; color: var(--murekkep); }
+.dugme.indir:hover { background: #fff; }
+.dugme:focus-visible { outline: 3px solid var(--sari-k); outline-offset: 3px; }
+.dugme svg { width: 18px; height: 18px; flex: none; }
+
+/* ---------- nasıl okunur ---------- */
+.rehber { display: grid; grid-template-columns: 1.1fr 1fr; gap: 32px; padding: 40px 0 8px; border-top: 1px solid var(--cizgi); margin-top: 24px; }
+.rehber h2 { font-family: var(--baslik); font-variation-settings: "wdth" 85; font-size: 30px; line-height: 1.1; margin: 0 0 12px; color: var(--murekkep); }
+.rehber p { margin: 0 0 10px; max-width: 36em; }
+.lejant { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.lejant li { background: #fff; border-left: 4px solid; border-radius: 4px; padding: 8px 12px; font-size: 15px; }
+.lejant b { display: block; font-size: 14px; }
+.l-tanim { border-color: var(--murekkep) !important; background: #eaf1fb !important; }
+.l-ipucu { border-color: var(--sari-k) !important; background: var(--sari) !important; }
+.l-dikkat { border-color: var(--kirmizi) !important; background: #fdecea !important; }
+.l-duzelt { border-color: #6a3d9a !important; background: #f3edf9 !important; }
+.yildiz { color: var(--kirmizi); font-weight: 700; letter-spacing: 1px; }
+
+footer { padding: 36px 0 48px; color: var(--gri); font-size: 14px; }
+footer p { margin: 0 0 4px; }
+
+/* ---------- ekran boyları ---------- */
+@media (max-width: 960px) {
+  .dersler { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  header { padding: 36px 0 28px; }
+  .giris { font-size: 17px; }
+  .dersler { grid-template-columns: 1fr; gap: 44px; }
+  .kapak { aspect-ratio: auto; padding: 22px 22px 20px; }
+  .kapak .ipucu { margin-top: 16px; }
+  .rehber { grid-template-columns: 1fr; gap: 20px; }
+  .kap { padding: 0 18px; }
+}
+@media print { .dugmeler { display: none; } }
+</style>
+</head>
+<body>
+<div class="kap">
+
+<header>
+  <p class="okul">ÇOMÜ Çanakkale Teknik Bilimler MYO, Öğr. Gör. Murat Sarı'nın dersleri, 2026–2027 güz dönemi</p>
+  <h1>Final notları</h1>
+  <p class="giris">Üç dersin 14 haftası, her biri tek dosyada. Telefonda tarayıcıdan oku, yazdırmak ya da deftere geçirmek için PDF'i indir.</p>
+</header>
+
+<ul class="dersler">
+
+  <li class="ders">
+    <div class="yigin">
+      <a class="kapak" href="notlar/veri-tabani-1.html" aria-label="Veri Tabanı I notunu oku">
+        <h2>Veri Tabanı&nbsp;I</h2>
+        <p class="alt">ER modeli, normalizasyon ve MySQL ile SQL</p>
+        <ul class="konular">
+          <li><span>Normalizasyon: 1NF → BCNF</span><span>★★★</span></li>
+          <li><span>ER modeli, kardinalite, katılım</span><span>★★★</span></li>
+          <li><span>Zayıf varlık, kaz ayağı</span><span>★★★</span></li>
+          <li><span>EER: üst tür, alt tür</span><span>★★★</span></li>
+          <li><span>DDL: CREATE, ALTER, DROP</span><span>★★★</span></li>
+        </ul>
+        <span class="ipucu">Normalizasyon finalde kesin çıkıyor; anomali örnekleriyle birlikte çalış.</span>
+      </a>
+    </div>
+    <p class="bilgi"><span data-sayfa="veri-tabani-1">30</span> sayfa, PDF <span data-boyut="veri-tabani-1">0,9 MB</span></p>
+    <div class="dugmeler">
+      <a class="dugme oku" href="notlar/veri-tabani-1.html">Oku</a>
+      <a class="dugme indir" href="pdf/Veri-Tabani-I-Final-Notu.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg>PDF indir</a>
+    </div>
+  </li>
+
+  <li class="ders">
+    <div class="yigin">
+      <a class="kapak" href="notlar/nesne-tabanli-programlama-1.html" aria-label="Nesne Tabanlı Programlama I notunu oku">
+        <h2>Nesne Tabanlı Programlama&nbsp;I</h2>
+        <p class="alt">Java ile sınıflar, kalıtım ve istisnalar</p>
+        <ul class="konular">
+          <li><span>Kalıtım, super, ezme</span><span>★★★</span></li>
+          <li><span>Çok biçimlilik, “derlenir mi?”</span><span>★★★</span></li>
+          <li><span>Soyut sınıf ve arayüz</span><span>★★★</span></li>
+          <li><span>İstisnalar: try, throw, throws</span><span>★★★</span></li>
+          <li><span>Dosya okuma ve yazma</span><span>★★★</span></li>
+        </ul>
+        <span class="ipucu">Çağrı çizelgesi tablosunu (statik ve çalışma zamanı türü) kendin doldurarak çalış.</span>
+      </a>
+    </div>
+    <p class="bilgi"><span data-sayfa="nesne-tabanli-programlama-1">32</span> sayfa, PDF <span data-boyut="nesne-tabanli-programlama-1">1,0 MB</span></p>
+    <div class="dugmeler">
+      <a class="dugme oku" href="notlar/nesne-tabanli-programlama-1.html">Oku</a>
+      <a class="dugme indir" href="pdf/NTP-I-Java-Final-Notu.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg>PDF indir</a>
+    </div>
+  </li>
+
+  <li class="ders">
+    <div class="yigin">
+      <a class="kapak" href="notlar/internet-programciligi-2.html" aria-label="İnternet Programcılığı II notunu oku">
+        <h2>İnternet Programcılığı&nbsp;II</h2>
+        <p class="alt">Laravel, JavaScript ve Vue</p>
+        <ul class="konular">
+          <li><span>Migration, model, Eloquent</span><span>★★★</span></li>
+          <li><span>Formlar, CSRF, doğrulama</span><span>★★★</span></li>
+          <li><span>Eloquent ilişkileri, N+1</span><span>★★★</span></li>
+          <li><span>Giriş ve yetkilendirme</span><span>★★★</span></li>
+          <li><span>JSON API, JavaScript</span><span>★★★</span></li>
+        </ul>
+        <span class="ipucu">Her denetimde sor: bu denetim hangi katmanda? Kararı her zaman sunucu verir.</span>
+      </a>
+    </div>
+    <p class="bilgi"><span data-sayfa="internet-programciligi-2">29</span> sayfa, PDF <span data-boyut="internet-programciligi-2">1,0 MB</span></p>
+    <div class="dugmeler">
+      <a class="dugme oku" href="notlar/internet-programciligi-2.html">Oku</a>
+      <a class="dugme indir" href="pdf/Internet-Programciligi-II-Final-Notu.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg>PDF indir</a>
+    </div>
+  </li>
+
+</ul>
+
+<section class="rehber" aria-labelledby="rehber-baslik">
+  <div>
+    <h2 id="rehber-baslik">Notlar nasıl okunur?</h2>
+    <p>Her notun ilk sayfasında 14 haftalık bir konu haritası var. Yıldızlar finaldeki ağırlığı gösterir: <span class="yildiz">★★★</span> önce çalışılacak, <span class="yildiz">★</span> göz gezdirilecek konu.</p>
+    <p>Sınava az kaldıysa yalnız sarı kutuları oku; her bölümün özeti orada. Son sayfadaki işaretleme listesi son tekrar içindir.</p>
+  </div>
+  <ul class="lejant">
+    <li class="l-tanim"><b>Tanım</b>Ezberlenecek resmî tanım, hocanın cümlesine yakın.</li>
+    <li class="l-ipucu"><b>Kısaca / Sınav ipucu</b>Bölümün hap bilgisi.</li>
+    <li class="l-dikkat"><b>Dikkat / Tuzak</b>Şaşırtmalı soru, sık yapılan hata.</li>
+    <li class="l-duzelt"><b>Ders notundaki düzeltme</b>Derste tutulan notta yanlış ya da eksik olup düzeltilen yer.</li>
+  </ul>
+</section>
+
+<footer>
+  <p>Son güncelleme: <time data-guncel>17 Aralık 2026</time>. Yeni haftalar eklendikçe notlar güncellenir.</p>
+  <p>Bir hata gördüysen <a href="https://github.com/eyupcalskanozturk-tr/final-notlari/issues/new">GitHub'da bildir</a>.</p>
+</footer>
+
+</div>
+</body>
+</html>
