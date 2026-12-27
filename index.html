@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Final notları · ÇOMÜ Teknik Bilimler MYO</title>
-<meta name="description" content="Veri Tabanı I, Nesne Tabanlı Programlama I (Java) ve İnternet Programcılığı II final notları. Tarayıcıda oku ya da PDF indir.">
+<meta name="description" content="Veri Tabanı I, Nesne Tabanlı Programlama I (Java) ve İnternet Programcılığı II final notları, Gömülü Sistemler (Arduino) çalışma sayfası. Tarayıcıda oku ya da PDF indir.">
 <meta property="og:title" content="Final notları: Veri Tabanı I, Java, İnternet Programcılığı II">
 <meta property="og:description" content="Üç dersin 14 haftası, her biri tek dosyada. Tarayıcıda oku ya da PDF indir.">
 <meta property="og:type" content="website">
@@ -91,6 +91,11 @@ h1 {
 .dugme:focus-visible { outline: 3px solid var(--sari-k); outline-offset: 3px; }
 .dugme svg { width: 18px; height: 18px; flex: none; }
 
+/* ---------- etkileşimli çalışma ---------- */
+.calisma { background: var(--kagit); border: 1px solid var(--cizgi); border-radius: 2px; padding: 26px 30px; margin: 0 0 44px; display: grid; grid-template-columns: 1fr auto; gap: 14px 32px; align-items: center; }
+.calisma h2 { font-family: var(--baslik); font-variation-settings: "wdth" 85; font-size: 32px; line-height: 1.05; margin: 0 0 8px; color: var(--murekkep); }
+.calisma p { margin: 0; max-width: 40em; }
+
 /* ---------- nasıl okunur ---------- */
 .rehber { display: grid; grid-template-columns: 1.1fr 1fr; gap: 32px; padding: 40px 0 8px; border-top: 1px solid var(--cizgi); margin-top: 24px; }
 .rehber h2 { font-family: var(--baslik); font-variation-settings: "wdth" 85; font-size: 30px; line-height: 1.1; margin: 0 0 12px; color: var(--murekkep); }
@@ -120,6 +125,7 @@ footer p { margin: 0 0 4px; }
   .kapak .ipucu { margin-top: 16px; }
   .rehber { grid-template-columns: 1fr; gap: 20px; }
   .kap { padding: 0 18px; }
+  .calisma { grid-template-columns: 1fr; padding: 22px; }
 }
 @media print { .dugmeler { display: none; } }
 </style>
@@ -128,10 +134,18 @@ footer p { margin: 0 0 4px; }
 <div class="kap">
 
 <header>
-  <p class="okul">ÇOMÜ Çanakkale Teknik Bilimler MYO, Öğr. Gör. Murat Sarı'nın dersleri, 2026–2027 güz dönemi</p>
+  <p class="okul">ÇOMÜ Çanakkale Teknik Bilimler MYO, Öğr. Gör. Murat Sarı'nın üç dersi ve Gömülü Sistemler, 2026–2027 güz dönemi</p>
   <h1>Final notları</h1>
   <p class="giris">Üç dersin 14 haftası, her biri tek dosyada. Telefonda tarayıcıdan oku, yazdırmak ya da deftere geçirmek için PDF'i indir.</p>
 </header>
+
+<section class="calisma" aria-labelledby="gomulu">
+  <div>
+    <h2 id="gomulu">Gömülü Sistemler</h2>
+    <p>Arduino ile 12 deney: komutlar, dikkat edilecekler, boşluk doldurmalı kodlar, 67 test sorusu, 28 kod yazma görevi ve karışık deneme. Sayfada çözülür, PDF'i yok.</p>
+  </div>
+  <div class="dugmeler"><a class="dugme oku" href="notlar/gomulu-sistemler.html">Çalışmaya başla</a></div>
+</section>
 
 <ul class="dersler">
 
@@ -218,7 +232,7 @@ footer p { margin: 0 0 4px; }
 </section>
 
 <footer>
-  <p>Son güncelleme: <time data-guncel>17 Aralık 2026</time>. Yeni haftalar eklendikçe notlar güncellenir.</p>
+  <p>Son güncelleme: <time data-guncel>27 Aralık 2026</time>. Yeni haftalar eklendikçe notlar güncellenir.</p>
   <p>Bir hata gördüysen <a href="https://github.com/eyupcalskanozturk-tr/final-notlari/issues/new">GitHub'da bildir</a>.</p>
 </footer>
 
